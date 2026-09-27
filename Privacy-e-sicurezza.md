@@ -10,7 +10,7 @@ Le copie di passaporti e biglietti sono **cifrate** (AES-GCM) con una chiave che
 
 ## Note personali
 
-Le note (prenotazioni, indirizzi, itinerario) sono cifrate con una chiave di Android Keystore che non richiede la biometria: così l'assistente IA può usarle per rispondere senza chiedere ogni volta l'impronta. Restano sul telefono e non passano mai dai file temporanei in chiaro. Per i dati più delicati, come il passaporto, c'è la sezione Documenti con lo sblocco biometrico.
+Le note (prenotazioni, indirizzi, itinerario) sono cifrate con una chiave di Android Keystore che non richiede la biometria: così l'assistente IA può usarle per rispondere senza chiedere ogni volta l'impronta. Restano solo sul telefono. Per i dati più delicati, come il passaporto, c'è la sezione Documenti con lo sblocco biometrico.
 
 ## Chiave dell'assistente online
 
