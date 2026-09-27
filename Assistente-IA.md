@@ -2,7 +2,7 @@
 
 ## Come risponde
 
-L'assistente non "sa" le cose da solo: **cerca nella guida della regione** (ricerca full-text nel database), mette fino a 3 sezioni nella domanda al modello e gli chiede di rispondere solo con quelle, in massimo 3 frasi, dicendo chiaramente quando la guida non basta. È un RAG semplice: niente vettori, niente server.
+L'assistente non "sa" le cose da solo: **cerca nella guida del paese, nelle guide delle sue città e nelle note personali** (ricerca full-text nel database, ordinata per pertinenza: le parole rare contano di più e il titolo della sezione conta tre volte; il nome della regione non entra nella ricerca perché comparirebbe ovunque), mette fino a 3 sezioni, più una nota se pertinente, nella domanda al modello e gli chiede di rispondere solo con quelle, in massimo 3 frasi, dicendo chiaramente quando la guida non basta. È un RAG semplice: niente vettori, niente server.
 
 Due modalità:
 

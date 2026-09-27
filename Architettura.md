@@ -10,17 +10,16 @@ L'app è divisa in moduli Gradle con una regola semplice: **ogni `feature` dipen
 | `core:data` | database Room, file dei pacchetti sul disco, cifratura |
 | `core:sync` | catalogo, download e installazione dei pacchetti (WorkManager) |
 | `core:poi` | categorie dei punti di interesse (Kotlin puro, usato anche dalla pipeline) |
-| `core:content` | lettura dei testi di Wikivoyage (usato dalla pipeline) |
 | `core:ui` | tema Material 3, icone, componenti comuni |
 | `feature:guide`, `feature:map`, `feature:ai`, `feature:vault`, `feature:sources` | le singole funzioni |
 
-`core:poi` e `core:content` sono Kotlin puro apposta: la stessa logica serve sia all'app sia alla pipeline che prepara i dati, e non deve divergere.
+`core:poi` è Kotlin puro apposta: le stesse regole sui punti di interesse servono sia all'app sia alla pipeline che prepara i dati, e non devono divergere.
 
 ## Librerie principali
 
 - **Jetpack Compose + Material 3** per l'interfaccia, con layout adattivo per telefono e tablet.
 - **Hilt** per collegare le parti senza passarsi gli oggetti a mano.
-- **Room** (SQLite) per regioni installate, guide con ricerca full-text (FTS4) e punti di interesse.
+- **Room** (SQLite) per regioni installate, guide dei paesi e delle città con ricerca full-text (FTS4, tokenizer `unicode61` che riconosce anche le maiuscole accentate), punti di interesse, documenti e note cifrati.
 - **WorkManager** per download e aggiornamenti: sopravvivono alla chiusura dell'app e ai riavvii, e possono aspettare il Wi-Fi.
 - **MapLibre** per la mappa, **BRouter** per i percorsi, **llama.cpp** per l'assistente: i sorgenti di BRouter e llama.cpp sono copiati in `third-party/`, per avere build riproducibili.
 

@@ -21,7 +21,8 @@ Limite di cui tenere conto: una release di GitHub regge al massimo 1000 file. Pe
 Ogni regione ha pacchetti che si scaricano e si aggiornano da soli:
 
 - **mappa** – estratta sul telefono dalla build di Protomaps, solo per il riquadro della regione;
-- **punti di interesse** e **punti di interesse extra** (fontanelle, tavoli da picnic… facoltativi);
+- **punti di interesse** e **punti di interesse extra** (fontanelle, tavoli da picnic… facoltativi), in un formato compatto: categorie come codici, coordinate come numeri interi;
+- **guide delle città** – le pagine delle città della regione, dal dump settimanale di Wikivoyage;
 - **numeri civici**;
 - **percorsi** – segmenti di BRouter ritagliati sulla regione (Lussemburgo da 415 a 6 MB);
 - **anteprima** – una mappa leggera (al massimo 10 MB) che arriva sempre con la regione.
