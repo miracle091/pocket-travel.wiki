@@ -1,0 +1,37 @@
+# Assistente IA
+
+## Come risponde
+
+L'assistente non "sa" le cose da solo: **cerca nella guida della regione** (ricerca full-text nel database), mette fino a 3 sezioni nella domanda al modello e gli chiede di rispondere solo con quelle, in massimo 3 frasi, dicendo chiaramente quando la guida non basta. È un RAG semplice: niente vettori, niente server.
+
+Due modalità:
+
+- **Sul dispositivo** – un modello scaricato sul telefono, funziona offline.
+- **Online** – con una chiave API personale dell'utente; le domande vanno direttamente al servizio scelto, mai a un server nostro.
+
+## Modelli sul telefono
+
+- Motore: **llama.cpp** compilato nell'app (JNI), modelli in formato **GGUF** quantizzati a circa 4 bit.
+- Un modello per **fascia di memoria**: 0,8B con 4 GB di RAM, 2B con 8 GB, 4B con 12 GB. Sotto i 4 GB resta solo la modalità online.
+- Solo modelli **non gated** (Apache 2.0 o MIT): si scaricano senza account né token. Per questo niente Gemma.
+- Due gruppi: **Ufficiali** (Qwen come li pubblicano gli autori) e **Addestrati da noi** (predefiniti), pubblicati su [huggingface.co/pockettravel](https://huggingface.co/pockettravel).
+
+## Addestramento
+
+- LoRA con Unsloth su una GPU AMD, poi unito al modello e convertito in GGUF Q4_K_M con una matrice d'importanza calcolata sulle domande di viaggio.
+- Dataset di circa 7.300 esempi costruiti da Wikivoyage e Wikipedia in italiano, un quarto sono rifiuti ("il contesto non contiene informazioni…").
+- Valutazione su 11 regioni mai viste in addestramento, con domande scritte a mano.
+
+| Modello | Rifiuta quando la guida non risponde | Rifiuta per sbaglio domande legittime |
+|---|---|---|
+| Base (ufficiale) | 8-58% sulle domande riformulate | 1-9% |
+| Addestrato da noi | 96-100% | 3-6% |
+
+## Licenze
+
+I pesi addestrati sono **CC BY-SA 4.0**, perché possono ripetere frasi di Wikivoyage e Wikipedia. L'elenco delle pagine usate (`ATTRIBUTION.tsv`) è pubblicato accanto a ogni modello. I testi di Viaggiare Sicuri (Farnesina) sono esclusi dai pesi pubblici: la loro licenza non è verificata.
+
+## Limiti noti
+
+- La qualità dipende da quale sezione trova la ricerca: a volte sceglie quella sbagliata e la risposta è incompleta.
+- Risponde in italiano anche alle domande in inglese.

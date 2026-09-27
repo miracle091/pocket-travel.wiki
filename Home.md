@@ -1,1 +1,26 @@
-Welcome to the pocket-travel wiki!
+# Pocket Travel – scelte tecniche
+
+Questa wiki spiega **perché** Pocket Travel è fatta così: le scelte tecniche, le alternative scartate e i limiti noti. Per **come** si usa il codice (compilare, provare, pubblicare) c'è la [guida nel repository](https://github.com/miracle091/pocket-travel/blob/main/docs/GUIDA.md).
+
+## L'idea di fondo
+
+Un'app di viaggio che funziona **senza connessione** e **senza un server nostro**: tutto quello che serve si scarica prima, da file statici pubblicati su GitHub, e poi vive sul telefono. Da questa idea discendono quasi tutte le scelte che trovi qui.
+
+## Pagine
+
+- [[Architettura dell'app|Architettura]] – moduli, librerie, come sono collegati.
+- [[Dati e pacchetti|Dati-e-pacchetti]] – da dove vengono guide, mappe e punti di interesse, e come arrivano sul telefono.
+- [[Mappa|Mappa]] – mappa offline, anteprima, mappa del mondo online.
+- [[Assistente IA|Assistente-IA]] – modelli sul telefono, ricerca nella guida, addestramento.
+- [[Privacy e sicurezza|Privacy-e-sicurezza]] – niente account, documenti cifrati, chiavi.
+- [[Pubblicazione|Pubblicazione]] – workflow di GitHub, controlli, versioni.
+
+## In breve
+
+| Tema | Scelta | Perché |
+|---|---|---|
+| Backend | nessuno: GitHub Pages + release | zero costi e zero dati degli utenti |
+| Dati | pacchetti separati per regione | scarichi solo quello che usi |
+| Mappa | PMTiles estratto sul telefono | nessun server di tile, file unico |
+| Assistente | llama.cpp con modelli GGUF da 0,5-2,5 GB | funziona offline, anche su telefoni medi |
+| Aggiornamenti | pipeline settimanale automatica | dati sempre recenti senza lavoro manuale |
