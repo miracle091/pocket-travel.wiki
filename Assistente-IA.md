@@ -31,7 +31,7 @@ I modelli pubblicati (dal 28 settembre 2026, con la versione 0.8.0) sono addestr
 
 ## In inglese
 
-Dalla prossima versione, con l'app in inglese, istruzioni al modello, testo di ripiego e citazioni sono in inglese e il contesto viene dalle guide inglesi. I modelli addestrati da noi sono tarati sull'italiano: in inglese il modello proposto di default è quello **Ufficiale** della stessa fascia di memoria, finché non ci saranno tre modelli addestrati in inglese (previsti, come quelli italiani). Il catalogo sa in che lingua risponde ogni modello addestrato, e il predefinito è quello della lingua dell'app. Il prompt italiano resta identico, carattere per carattere, a quello usato per l'addestramento (c'è un test che lo controlla).
+Dalla prossima versione, con l'app in inglese, istruzioni al modello, testo di ripiego e citazioni sono in inglese e il contesto viene dalle guide inglesi. I modelli addestrati da noi sono tarati sull'italiano: il catalogo sa in che lingua risponde ognuno, e **in inglese la lista mostra solo quelli con supporto all'inglese**. Finché non ci saranno tre modelli addestrati in inglese (previsti, come quelli italiani) si vedono solo gli **Ufficiali**, e il predefinito è quello della stessa fascia di memoria. Chi aveva scelto un modello addestrato in italiano passa a quello; il file resta sul telefono e si elimina da Spazio di archiviazione. Il prompt italiano resta identico, carattere per carattere, a quello usato per l'addestramento (c'è un test che lo controlla).
 
 ## Licenze
 
