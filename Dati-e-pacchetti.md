@@ -25,8 +25,10 @@ Ogni regione ha pacchetti che si scaricano e si aggiornano da soli:
 - **punti di interesse** e **punti di interesse extra** (fontanelle, tavoli da picnic… facoltativi), in un formato compatto: categorie come codici, coordinate come numeri interi;
 - **guide delle città** – le pagine delle città della regione, dal dump settimanale di Wikivoyage;
 - **numeri civici** – composti sul telefono da celle condivise tra regioni (vedi sotto);
-- **percorsi** – segmenti di BRouter ritagliati sulla regione (Lussemburgo da 415 a 6 MB);
+- **percorsi** – segmenti di BRouter ritagliati sulla regione (Lussemburgo da 415 a 6 MB), per la navigazione. Non sono nel download normale ("Scarica"): si aggiungono dal foglio Pacchetti, dalla schermata di navigazione o, con "Indicazioni per arrivare nei posti" attivo, con ogni regione;
 - **anteprima** – una mappa leggera (al massimo 10 MB) che arriva sempre con la regione.
+
+Nel **primo avvio** si possono già scaricare più regioni: in cima quelle del proprio paese e dei paesi vicini (quelle il cui riquadro tocca quello del paese: non c'è una tabella dei confini), una ricerca, e per ogni regione scelta i pacchetti da scaricare, con il totale dei MB.
 
 Le **guide** invece sono un pacchetto unico per tutto il mondo: pesano poco (circa 1,5 MB compresse) e così si può leggere la guida di qualunque paese.
 

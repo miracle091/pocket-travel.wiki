@@ -21,7 +21,7 @@ L'app è divisa in moduli Gradle con una regola semplice: **ogni `feature` dipen
 - **Hilt** per collegare le parti senza passarsi gli oggetti a mano.
 - **Room** (SQLite) per regioni installate, guide dei paesi e delle città con ricerca full-text (FTS4, tokenizer `unicode61` che riconosce anche le maiuscole accentate), punti di interesse, documenti e note cifrati.
 - **WorkManager** per download e aggiornamenti: sopravvivono alla chiusura dell'app e ai riavvii, e possono aspettare il Wi-Fi.
-- **MapLibre** per la mappa, **BRouter** per i percorsi, **llama.cpp** per l'assistente: i sorgenti di BRouter e llama.cpp sono copiati in `third-party/`, per avere build riproducibili.
+- **MapLibre** per la mappa, **BRouter** per i percorsi, **llama.cpp** per l'assistente: i sorgenti di BRouter e llama.cpp sono copiati in `third-party/`, per avere build riproducibili. In BRouter due aggiunte nostre, segnate nel codice: `TurnInstructions` (lettura delle svolte, i cui campi sono privati del package) e `RoutingEngine.getProgress`, una stima dell'avanzamento del calcolo per la barra della navigazione (ricerca rapida 10% per vicinanza in linea d'aria, ricerca esatta 88% per costo raggiunto rispetto a quello della prima, ricostruzione 2%; tarata su Milano-Roma in auto).
 - **OkHttp** per i download, **CameraX** per le foto dei documenti.
 
 ## Database

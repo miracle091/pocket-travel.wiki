@@ -16,6 +16,10 @@ Le note (prenotazioni, indirizzi, itinerario) sono cifrate con una chiave di And
 
 La nazionalità (per mostrare ambasciate, consolati e fonti ufficiali del proprio paese) e la lingua dell'app si scelgono al primo avvio e restano sul telefono: non vengono inviate da nessuna parte.
 
+## Posizione
+
+La posizione serve solo alla navigazione (dalla prossima versione): il permesso si chiede la prima volta che si apre "Indicazioni" o quando si attiva "Indicazioni per arrivare nei posti", ed è solo in primo piano (nessun accesso in background). Si usa il GPS del telefono mentre la schermata di navigazione è aperta; la posizione non esce dal telefono.
+
 ## Chiave dell'assistente online
 
 La chiave API personale è cifrata con Android Keystore e resta sul telefono. Le domande vanno direttamente al servizio scelto dall'utente.
