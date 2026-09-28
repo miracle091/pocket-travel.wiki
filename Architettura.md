@@ -22,10 +22,21 @@ L'app è divisa in moduli Gradle con una regola semplice: **ogni `feature` dipen
 - **Room** (SQLite) per regioni installate, guide dei paesi e delle città con ricerca full-text (FTS4, tokenizer `unicode61` che riconosce anche le maiuscole accentate), punti di interesse, documenti e note cifrati.
 - **WorkManager** per download e aggiornamenti: sopravvivono alla chiusura dell'app e ai riavvii, e possono aspettare il Wi-Fi.
 - **MapLibre** per la mappa, **BRouter** per i percorsi, **llama.cpp** per l'assistente: i sorgenti di BRouter e llama.cpp sono copiati in `third-party/`, per avere build riproducibili.
+- **OkHttp** per i download, **CameraX** per le foto dei documenti.
 
 ## Database
 
 Un solo database, `region.db`. Le guide di tutto il mondo sono una tabella con indice full-text; i punti di interesse sono per regione. Ogni cambio di schema ha la sua migrazione, verificata da test sul dispositivo (niente "cancella e ricrea": si perderebbero i dati scaricati).
+
+Le migrazioni sono **una per versione rilasciata dell'app** (da 0.4.0 a 0.5.0, da 0.5.0 a 0.6.0…), non una per ogni cambio fatto durante lo sviluppo: gli schemi intermedi mai usciti non esistono sui telefoni degli utenti, e così le migrazioni restano poche e leggibili. Chi avesse una build di sviluppo con uno schema intermedio riparte da zero.
+
+## Lingua dell'app
+
+Italiano e inglese (dalla prossima versione). La lingua si sceglie al primo avvio e in Altro; senza una scelta vale l'italiano se il telefono è in italiano, **l'inglese in tutti gli altri casi** (anche con un telefono in francese o tedesco, dove Android mostrerebbe altrimenti i testi di default, cioè l'italiano).
+
+- Da Android 13 è la **lingua per app di sistema** (`LocaleManager`, la stessa delle impostazioni del telefono); prima l'app la salva e la applica da sola all'avvio.
+- Il pacchetto per il Play Store non è diviso per lingua: la lingua si cambia dentro l'app, e servono sempre entrambe.
+- I testi dei dati (guide, città) arrivano in pacchetti separati per lingua (vedi [[Dati e pacchetti|Dati-e-pacchetti]]); nomi di paesi, valute e lingue li calcola Android nella lingua scelta, senza tabelle da mantenere.
 
 ## Alternative scartate
 

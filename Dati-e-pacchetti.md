@@ -4,9 +4,9 @@
 
 | Dato | Fonte | Licenza |
 |---|---|---|
-| Guide | Wikivoyage in italiano | CC BY-SA 4.0 |
+| Guide | Wikivoyage in italiano e, per l'app in inglese, in inglese | CC BY-SA 4.0 |
 | Mappe | OpenStreetMap, nella build giornaliera di Protomaps | ODbL |
-| Punti di interesse | OpenStreetMap | ODbL |
+| Punti di interesse (con orari, indirizzi, contatti e nomi tradotti) | OpenStreetMap | ODbL |
 | Numeri civici | OpenStreetMap e i registri ufficiali degli indirizzi di decine di paesi, raccolti da Overture Maps | ODbL per OpenStreetMap; per gli altri la licenza di ogni registro (per lo più CC BY 4.0, Licence Ouverte o pubblico dominio), elencata nella schermata Licenze |
 | Percorsi | segmenti di BRouter (da OpenStreetMap) | ODbL |
 | Numeri di emergenza | tabella fissa costruita da fonti governative (Canada, Regno Unito) e confrontata con Wikipedia, Wikidata e Wikivoyage | varie (Open Government Licence, CC BY-SA, CC0) |
@@ -29,6 +29,25 @@ Ogni regione ha pacchetti che si scaricano e si aggiornano da soli:
 - **anteprima** – una mappa leggera (al massimo 10 MB) che arriva sempre con la regione.
 
 Le **guide** invece sono un pacchetto unico per tutto il mondo: pesano poco (circa 1,5 MB compresse) e così si può leggere la guida di qualunque paese.
+
+## Due lingue
+
+Dalla prossima versione guide e città esistono anche in inglese, prese dalle **pagine di Wikivoyage in inglese** e non tradotte dall'italiano: sono testi scritti da madrelingua, spesso molto più ricchi (la sezione "Acquisti" della Germania: 734 caratteri in italiano, 21.000 in inglese).
+
+- **Guide**: un pacchetto a parte (`guidesEn` nel catalogo), non una colonna "lingua" nello stesso file, perché le app vecchie importerebbero anche le righe inglesi. L'app scarica quello della lingua scelta e, cambiando lingua, riscarica subito l'altro (pochi MB).
+- **Città**: un pacchetto inglese per regione (`citiesEn`). Sul Wikivoyage inglese le pagine non dicono direttamente in che paese sono: la città si riconosce dal modello `{{usablecity}}`/`{{guidecity}}` e si risale `{{isPartOf}}` fino al paese (Kyoto → Kyoto (prefecture) → … → Japan). Tutto il dump inglese (130 MB) si legge in circa 40 secondi.
+- **Fatti rapidi**: le pagine inglesi non li hanno nel testo (li prendono da Wikidata quando si aprono), quindi elettricità e fuso orario vengono dal riquadro della pagina italiana, solo se sono valori neutri ("230V/50Hz", "UTC+1"; le prese "europea", "britannica" si traducono), mentre lingua e valuta le calcola l'app dal codice del paese.
+- Le versioni installate portano la lingua davanti ("en-…"): guide italiane e inglesi escono nella stessa pubblicazione con la stessa versione, e senza il prefisso un cambio di lingua non farebbe riscaricare nulla.
+- Tradurre in italiano le sezioni inglesi più ricche è previsto ma **in pausa**.
+
+## Punti di interesse: cosa portano
+
+- **Categorie** decise in `core:poi` (condiviso con la pipeline): "Da vedere" diviso per tipo, e sempre meno punti in "Altro"; quello che non serve a chi viaggia (servizi sociali, depositi, armadietti per pacchi…) non si pubblica proprio.
+- **Orari e indirizzo** per cibo, alloggi, farmacie, ospedali, ambulatori, negozi e rappresentanze diplomatiche; **sito ed email** per alloggi e rappresentanze. Se manca il nome, per queste categorie si usa il marchio (`brand`).
+- **Rappresentanze diplomatiche** anche col tag più recente `office=diplomatic`, con il paese rappresentato: la guida mostra ambasciate e consolati del paese di chi viaggia (la nazionalità scelta nell'app).
+- **Nomi tradotti** (`name:en`, `name:it`) quando OpenStreetMap li ha: con alfabeti diversi fanno la differenza ("Kiyomizu-dera" invece di "清水寺"). Indirizzi e civici restano nella lingua del posto, come sui cartelli.
+- Le pensiline delle fermate (`shelter_type=public_transport`) si scartano: sarebbero centinaia di segnalini.
+- Il file `poi.db` cresce solo con **colonne facoltative in più**: le versioni vecchie dell'app leggono solo le colonne che conoscono.
 
 Perché separati: l'Italia completa pesa gigabyte, ma a chi serve solo la guida e i ristoranti bastano pochi megabyte.
 
