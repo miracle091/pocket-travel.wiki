@@ -9,6 +9,7 @@
 | Punti di interesse (con orari, indirizzi, contatti e nomi tradotti) | OpenStreetMap | ODbL |
 | Numeri civici | OpenStreetMap e i registri ufficiali degli indirizzi di decine di paesi, raccolti da Overture Maps | ODbL per OpenStreetMap; per gli altri la licenza di ogni registro (per lo più CC BY 4.0, Licence Ouverte o pubblico dominio), elencata nella schermata Licenze |
 | Percorsi | segmenti di BRouter (da OpenStreetMap) | ODbL |
+| Orari dei mezzi pubblici | reti GTFS degli enti, dalla copia del Mobility Database | quella di ogni rete (CC0, CC BY, CC BY-SA), elencata nella schermata Licenze |
 | Numeri di emergenza | tabella fissa costruita da fonti governative (Canada, Regno Unito) e confrontata con Wikipedia, Wikidata e Wikivoyage | varie (Open Government Licence, CC BY-SA, CC0) |
 
 ## Niente server: file statici
@@ -26,7 +27,8 @@ Ogni regione ha pacchetti che si scaricano e si aggiornano da soli:
 - **guide delle città** – le pagine delle città della regione, dal dump settimanale di Wikivoyage;
 - **numeri civici** – composti sul telefono da celle condivise tra regioni (vedi sotto);
 - **percorsi** – segmenti di BRouter ritagliati sulla regione (Lussemburgo da 415 a 6 MB), per la navigazione. Non sono nel download normale ("Scarica"): si aggiungono dal foglio Pacchetti, dalla schermata di navigazione o, con "Indicazioni per arrivare nei posti" attivo, con ogni regione;
-- **anteprima** – una mappa leggera (al massimo 10 MB) che arriva sempre con la regione.
+- **anteprima** – una mappa leggera (al massimo 10 MB) che arriva sempre con la regione;
+- **mezzi pubblici** (dalla prossima versione) – gli orari delle reti di autobus, tram, metro, treni e traghetti della regione, uno per rete (GTFS convertito in un piccolo database con 90 giorni di orari, circa il 14% del feed originale: Riga 0,8 MB). Nella scheda di una fermata o di una stazione ci sono le prossime partenze delle tre ore successive, nel fuso orario della rete, con la data fino a cui valgono. Entrano solo reti con una licenza aperta confermata dal catalogo dell'ente: per ora Lettonia, Milano e Roma.
 
 Nel **primo avvio** si possono già scaricare più regioni: in cima quelle del proprio paese e dei paesi vicini (quelle il cui riquadro tocca quello del paese: non c'è una tabella dei confini), una ricerca, e per ogni regione scelta i pacchetti da scaricare, con il totale dei MB.
 
