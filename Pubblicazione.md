@@ -26,6 +26,24 @@ GitHub interrompe un job dopo 6 ore, e un job interrotto non consegna niente: il
 - una sola regione non può durare più di 45 minuti (la più lenta misurata, il Tibet alla prima generazione, ne ha presi 34);
 - il peso delle regioni per dividerle tra gli shard è il tempo dell'ultima generazione completa; per quelle mai misurate si stimano 50 secondi per tile.
 
+## Regioni indipendenti
+
+Il lavoro fatto non si perde, anche se una regione fallisce o un job muore:
+
+- dopo ogni regione, il suo pezzo di catalogo (frammento) si salva subito su una release apposita (`region-fragments`), non solo alla fine del job;
+- la pubblicazione di **qualunque** esecuzione, anche quella notturna, recupera i frammenti rimasti in sospeso da esecuzioni annullate o interrotte, se sono più recenti di quanto è pubblicato e non più vecchi di 7 giorni;
+- ogni regione si controlla da sola: un frammento non valido si scarta con un avviso e le altre regioni si pubblicano;
+- le regioni fallite (con il motivo: tempo scaduto, upload, errore) si riprovano una volta nella prima continuazione;
+- il riepilogo dell'esecuzione dice l'esito di ogni frammento (pubblicato, recuperato, scartato, superato).
+
+## Mezzi pubblici
+
+Un job a parte pubblica gli orari delle reti di `tools/data-pipeline/transit-feeds.tsv` (solo reti con una licenza aperta confermata dal catalogo dell'ente): scarica la copia del feed GTFS dal Mobility Database, la converte in un piccolo database con 90 giorni di orari (`transit.db`, compresso con xz) e scrive l'indice `transit.json` accanto al catalogo. Una rete si ricostruisce solo se il feed è cambiato o dopo 7 giorni; se fallisce, resta quella pubblicata.
+
+## Tempi
+
+Quasi tre quarti del tempo di una generazione completa sono le richieste dei punti di interesse ai server Overpass pubblici (molti tentativi e attese). Alcune cose si fanno una volta sola: i dump di Wikivoyage stanno nella cache di GitHub Actions per tutto il mese, e l'anteprima di una regione riparte dallo zoom già pubblicato invece di rifare ogni volta le estrazioni troppo grandi.
+
 ## Fonti Overture dei civici
 
 A ogni nuovo rilascio di Overture la pipeline confronta tutte le fonti del rilascio con l'elenco di quelle riviste. Se ce ne sono di nuove o con la licenza cambiata (che resterebbero fuori in silenzio) apre una issue con etichetta `overture-licenze` e la tabella delle fonti da rivedere. Non blocca la pubblicazione. Dopo un cambio dell'elenco si possono rigenerare subito le celle toccate, invece di aspettare il loro turno di 30 giorni (input `address_cells`).
