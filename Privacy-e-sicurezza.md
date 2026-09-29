@@ -6,7 +6,7 @@ L'app non ha un server suo: scarica file pubblici e basta. Non ci sono account, 
 
 ## Documenti
 
-Le copie di passaporti e biglietti sono **cifrate** (AES-GCM) con una chiave che si sblocca solo con la biometria del telefono (impronta o volto, livello "forte"). La chiave sbloccata resta **solo in memoria** e viene scartata quando esci dalla schermata dei documenti; ruotare il telefono non la scarta. Le foto non passano mai in chiaro dai file temporanei.
+Le copie di passaporti e biglietti sono **cifrate** (AES-GCM) con una chiave che si sblocca solo con la biometria del telefono (impronta o volto, livello "forte"). La chiave sbloccata resta **solo in memoria** e viene scartata quando esci dalla schermata dei documenti o l'app va in background; ruotare il telefono non la scarta. Se aggiungi o togli un'impronta, Android invalida la chiave: i documenti salvati non si possono più aprire e la schermata propone di reimpostare la cassaforte (che li cancella). Le foto non passano mai in chiaro dai file temporanei.
 
 ## Note personali
 
