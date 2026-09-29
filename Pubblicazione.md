@@ -42,7 +42,7 @@ Un job a parte pubblica gli orari delle reti di `tools/data-pipeline/transit-fee
 
 ## Tempi
 
-Quasi tre quarti del tempo di una generazione completa sono le richieste dei punti di interesse ai server Overpass pubblici (molti tentativi e attese). Alcune cose si fanno una volta sola: i dump di Wikivoyage stanno nella cache di GitHub Actions per tutto il mese, e l'anteprima di una regione riparte dallo zoom già pubblicato invece di rifare ogni volta le estrazioni troppo grandi.
+Quasi tre quarti del tempo di una generazione completa erano le richieste dei punti di interesse ai server Overpass pubblici (molti tentativi e attese). Ora i punti di interesse arrivano dagli estratti giornalieri di Geofabrik (gli stessi dati OpenStreetMap, filtrati con osmium in pochi secondi), e Overpass resta il ripiego se qualcosa va storto. Regioni vicine dello stesso gruppo riusano gli estratti già filtrati e le parti già scaricate dei segmenti di percorso. Alcune cose si fanno una volta sola: i dump di Wikivoyage stanno nella cache di GitHub Actions per tutto il mese, e l'anteprima di una regione riparte dallo zoom già pubblicato invece di rifare ogni volta le estrazioni troppo grandi.
 
 ## Fonti Overture dei civici
 
