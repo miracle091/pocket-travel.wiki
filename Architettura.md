@@ -32,7 +32,7 @@ Le migrazioni sono **una per versione rilasciata dell'app** (da 0.4.0 a 0.5.0, d
 
 ## Lingua dell'app
 
-Italiano e inglese (dalla prossima versione). La lingua si sceglie al primo avvio e in Altro; senza una scelta vale l'italiano se il telefono è in italiano, **l'inglese in tutti gli altri casi** (anche con un telefono in francese o tedesco, dove Android mostrerebbe altrimenti i testi di default, cioè l'italiano).
+Italiano e inglese (dalla versione 0.9.0). La lingua si sceglie al primo avvio e in Altro; senza una scelta vale l'italiano se il telefono è in italiano, **l'inglese in tutti gli altri casi** (anche con un telefono in francese o tedesco, dove Android mostrerebbe altrimenti i testi di default, cioè l'italiano).
 
 - Da Android 13 è la **lingua per app di sistema** (`LocaleManager`, la stessa delle impostazioni del telefono); prima l'app la salva e la applica da sola all'avvio.
 - Il pacchetto per il Play Store non è diviso per lingua: la lingua si cambia dentro l'app, e servono sempre entrambe.

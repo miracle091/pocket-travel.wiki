@@ -25,4 +25,4 @@ Un'app di viaggio che funziona **senza connessione** e **senza un server nostro*
 | Mappa | PMTiles estratto sul telefono | nessun server di tile, file unico |
 | Assistente | llama.cpp con modelli GGUF da 0,5-2,5 GB | funziona offline, anche su telefoni medi |
 | Aggiornamenti | pipeline settimanale automatica | dati sempre recenti senza lavoro manuale |
-| Lingue | italiano e inglese: interfaccia, guide, città, assistente (dalla prossima versione) | inglese di default per tutti i telefoni non in italiano |
+| Lingue | italiano e inglese: interfaccia, guide, città, assistente (dalla versione 0.9.0) | inglese di default per tutti i telefoni non in italiano |

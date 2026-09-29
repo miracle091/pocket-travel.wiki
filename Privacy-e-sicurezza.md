@@ -18,7 +18,7 @@ La nazionalità (per mostrare ambasciate, consolati e fonti ufficiali del propri
 
 ## Posizione
 
-La posizione serve solo alla navigazione (dalla prossima versione): il permesso si chiede la prima volta che si apre "Indicazioni" o quando si attiva "Indicazioni per arrivare nei posti", ed è solo in primo piano (nessun accesso in background). Si usa il GPS del telefono mentre la schermata di navigazione è aperta; la posizione non esce dal telefono.
+La posizione serve solo alla navigazione (dalla versione 0.9.0): il permesso si chiede la prima volta che si apre "Indicazioni" o quando si attiva "Indicazioni per arrivare nei posti", ed è solo in primo piano (nessun accesso in background). Si usa il GPS del telefono mentre la schermata di navigazione è aperta. Con il permesso già dato, l'ultima posizione nota al telefono (senza accendere il GPS) serve anche a proporre le reti dei mezzi pubblici vicine; il paese si ricava dai confini già nell'app, senza servizi esterni. La posizione non esce dal telefono.
 
 ## Chiave dell'assistente online
 

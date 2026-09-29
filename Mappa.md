@@ -6,7 +6,7 @@ La mappa è un file **PMTiles**: un solo file con tutte le tile vettoriali, lett
 
 Il telefono non scarica una mappa preparata da noi: legge dalla build giornaliera di Protomaps **solo le tile del riquadro della regione** (richieste HTTP a intervalli) e le scrive in un file suo. Le tile uguali, come il mare, si salvano una volta sola.
 
-**Aggiornamenti a differenze** (dalla prossima versione): quando esce una nuova versione della mappa di una regione già scaricata, il telefono confronta l'indice della build nuova con quello del suo file e scarica solo le tile nuove o cambiate (una tile uguale ha la stessa lunghezza), copiando le altre dal file che ha già. Per l'Italia, dopo un mese, è circa un terzo dei dati invece di 2,3 GB. Se il confronto non riesce, scarica la mappa intera come prima.
+**Aggiornamenti a differenze** (dalla versione 0.9.0): quando esce una nuova versione della mappa di una regione già scaricata, il telefono confronta l'indice della build nuova con quello del suo file e scarica solo le tile nuove o cambiate (una tile uguale ha la stessa lunghezza), copiando le altre dal file che ha già. Per l'Italia, dopo un mese, è circa un terzo dei dati invece di 2,3 GB. Se il confronto non riesce, scarica la mappa intera come prima.
 
 ## Filtri e nomi
 
@@ -33,7 +33,7 @@ Con la casella "Con disabilità" (primo avvio o Altro → Come ti sposti):
 - nei filtri c'è **Solo posti accessibili** (con la categoria dei bagni diventa "bagni accessibili");
 - compaiono i **parcheggi per disabili** (stalli con `parking_space=disabled` o `capacity:disabled`), che senza la casella restano nascosti come gli altri stalli singoli.
 
-## Navigazione (dalla prossima versione)
+## Navigazione (dalla versione 0.9.0)
 
 Nella scheda di un punto di interesse c'è **Indicazioni**: apre una schermata con la prossima svolta (freccia, nome della strada, distanza), la mappa con il percorso e la posizione, le svolte successive con la distanza tra l'una e l'altra, e quanto manca in distanza e tempo. Si sceglie il mezzo (a piedi, in bici, in auto); il percorso lo calcola **BRouter** sul telefono, con i segmenti del pacchetto Percorsi.
 

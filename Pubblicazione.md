@@ -55,3 +55,9 @@ A ogni nuovo rilascio di Overture la pipeline confronta tutte le fonti del rilas
 ## Modelli dell'assistente
 
 Si pubblicano a mano con `tools/data-pipeline/scripts/upload_hf.py`, mai dalla pipeline automatica: il repository nasce privato e diventa pubblico solo con un'opzione esplicita, e lo script rifiuta di pubblicare pesi addestrati su testi con licenza non verificata.
+
+## Parti che non fermano una regione
+
+- **Anteprima**: tre tentativi di estrazione da build.protomaps.com; se non risponde la regione esce con l'anteprima già pubblicata (o senza), invece di perdere punti di interesse e percorsi già costruiti.
+- **Punti di interesse**: se alcune richieste a Overpass (usato solo quando gli estratti Geofabrik non ci sono) falliscono e la regione ha già punti di interesse pubblicati, la regione fallisce e restano quelli pubblicati, invece di sostituirli con un elenco parziale. Lo stesso per le guide quando quelle pubblicate non si riescono a leggere.
+- **Numeri civici**: una cella che nell'indice pubblicato è già divisa in celle più piccole passa subito a quelle, senza essere ricostruita a ogni giro.
