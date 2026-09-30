@@ -18,7 +18,7 @@ Due modalità:
 
 ## Addestramento
 
-- LoRA con Unsloth su una GPU AMD, poi unito al modello e convertito in GGUF Q4_K_M con una matrice d'importanza calcolata sulle domande di viaggio.
+- LoRA con Unsloth (i modelli pubblicati sono addestrati su una GPU AMD), poi unito al modello e convertito in GGUF Q4_K_M con una matrice d'importanza calcolata sulle domande di viaggio.
 - Dataset di circa 7.300 esempi costruiti da Wikivoyage e Wikipedia in italiano, un quarto sono rifiuti ("il contesto non contiene informazioni…").
 - Valutazione su 11 regioni mai viste in addestramento, con domande scritte a mano.
 
@@ -26,6 +26,24 @@ Due modalità:
 |---|---|---|
 | Base (ufficiale) | 8-58% sulle domande riformulate | 1-9% |
 | Addestrato da noi | 96-100% | 3-6% |
+
+### GPU AMD e NVIDIA
+
+Il training parte da un unico script, `train_auto.py`, sia con AMD (ROCm) sia con NVIDIA (CUDA), su Windows o Linux: sceglie la GPU dedicata con più memoria, usa Unsloth se è installato (altrimenti peft) e controlla che la memoria video non sia già occupata da altri programmi. `run_train_nvidia.sh` è solo un wrapper per Linux/WSL.
+
+Prova del 30 settembre 2026 su una **GTX 1660 SUPER** (6 GB, Windows, Qwen3-0.6B, pochi passi per configurazione):
+
+| Configurazione | Secondi per passo |
+|---|---|
+| Unsloth fp32 | 52-55 |
+| Unsloth fp16 | 98-100 |
+| Unsloth 4 bit (QLoRA) | circa 99 |
+| peft fp16 | 116-120 |
+
+- **Sulle GTX 16xx si allena in fp32**: misurato circa 1,8 volte più veloce di fp16 con Unsloth. Vale solo con Unsloth e senza 4 bit (le altre combinazioni non sono state misurate in fp32 e restano in fp16). Le schede recenti (Ampere e successive, e le AMD) usano bf16 come prima.
+- La memoria della scheda arriva a circa 5,8 GB su 6 in tutte le configurazioni (batch 4, compresi circa 0,6 GB usati da altri programmi).
+- Il compositore del desktop di Windows (`dwm`) occupa sempre un po' di memoria sulla scheda collegata al monitor: non si può chiudere, quindi non conta come "memoria occupata da altri" nel controllo prima del training.
+- Con 4 bit la prova è stata troppo breve per escludere perdite non numeriche (NaN); lo script su Linux/WSL non è ancora stato provato.
 
 I modelli pubblicati (dal 28 settembre 2026, con la versione 0.8.0) sono addestrati su 12.677 esempi, con anche le pagine delle città di Wikivoyage e domande fuori tema più varie. Rispetto ai precedenti, addestrati su circa 7.300 esempi, rifiutano come prima le domande a cui la guida non risponde, anche quelle sulle città (100%). Sulle città rispondono molto più vicino alla guida (somiglianza con la risposta attesa 0,74-0,81 contro 0,44-0,56). Sui paesi il 4B migliora (0,72 contro 0,66), il 2B resta simile e lo 0,8B perde un poco (0,67 contro 0,70): per lui è prevista una prova con un addestramento più lungo.
 
