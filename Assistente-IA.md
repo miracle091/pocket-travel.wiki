@@ -7,7 +7,20 @@ L'assistente non "sa" le cose da solo: **cerca nella guida del paese, nelle guid
 Due modalità:
 
 - **Sul dispositivo** – un modello scaricato sul telefono, funziona offline.
-- **Online** – con una chiave API personale dell'utente; le domande vanno direttamente al servizio scelto, mai a un server nostro. Se il servizio risponde che il modello scelto non esiste (HTTP 404, o 400 che parla del modello) l'app mostra un messaggio apposito che invita a correggerne il nome o a scegliere Automatico; gli altri errori restano generici.
+- **Online** – con una chiave API personale dell'utente; le domande vanno direttamente al servizio scelto, mai a un server nostro. Se il servizio risponde che il modello scelto non esiste (HTTP 404, o 400 che parla del modello) l'app mostra un messaggio apposito che invita a correggerne il nome o a scegliere Automatico. Se rifiuta la chiave (HTTP 401 o 403: scaduta o revocata) il messaggio lo dice, con il pulsante "Rimuovi chiave" per inserirne una nuova. Gli altri errori restano generici.
+
+## Configurazione e scheda IA
+
+L'assistente si configura in **Altro → Impostazioni → Assistente IA**: il modo (solo quelli che il telefono regge: sotto i 4 GB di RAM solo Online), i modelli da scaricare o eliminare, oppure servizio, chiave API e modello online. È la stessa logica (lo stesso ViewModel) della chat: fuori da una regione basta, la regione conta solo quando si fa una domanda.
+
+La scheda **IA** nell'hub di una regione compare solo quando l'assistente è utilizzabile (`AiAvailability`): una chiave API salvata, oppure almeno un modello scaricato tra quelli visibili per la RAM del telefono e la lingua delle guide (un modello addestrato in italiano, con le guide in inglese, non conta). Chi non ha configurato nulla non vede una scheda vuota; il primo avvio lo dice ("Finché non lo scarichi, la scheda IA non compare nei paesi"). Lo stato si ricalcola subito quando si salva o si toglie la chiave, quando si scarica o si elimina un modello e quando cambia la lingua; se la scheda IA era aperta e l'assistente non è più disponibile si torna alla Guida.
+
+Nella scheda IA restano il selettore del modo e il menu ⋮ (misura della velocità del modello, eliminazione del modello o della chiave). Due casi intermedi hanno un riquadro apposito:
+
+- **chiave salvata, ma modo "Sul dispositivo" senza modello**: la scheda c'è grazie alla chiave, quindi propone "Usa online" o "Rimuovi chiave" (se è scaduta);
+- **scaricato un modello diverso da quello scelto**: propone "Usa <modello scaricato>" o "Scarica <modello scelto>".
+
+La chiave è cifrata e resta sul telefono (vedi [[Privacy e sicurezza|Privacy-e-sicurezza]]); cambiando servizio si cancella, perché vale solo per il suo servizio.
 
 ## Modelli sul telefono
 
@@ -15,6 +28,15 @@ Due modalità:
 - Un modello per **fascia di memoria**: 0,8B con 4 GB di RAM, 2B con 8 GB, 4B con 12 GB. Sotto i 4 GB resta solo la modalità online.
 - Solo modelli **non gated** (Apache 2.0 o MIT): si scaricano senza account né token. Per questo niente Gemma.
 - Due gruppi: **Ufficiali** (Qwen come li pubblicano gli autori) e **Addestrati da noi** (predefiniti), pubblicati su [huggingface.co/pockettravel](https://huggingface.co/pockettravel).
+- **Download dei modelli**: si interrompe appena supera la dimensione attesa dal catalogo (contando anche la parte già scaricata di un download ripreso), invece di riempire il disco fino alla fine della risposta.
+
+### Robustezza del motore nativo
+
+- **Prompt troppo lungo**: si taglia l'inizio del contenuto della domanda (il contesto della guida), tenendo l'apertura del turno utente e la coda del template (`<|im_start|>assistant` in poi), tokenizzate a parte: i token speciali fanno da confine. Tagliare la coda, come prima, toglieva l'apertura del turno dell'assistente e il modello rispondeva in modo incoerente. Vale solo per il formato ChatML, l'unico usato.
+- **Shift del contesto**: scarta metà dei token più vecchi, ma sul primo turno preserva l'apertura del turno utente; se lo shift non è possibile la generazione si ferma come al limite dei token, con cache e posizioni coerenti.
+- **Errori di decodifica**: arrivano a Kotlin come errore, non come fine della generazione (prima una risposta troncata sembrava finita).
+- **UTF-8**: un carattere spezzato tra due token resta in attesa (al più 3 byte) fino al token dopo; le sequenze non valide diventano U+FFFD subito.
+- **Libreria nativa non caricabile** (ABI non supportata, file mancante): l'errore porta il motore in uno stato di errore definitivo invece di far terminare il processo o lasciarlo bloccato in inizializzazione.
 
 ## Addestramento
 

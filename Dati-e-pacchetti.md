@@ -10,11 +10,12 @@
 | Numeri civici | OpenStreetMap e i registri ufficiali degli indirizzi di decine di paesi, raccolti da Overture Maps | ODbL per OpenStreetMap; per gli altri la licenza di ogni registro (per lo più CC BY 4.0, Licence Ouverte o pubblico dominio), elencata nella schermata Licenze |
 | Percorsi | segmenti di BRouter (da OpenStreetMap) | ODbL |
 | Orari dei mezzi pubblici | reti GTFS degli enti: copia del Mobility Database, opentransportdata.swiss, Bus Open Data Service | quella di ogni rete (CC0, CC BY, CC BY-SA, ODbL, Licence Ouverte, OGL, condizioni del NAP spagnolo, del CRTM e di opentransportdata.swiss), elencata nella schermata Licenze |
+| Ambasciate e consolati (oltre a quelli dei punti di interesse) | Wikidata | CC0 |
 | Numeri di emergenza | tabella fissa costruita da fonti governative (Canada, Regno Unito) e confrontata con Wikipedia, Wikidata e Wikivoyage | varie (Open Government Licence, CC BY-SA, CC0) |
 
 ## Niente server: file statici
 
-Tutto è pubblicato come file statici su GitHub: il catalogo (`manifest.json`) su GitHub Pages, i pacchetti come allegati delle release del repository. Non c'è niente da mantenere acceso e nessun dato degli utenti passa da noi.
+Tutto è pubblicato come file statici su GitHub: il catalogo (`manifest.json`) su GitHub Pages, i pacchetti come allegati delle release del repository. Non c'è niente da mantenere acceso e nessun dato degli utenti passa da noi. Il catalogo e gli altri indici JSON sono firmati, e l'app rifiuta quelli senza una firma valida (vedi [[Privacy e sicurezza|Privacy-e-sicurezza]]).
 
 Limite di cui tenere conto: una release di GitHub regge al massimo 1000 file. Per questo i pacchetti sono divisi in più release (per continente o per paese grande) e i file vecchi vengono tolti quando né il catalogo nuovo né quello precedente li usano più (così chi sta scaricando durante l'aggiornamento non resta a metà).
 
@@ -32,7 +33,14 @@ Ogni regione (nella schermata **Nazioni** dell'app) ha contenuti che si scarican
 
 Nel **primo avvio** si possono già scaricare più regioni: in cima quelle del proprio paese e dei paesi vicini (quelle il cui riquadro tocca quello del paese: non c'è una tabella dei confini), una ricerca, e per ogni regione scelta i pacchetti da scaricare, con il totale dei MB.
 
-Le **guide** invece sono un pacchetto unico per tutto il mondo: pesano poco (circa 1,5 MB compresse) e così si può leggere la guida di qualunque paese.
+Le **guide** invece sono un pacchetto unico per tutto il mondo: pesano poco (circa 1,5 MB compresse) e così si può leggere la guida di qualunque paese. Nello stesso `guides.db` (e in `guides-en.db`) c'è anche la tabella delle ambasciate e dei consolati di tutto il mondo (vedi sotto).
+
+## Ambasciate e consolati da Wikidata
+
+OpenStreetMap ha molte rappresentanze diplomatiche, ma spesso senza tipo, sito o email, e in molti paesi ne mancano. Per questo le guide portano anche la tabella `diplomatic_missions`, circa 10 mila ambasciate, consolati generali e consolati da **Wikidata** (CC0), con paese che invia e paese che ospita (codici ISO), tipo, nome in italiano e in inglese (o, se mancano, in un'altra lingua), città, indirizzo, telefono, sito, email e, quando ci sono, le coordinate.
+
+- **Pipeline**: `wikidata_missions.py` interroga l'endpoint SPARQL di Wikidata con una query per tipo e una per proprietà (una sola query con tutti gli `OPTIONAL` va in timeout) e scarta le missioni chiuse (data di fine passata) e quelle senza codice ISO del paese. Ha un tetto di 15 minuti in tutto e rifiuta un risultato sotto le 6000 righe, che sarebbe quasi certamente un errore. I valori si controllano prima di scriverli (righe con colonne sbagliate o campi obbligatori vuoti saltate, coordinate fuori dai limiti tolte) e il file si scrive in modo atomico. Se Wikidata non risponde si ricopia la tabella dal `guides.db` già pubblicato; senza nemmeno quella le guide escono senza tabella, con un avviso: non falliscono mai per questo.
+- **Sul telefono**: la tabella entra nel database dell'app con l'importazione delle guide (schema Room 18, migrazione da 17 a 18 che crea la tabella vuota). Un'app più vecchia la ignora. Nella scheda emergenze della guida le rappresentanze del paese di chi viaggia si fondono con i punti di interesse OSM della regione: una missione già presente su OSM (stesso telefono, o nome simile dello stesso tipo) non si ripete e completa il punto con tipo e recapiti mancanti. Con l'ultima posizione nota, in cima ci sono fino a 3 rappresentanze entro 100 km, con la distanza ("Vicino a te"), poi le altre ("Nel resto del paese"). Il sito, modificabile da chiunque su Wikidata, si apre solo se è un indirizzo `http`/`https`.
 
 ## Due lingue
 
@@ -48,7 +56,8 @@ Dalla versione 0.9.0 guide e città esistono anche in inglese, prese dalle **pag
 
 - **Categorie** decise in `core:poi` (condiviso con la pipeline): "Da vedere" diviso per tipo, e sempre meno punti in "Altro"; quello che non serve a chi viaggia (servizi sociali, depositi, armadietti per pacchi…) non si pubblica proprio.
 - **Orari e indirizzo** per cibo, alloggi, farmacie, ospedali, ambulatori, negozi e rappresentanze diplomatiche; **sito ed email** per alloggi e rappresentanze. Se manca il nome, per queste categorie si usa il marchio (`brand`).
-- **Rappresentanze diplomatiche** anche col tag più recente `office=diplomatic`, con il paese rappresentato: la guida mostra ambasciate e consolati del paese di chi viaggia (la nazionalità scelta nell'app).
+- **Rappresentanze diplomatiche** anche col tag più recente `office=diplomatic`, con il paese rappresentato: la guida mostra ambasciate e consolati del paese di chi viaggia (la nazionalità scelta nell'app), uniti a quelli di Wikidata (vedi sopra).
+- **Conteggio pubblicato**: il catalogo porta il numero di punti di interesse di ogni regione (`poi.count`). La pipeline rifiuta un `poi.db` vuoto o con meno della metà dei punti di quello pubblicato (una risposta valida ma vuota di una fonte, non una regione che ha perso davvero metà dei punti) e tiene quello di prima.
 - **Nomi tradotti** (`name:en`, `name:it`) quando OpenStreetMap li ha: con alfabeti diversi fanno la differenza ("Kiyomizu-dera" invece di "清水寺"). Indirizzi e civici restano nella lingua del posto, come sui cartelli.
 - Le pensiline delle fermate (`shelter_type=public_transport`) si scartano: sarebbero centinaia di segnalini.
 - Il file `poi.db` cresce solo con **colonne facoltative in più**: le versioni vecchie dell'app leggono solo le colonne che conoscono.
@@ -66,6 +75,20 @@ Perché così:
 - scartato: leggere a pezzi un file grande dalle release di GitHub, come si fa per la mappa con Protomaps, per non rischiare i limiti di richieste di GitHub. Ogni cella è un download normale, controllato con sha256.
 
 Le fonti di Overture sono state lette una per una: entrano solo quelle di un elenco nel repository (`tools/data-pipeline/overture-address-sources.tsv`), e una fonte nuova o con la licenza cambiata resta fuori finché non la si rivede (la pipeline lo segnala con una issue). Il criterio è una licenza scritta dall'ente che pubblica i dati, trovata nei suoi testi o nei metadati del suo catalogo: per questo mancano il **Brasile** (l'IBGE dice solo che i file sono pubblici) e il **Mississippi** (solo un disclaimer), dove restano i civici di OpenStreetMap. Una fonte può essere ammessa tranne una zona: il Minnesota entra senza **Lake County**, che dichiara i suoi dati "non per terzi", tolta con il suo confine ufficiale del Census. I doppioni si tolgono prima di pubblicare: un civico di Overture si scarta se entro 30 metri c'è già lo stesso numero in OpenStreetMap.
+
+Le celle stanno su **12 release** (`address-cells-0` … `address-cells-11`, scelta con un hash stabile dell'id della cella), per restare lontani dal limite di 1000 file per release; all'inizio erano 6. Dodici è un multiplo di sei: una cella con hash modulo 12 minore di 6 resta dov'era, le altre passano alla release n+6 solo quando si rigenerano, e gli indirizzi già pubblicati in `address-grid.json` restano validi fino ad allora.
+
+Se una cella è già pubblicata e una delle due fonti (OpenStreetMap o Overture) fallisce, la cella non si ripubblica con i soli dati dell'altra: resta la versione pubblicata. Una cella mai pubblicata esce comunque, con quello che c'è.
+
+### Indice di ricerca degli indirizzi
+
+Per cercare un indirizzo nel Navigatore ("Via Roma 12", vedi [[Mappa|Mappa]]) ogni cella pubblica, accanto ai civici, un piccolo database SQLite, `addresses-search.db` (formato 2):
+
+- una tabella `street` con il nome della via, la città e una chiave di ricerca (minuscole, senza accenti, punteggiatura ridotta a spazi: la stessa funzione nella pipeline e nell'app);
+- una tabella `address` `WITHOUT ROWID`, con chiave primaria (via, civico) e coordinate relative a un'origine della cella, in pagine da 1 KB: file piccolo e ricerca per chiave primaria;
+- la via di ogni civico viene dalla fonte (Overture, `addr:street` di OSM) o, se manca, dalla strada con nome più vicina entro 50 m, presa dalle tile della mappa già scaricate per la cella.
+
+Nell'indice delle celle (`address-grid.json`) la voce `search` è **facoltativa**: le celle pubblicate prima non l'hanno e funzionano come sempre, solo senza ricerca. Una cella pubblicata senza indice si rigenera al suo turno anche se i civici non sono cambiati; se cambia solo l'indice, restano i civici pubblicati e cambia solo la versione della cella. Sul telefono le celle della regione si uniscono in un solo `addresses-search.db` per regione (vie uguali in celle diverse diventano una sola, coordinate ricalcolate su un'origine unica, ordinamento passando da un file temporaneo e non dalla memoria, che per milioni di civici non basterebbe). L'app lo legge con una connessione in sola lettura per regione, fuori da Room, che si chiude quando il file viene sostituito o eliminato.
 
 I civici per regione (solo OpenStreetMap) non si pubblicano più: le app più vecchie della 0.8.0, che non conoscono le celle, tengono quelli già scaricati ma non ne ricevono di nuovi. È un sacrificio scelto apposta, per avere un solo modo di pubblicare i civici da mantenere.
 

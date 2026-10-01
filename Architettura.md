@@ -20,19 +20,33 @@ L'app è divisa in moduli Gradle con una regola semplice: **ogni `feature` dipen
 - **Jetpack Compose + Material 3** per l'interfaccia, con layout adattivo per telefono e tablet.
 - **Hilt** per collegare le parti senza passarsi gli oggetti a mano.
 - **Room** (SQLite) per regioni installate, guide dei paesi e delle città con ricerca full-text (FTS4, tokenizer `unicode61` che riconosce anche le maiuscole accentate), punti di interesse, documenti e note cifrati.
-- **WorkManager** per download e aggiornamenti: sopravvivono alla chiusura dell'app e ai riavvii, e possono aspettare il Wi-Fi.
+- **WorkManager** per download e aggiornamenti: sopravvivono alla chiusura dell'app e ai riavvii, e possono aspettare il Wi-Fi. Il download di una regione gira in primo piano (tipo `dataSync`) con una notifica di avanzamento e "Annulla", così il sistema non lo ferma a schermo spento; da Android 12 un nuovo tentativo partito dallo sfondo non può avviarlo in primo piano e scarica senza notifica.
 - **MapLibre** per la mappa, **BRouter** per i percorsi, **llama.cpp** per l'assistente: i sorgenti di BRouter e llama.cpp sono copiati in `third-party/`, per avere build riproducibili. In BRouter due aggiunte nostre, segnate nel codice: `TurnInstructions` (lettura delle svolte, i cui campi sono privati del package) e `RoutingEngine.getProgress`, una stima dell'avanzamento del calcolo per la barra della navigazione (ricerca rapida 10% per vicinanza in linea d'aria, ricerca esatta 88% per costo raggiunto rispetto a quello della prima, ricostruzione 2%; tarata su Milano-Roma in auto).
 - **OkHttp** per i download, **CameraX** per le foto dei documenti.
 
 ## Database
 
-Un solo database, `region.db`. Le guide di tutto il mondo sono una tabella con indice full-text; i punti di interesse sono per regione. Ogni cambio di schema ha la sua migrazione, verificata da test sul dispositivo (niente "cancella e ricrea": si perderebbero i dati scaricati).
+Un solo database, `region.db`. Le guide di tutto il mondo sono una tabella con indice full-text; i punti di interesse sono per regione. Dalla versione 18 dello schema c'è anche `diplomatic_missions` (ambasciate e consolati da Wikidata, che arrivano con il pacchetto delle guide). L'indice di ricerca degli indirizzi invece non è in Room: è un file SQLite per regione (`addresses-search.db`), letto da `AddressSearchRepository` con una connessione in sola lettura per regione, tenuta aperta tra una ricerca e l'altra (così SQLite riusa le query già preparate) e chiusa quando il file viene sostituito o eliminato, cosa che si controlla a ogni ricerca. Ogni cambio di schema ha la sua migrazione, verificata da test sul dispositivo (niente "cancella e ricrea": si perderebbero i dati scaricati).
 
 Le migrazioni sono **una per versione rilasciata dell'app** (da 0.4.0 a 0.5.0, da 0.5.0 a 0.6.0…), non una per ogni cambio fatto durante lo sviluppo: gli schemi intermedi mai usciti non esistono sui telefoni degli utenti, e così le migrazioni restano poche e leggibili. Chi avesse una build di sviluppo con uno schema intermedio riparte da zero.
 
+## Navigatore: guida, servizio e notifica
+
+La guida passo passo vive nella scheda Navigatore dell'hub della regione (`NavigationGuidance`), non in una rotta di navigazione a parte: il `NavigationViewModel` lo crea l'hub e lo passa alla scheda, e resta il **proprietario del GPS e del tracking**.
+
+- **`NavigationSession`** (singleton) fa da ponte tra il ViewModel e il servizio: il ViewModel scrive uno stato da mostrare (svolta, distanza, strada, tempo e ora di arrivo; `null` = nessuna guida) e dalla notifica tornano le richieste "Termina" e "apri il Navigatore". Nessuno dei due conosce l'altro.
+- **`NavigationService`** è un servizio in primo piano di tipo `location`: non traccia nulla, tiene solo l'app in primo piano (senza, Android limita le posizioni a schermo spento e la guida si bloccherebbe) e disegna la notifica dallo stato della sessione, al massimo una volta al secondo. Si ferma da solo quando lo stato torna `null`. Su Android 16 la notifica è un Live Update (`POST_PROMOTED_NOTIFICATIONS`).
+- Toccando la notifica, `MainActivity` (`onNewIntent`) passa la richiesta alla sessione e l'hub della regione porta in primo piano la scheda Navigatore.
+- Preferenze del Navigatore (`NavigationPreferences`, dalle Impostazioni): "Spegni il GPS all'arrivo", "Vibrazione a piedi" e la guida in corso, salvata per riprenderla dopo una chiusura forzata.
+- L'avviso di partenza ("Avvisami quando partire") è un `AlarmManager` con due receiver, uno per la notifica e uno che lo riprogramma dopo il riavvio (vedi [[Mappa|Mappa]]).
+
+## Assistente IA: quando compare
+
+`AiAvailability` (singleton in `feature:ai`) dice se l'assistente è utilizzabile: una chiave API salvata, o un modello scaricato tra quelli visibili per la RAM e la lingua delle guide. Combina due flussi, `AiSettingsStore.hasApiKeyFlow` e `LlmModelManager.downloadedModelIds` (per questo `LlmModelManager` è un singleton: una sola copia dello stato dei file), più un `refresh()` dopo un cambio di lingua. L'hub della regione nasconde la scheda IA quando è falso. La configurazione è un composable di `feature:ai` (`AiSettingsSection`) inserito nella schermata Impostazioni di `app`, con lo stesso ViewModel della chat.
+
 ## Lingua dell'app
 
-Italiano e inglese (dalla versione 0.9.0). La lingua si sceglie al primo avvio e in Altro; senza una scelta vale l'italiano se il telefono è in italiano, **l'inglese in tutti gli altri casi** (anche con un telefono in francese o tedesco, dove Android mostrerebbe altrimenti i testi di default, cioè l'italiano).
+Italiano e inglese (dalla versione 0.9.0). La lingua si sceglie al primo avvio e in Altro → Impostazioni; senza una scelta vale l'italiano se il telefono è in italiano, **l'inglese in tutti gli altri casi** (anche con un telefono in francese o tedesco, dove Android mostrerebbe altrimenti i testi di default, cioè l'italiano).
 
 - Da Android 13 è la **lingua per app di sistema** (`LocaleManager`, la stessa delle impostazioni del telefono); prima l'app la salva e la applica da sola all'avvio.
 - Il pacchetto per il Play Store non è diviso per lingua: la lingua si cambia dentro l'app, e servono sempre entrambe.

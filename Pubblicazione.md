@@ -5,17 +5,32 @@ Tre workflow di GitHub Actions:
 | Workflow | Quando | Cosa fa |
 |---|---|---|
 | `android-ci.yml` | a ogni push | compila, lint, test dell'app e della pipeline, controlli sul calendario delle regioni |
-| `publish-apk.yml` | a ogni nuova versione su `main` | firma l'APK, crea la release `vX.Y.Z` con le note dal CHANGELOG, aggiorna `app-status.json` (così l'app sa che c'è un aggiornamento) |
-| `publish-regions.yml` | ogni notte | rigenera un settimo delle regioni e un trentesimo delle celle dei civici, le guide in italiano e in inglese e, per ogni regione, le città nelle due lingue; unisce il catalogo, lo valida e lo pubblica su GitHub Pages |
+| `publish-apk.yml` | a ogni nuova versione su `main` | lint e test unitari, firma l'APK, crea la release `vX.Y.Z` con le note dal CHANGELOG, aggiorna e firma `app-status.json` (così l'app sa che c'è un aggiornamento) |
+| `publish-regions.yml` | ogni notte | rigenera un settimo delle regioni e un trentesimo delle celle dei civici, le guide in italiano e in inglese (con le ambasciate e i consolati da Wikidata) e, per ogni regione, le città nelle due lingue; unisce il catalogo, lo valida, lo firma e lo pubblica su GitHub Pages |
 
 ## Controlli prima di pubblicare i dati
 
 - Il catalogo viene **validato** (indirizzi consentiti, sha256, zoom, riquadri).
 - Se il nuovo catalogo **perde regioni** rispetto al precedente, la pubblicazione si ferma: è quasi sempre un errore, non una scelta.
+- Il **catalogo precedente è obbligatorio** per quel confronto e per la pulizia degli asset: solo un 404 vale come prima pubblicazione. Ogni altro esito (rete, errore 5xx) dopo i tentativi ferma la pubblicazione, invece di saltare in silenzio il confronto e la pulizia.
 - Se i dati richiedono una **versione dell'app non ancora rilasciata**, la pubblicazione si ferma.
 - Se il job delle celle dei civici fallisce, resta pubblicato l'indice delle celle della notte prima.
 - Se la parte inglese di guide o città fallisce, quella italiana si pubblica comunque e resta la versione inglese della notte prima.
-- Ogni job ha **solo i permessi che gli servono**.
+- `publish-apk.yml` esegue **lint e test unitari** prima di firmare: un cambio di versione su un commit con i test rossi non produce una release.
+- Ogni job ha **solo i permessi che gli servono**: in `publish-apk.yml` il permesso di scrittura ce l'ha solo il job che pubblica la release.
+- Ogni job ha un **tempo massimo** (`timeout-minutes`, da 10 minuti per il controllo della versione a 350 per gli shard delle regioni) e i download con `curl` della pipeline un limite di tempo (`--max-time`) e di velocità minima (`--speed-limit`): una connessione appesa fallisce e si riprova invece di tenere fermo il job fino al limite di 6 ore.
+- La pulizia degli asset non più usati riprova ogni cancellazione; se una non riesce (per esempio un 502 di GitHub) resta solo un avviso e l'asset lo toglie la pulizia della notte dopo, senza far fallire un job che ha già pubblicato.
+- `go-pmtiles` si installa da un solo script (`.github/scripts/install-go-pmtiles.sh`), con versione e sha256 fissati, uguale per tutti i job.
+
+## Firma del catalogo
+
+I JSON che l'app scarica sono firmati con ECDSA P-256 e SHA-256 (perché e come li verifica l'app: [[Privacy e sicurezza|Privacy-e-sicurezza]]): `manifest.json`, `transit.json` e `address-grid.json` da `publish-regions.yml`, dopo la validazione e prima del deploy su GitHub Pages; `app-status.json` da `publish-apk.yml`. Accanto a ogni file si pubblica `<nome>.sig`.
+
+- Firma lo script `.github/scripts/sign-files.sh`, con `openssl`. La chiave privata (PEM) arriva dal secret **`MANIFEST_SIGNING_KEY`**, passato solo al passo che firma; sta su disco, con permessi 0600, solo per la durata dello script. Dopo ogni firma lo script la verifica con la chiave pubblica derivata.
+- **Senza il secret il job fallisce**: pubblicare file non firmati romperebbe tutti gli utenti appena l'app richiede la firma. Anche una chiave che non è P-256 fa fallire il passo, perché l'app non verificherebbe nessuna firma.
+- Impostazione, una volta sola: si genera la chiave con `openssl ecparam -name prime256v1 -genkey -noout`, si ricava la chiave pubblica in DER e base64 da incorporare nell'app (`SyncConfig.MANIFEST_PUBLIC_KEY`) e si salva la chiave privata come secret del repository (`gh secret set MANIFEST_SIGNING_KEY`). I comandi esatti, compreso il controllo a mano di un file scaricato, sono in [`tools/data-pipeline/README.md`](https://github.com/miracle091/pocket-travel/blob/main/tools/data-pipeline/README.md). La chiave privata non va mai nel repository (il `.gitignore` esclude `*.pem`, `*.jks`, `*.keystore`, `*.p12` e `keystore.properties`).
+- **Ordine di rilascio**: prima una pubblicazione delle regioni con le firme (`publish-regions.yml`, che pubblica `.sig` accanto a ogni JSON), poi la versione dell'app che le verifica. Al contrario, l'app nuova troverebbe un catalogo senza firme e lo rifiuterebbe. Le app vecchie ignorano i file `.sig`.
+- Cambiare chiave vuol dire una nuova versione dell'app con la nuova chiave pubblica: le app con la chiave vecchia rifiuterebbero i file firmati con quella nuova.
 
 ## Limite di 6 ore
 
@@ -38,11 +53,11 @@ Il lavoro fatto non si perde, anche se una regione fallisce o un job muore:
 
 ## Mezzi pubblici
 
-Un job a parte pubblica gli orari delle reti di `tools/data-pipeline/transit-feeds.tsv` (solo reti con una licenza aperta confermata dal catalogo dell'ente): scarica la copia del feed GTFS dal Mobility Database, la converte in un piccolo database con 90 giorni di orari (`transit.db`, compresso con xz) e scrive l'indice `transit.json` accanto al catalogo. Una rete si ricostruisce solo se il feed è cambiato o dopo 7 giorni; se fallisce, resta quella pubblicata.
+Un job a parte pubblica gli orari delle reti di `tools/data-pipeline/transit-feeds.tsv` (solo reti con una licenza aperta confermata dal catalogo dell'ente; quelle escluse per la licenza le dichiara la guida della regione): scarica la copia del feed GTFS dal Mobility Database, la converte in un piccolo database con 90 giorni di orari (`transit.db`, compresso con xz) e scrive l'indice `transit.json` accanto al catalogo. Una rete si ricostruisce solo se il feed è cambiato o dopo 7 giorni; se fallisce, resta quella pubblicata.
 
 ## Tempi
 
-Quasi tre quarti del tempo di una generazione completa erano le richieste dei punti di interesse ai server Overpass pubblici (molti tentativi e attese). Ora i punti di interesse arrivano dagli estratti giornalieri di Geofabrik (gli stessi dati OpenStreetMap, filtrati con osmium in pochi secondi), e Overpass resta il ripiego se qualcosa va storto. Degli estratti Geofabrik si prendono solo le "foglie" che toccano il riquadro, scartando quelli che ne contengono altri: un estratto composto può avere il confine in comune con la foglia (`us` e `us-pacific` con `us/alaska`), quindi un punto sul bordo conta come dentro. Prima il Yukon scaricava tutti gli Stati Uniti e superava il tempo della regione. Tra i punti di interesse presi anche come aree (non solo come punti) ci sono stazioni, autostazioni, terminal dei traghetti, parcheggi e, dal 30 settembre 2026, i porti turistici. Regioni vicine dello stesso gruppo riusano gli estratti già filtrati e le parti già scaricate dei segmenti di percorso. Alcune cose si fanno una volta sola: i dump di Wikivoyage stanno nella cache di GitHub Actions per tutto il mese, e l'anteprima di una regione riparte dallo zoom già pubblicato invece di rifare ogni volta le estrazioni troppo grandi.
+Quasi tre quarti del tempo di una generazione completa erano le richieste dei punti di interesse ai server Overpass pubblici (molti tentativi e attese). Ora i punti di interesse arrivano dagli estratti giornalieri di Geofabrik (gli stessi dati OpenStreetMap, filtrati con osmium in pochi secondi), e Overpass resta il ripiego se qualcosa va storto. Degli estratti Geofabrik si prendono solo le "foglie" che toccano il riquadro, scartando quelli che ne contengono altri: un estratto composto può avere il confine in comune con la foglia (`us` e `us-pacific` con `us/alaska`), quindi un punto sul bordo conta come dentro. Prima il Yukon scaricava tutti gli Stati Uniti e superava il tempo della regione. Ogni regione prende poi solo gli estratti della propria nazione (codice ISO dell'indice Geofabrik, anche da `iso3166-2` o dal genitore; il riquadro solo se nessuno corrisponde): il riquadro della Norvegia comprende Svezia e Finlandia, quello dell'Arabia Saudita Egitto, Iran e Iraq. Norvegia da 3,7 a 1,3 GB di estratti, Arabia Saudita da 1,1 GB a 242 MB, Italia da 5,8 a 2,1 GB. I punti di interesse dei paesi confinanti dentro il riquadro restano nelle loro regioni. Se un estratto `-latest` risponde 404 o con redirect in loop si usa il file datato del giorno, anche per le aree di primo livello (in `asia/` e nella radice), i cui file datati si leggono dalla pagina dell'estratto: così Arabia Saudita e Isole Marshall non ripiegano più su Overpass. Tra i punti di interesse presi anche come aree (non solo come punti) ci sono stazioni, autostazioni, terminal dei traghetti, parcheggi e, dal 30 settembre 2026, i porti turistici. Regioni vicine dello stesso gruppo riusano gli estratti già filtrati e le parti già scaricate dei segmenti di percorso. Alcune cose si fanno una volta sola: i dump di Wikivoyage stanno nella cache di GitHub Actions per tutto il mese (a inizio mese, finché il dump nuovo non è finito, si usa quello datato precedente), e l'anteprima di una regione riparte dallo zoom già pubblicato invece di rifare ogni volta le estrazioni troppo grandi.
 
 ## Fonti Overture dei civici
 
@@ -58,6 +73,9 @@ Si pubblicano a mano con `tools/data-pipeline/scripts/upload_hf.py`, mai dalla p
 
 ## Parti che non fermano una regione
 
-- **Anteprima**: tre tentativi di estrazione da build.protomaps.com; se non risponde la regione esce con l'anteprima già pubblicata (o senza), invece di perdere punti di interesse e percorsi già costruiti.
+- **Anteprima**: prima di scaricare, la dimensione a ogni zoom si stima dall'indice della build (`pmtiles extract --dry-run`, pochi secondi): gli zoom chiaramente sopra il tetto di 10 MB non si scaricano (la Norvegia scaricava 112 e 43 MB per poi scartarli). Ogni estrazione ha un limite di 3 minuti e due tentativi; se build.protomaps.com non risponde la regione esce con l'anteprima già pubblicata (o senza), invece di perdere punti di interesse e percorsi già costruiti.
 - **Punti di interesse**: se alcune richieste a Overpass (usato solo quando gli estratti Geofabrik non ci sono) falliscono e la regione ha già punti di interesse pubblicati, la regione fallisce e restano quelli pubblicati, invece di sostituirli con un elenco parziale. Lo stesso per le guide quando quelle pubblicate non si riescono a leggere.
-- **Numeri civici**: una cella che nell'indice pubblicato è già divisa in celle più piccole passa subito a quelle, senza essere ricostruita a ogni giro.
+- **Numeri civici**: una cella che nell'indice pubblicato è già divisa in celle più piccole passa subito a quelle, senza essere ricostruita a ogni giro. Se una fonte (OpenStreetMap o Overture) fallisce su una cella già pubblicata, la cella resta com'era invece di uscire con i dati di una fonte sola. Le celle stanno su 12 release, `address-cells-0` … `address-cells-11` (prima 6), scelte con un hash dell'id (`ADDRESS_CELL_RELEASES`); con le celle ci sono anche gli indici di ricerca degli indirizzi (vedi [[Dati e pacchetti|Dati-e-pacchetti]]).
+- **Punti di interesse vuoti**: un `poi.db` vuoto o con meno della metà dei punti pubblicati (campo `poi.count` del catalogo; per le voci più vecchie si contano sul file pubblicato) fa fallire la regione, e resta il pacchetto pubblicato.
+- **Percorsi**: una tile di BRouter che nel riquadro della regione non ha strade (mare, costa al bordo) si salta, invece di far fallire la regione.
+- **Ambasciate da Wikidata**: se l'endpoint non risponde entro 15 minuti o il risultato è sotto le 6000 righe, le guide ricopiano la tabella già pubblicata (o escono senza, con un avviso); le guide non falliscono mai per questo.

@@ -10,10 +10,10 @@ Un'app di viaggio che funziona **senza connessione** e **senza un server nostro*
 
 - [[Architettura dell'app|Architettura]] – moduli, librerie, come sono collegati.
 - [[Dati e pacchetti|Dati-e-pacchetti]] – da dove vengono guide, mappe, punti di interesse e civici, e come arrivano sul telefono.
-- [[Mappa|Mappa]] – mappa offline, anteprima, mappa del mondo online.
-- [[Assistente IA|Assistente-IA]] – modelli sul telefono, ricerca nella guida, addestramento.
-- [[Privacy e sicurezza|Privacy-e-sicurezza]] – niente account, documenti cifrati, chiavi.
-- [[Pubblicazione|Pubblicazione]] – workflow di GitHub, controlli, versioni.
+- [[Mappa|Mappa]] – mappa offline, anteprima, mappa del mondo online, Navigatore e guida passo passo.
+- [[Assistente IA|Assistente-IA]] – modelli sul telefono, configurazione, ricerca nella guida, addestramento.
+- [[Privacy e sicurezza|Privacy-e-sicurezza]] – niente account, documenti cifrati, posizione, catalogo firmato, chiavi.
+- [[Pubblicazione|Pubblicazione]] – workflow di GitHub, controlli, firma del catalogo, versioni.
 
 ## In breve
 
