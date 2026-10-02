@@ -32,11 +32,11 @@ Le migrazioni sono **una per versione rilasciata dell'app** (da 0.4.0 a 0.5.0, d
 
 ## Navigatore: guida, servizio e notifica
 
-La guida passo passo vive nella scheda Navigatore dell'hub della regione (`NavigationGuidance`), non in una rotta di navigazione a parte: il `NavigationViewModel` lo crea l'hub e lo passa alla scheda, e resta il **proprietario del GPS e del tracking**.
+La guida passo passo vive nel Navigatore (`NavigationGuidance`), non in una rotta di navigazione a parte. Il Navigatore compare in due posti, la barra principale e la scheda Navigatore dell'hub di una regione, ma pianificatore (`NavigationPlannerViewModel`) e guida (`NavigationViewModel`) sono **uno solo per l'app**, legati all'activity e non alla schermata: i due posti mostrano la stessa meta e la stessa guida, e una guida avviata da una parte non compare dall'altra come interrotta. Il `NavigationViewModel` resta il **proprietario del GPS e del tracking**. Il catalogo e i download dei Percorsi mancanti stanno nel modulo `app` (`RoutingDownloadViewModel`), che `feature:map` non vede: li passa al Navigatore come funzioni.
 
 - **`NavigationSession`** (singleton) fa da ponte tra il ViewModel e il servizio: il ViewModel scrive uno stato da mostrare (svolta, distanza, strada, tempo e ora di arrivo; `null` = nessuna guida) e dalla notifica tornano le richieste "Termina" e "apri il Navigatore". Nessuno dei due conosce l'altro.
 - **`NavigationService`** è un servizio in primo piano di tipo `location`: non traccia nulla, tiene solo l'app in primo piano (senza, Android limita le posizioni a schermo spento e la guida si bloccherebbe) e disegna la notifica dallo stato della sessione, al massimo una volta al secondo. Si ferma da solo quando lo stato torna `null`. Su Android 16 la notifica è un Live Update (`POST_PROMOTED_NOTIFICATIONS`).
-- Toccando la notifica, `MainActivity` (`onNewIntent`) passa la richiesta alla sessione e l'hub della regione porta in primo piano la scheda Navigatore.
+- Toccando la notifica, `MainActivity` (`onNewIntent`) passa la richiesta alla sessione: se è aperto l'hub di una regione passa alla sua scheda Navigatore, altrimenti si apre il Navigatore della barra principale.
 - Preferenze del Navigatore (`NavigationPreferences`, dalle Impostazioni): "Spegni il GPS all'arrivo", "Vibrazione a piedi" e la guida in corso, salvata per riprenderla dopo una chiusura forzata.
 - L'avviso di partenza ("Avvisami quando partire") è un `AlarmManager` con due receiver, uno per la notifica e uno che lo riprogramma dopo il riavvio (vedi [[Mappa|Mappa]]).
 
