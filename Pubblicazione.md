@@ -36,7 +36,7 @@ I JSON che l'app scarica sono firmati con ECDSA P-256 e SHA-256 (perché e come 
 
 GitHub interrompe un job dopo 6 ore, e un job interrotto non consegna niente: il 28 settembre 2026 una rigenerazione completa si è fermata dopo 258 regioni su 355, senza pubblicarne nessuna. Per questo:
 
-- ogni gruppo di regioni (shard) non ne inizia altre dopo 290 minuti: pubblica quelle fatte e **rimanda** le altre;
+- ogni gruppo di regioni (shard) non ne inizia altre dopo 280 minuti: pubblica quelle fatte e **rimanda** le altre;
 - il job di pubblicazione **rilancia da solo** le regioni rimandate in una nuova esecuzione, al massimo quattro volte di fila (le guide, la mappa del mondo e i civici non si rifanno nelle continuazioni);
 - una sola regione non può durare più di 45 minuti (la più lenta misurata, il Tibet alla prima generazione, ne ha presi 34);
 - il peso delle regioni per dividerle tra gli shard è il tempo dell'ultima generazione completa; per quelle mai misurate si stimano 50 secondi per tile.
@@ -50,6 +50,8 @@ Il lavoro fatto non si perde, anche se una regione fallisce o un job muore:
 - ogni regione si controlla da sola: un frammento non valido si scarta con un avviso e le altre regioni si pubblicano;
 - le regioni fallite (con il motivo: tempo scaduto, upload, errore) si riprovano una volta nella prima continuazione;
 - il riepilogo dell'esecuzione dice l'esito di ogni frammento (pubblicato, recuperato, scartato, superato).
+
+Alla prova dei fatti (1° ottobre 2026): un'esecuzione notturna annullata a metà aveva lasciato 38 frammenti, e tutte e 38 le regioni sono entrate nel catalogo con l'esecuzione successiva, che poi ha svuotato `region-fragments`; nello stesso giorno una continuazione è partita con la sola regione fallita da riprovare, e un'altra con 33 regioni (28 rimandate per il tempo più quelle fallite), pubblicate tutte.
 
 ## Mezzi pubblici
 

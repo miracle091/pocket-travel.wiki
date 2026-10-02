@@ -76,6 +76,16 @@ Perché così:
 
 Le fonti di Overture sono state lette una per una: entrano solo quelle di un elenco nel repository (`tools/data-pipeline/overture-address-sources.tsv`), e una fonte nuova o con la licenza cambiata resta fuori finché non la si rivede (la pipeline lo segnala con una issue). Il criterio è una licenza scritta dall'ente che pubblica i dati, trovata nei suoi testi o nei metadati del suo catalogo: per questo mancano il **Brasile** (l'IBGE dice solo che i file sono pubblici) e il **Mississippi** (solo un disclaimer), dove restano i civici di OpenStreetMap. Una fonte può essere ammessa tranne una zona: il Minnesota entra senza **Lake County**, che dichiara i suoi dati "non per terzi", tolta con il suo confine ufficiale del Census. I doppioni si tolgono prima di pubblicare: un civico di Overture si scarta se entro 30 metri c'è già lo stesso numero in OpenStreetMap.
 
+Lo "stesso numero" si confronta senza spazi né maiuscole, e con bis, ter e quater scritti come una lettera: in Francia Overture (dalla BAN) scrive "12B" dove OpenStreetMap ha "12 bis", "12bis" o "12b". Un civico di OpenStreetMap con più numeri ("12;14") o un intervallo ("20-24") copre ogni numero della lista e i due estremi, non quelli in mezzo. "12", "12A" e "12B" restano civici diversi, e quello mostrato nell'app è sempre scritto come nella fonte. Misura sui dati veri (ottobre 2026), quota dei civici di Overture che restano come nuovi:
+
+| Zona | Prima | Dopo |
+|---|---|---|
+| Parigi, XI arrondissement | 23,1% | 17,7% |
+| Utrecht | 5,5% | 5,0% |
+| Bologna | 4,7% | 4,7% |
+
+Quasi tutto il resto sono davvero civici diversi e vicini. Non si uniscono di proposito un numero senza lettera e uno con la lettera ("12" e "12a"): nei Paesi Bassi Overture non ha le lettere, ma unirli toglierebbe anche i "12" veri accanto ai "12a".
+
 Le celle stanno su **12 release** (`address-cells-0` … `address-cells-11`, scelta con un hash stabile dell'id della cella), per restare lontani dal limite di 1000 file per release; all'inizio erano 6. Dodici è un multiplo di sei: una cella con hash modulo 12 minore di 6 resta dov'era, le altre passano alla release n+6 solo quando si rigenerano, e gli indirizzi già pubblicati in `address-grid.json` restano validi fino ad allora.
 
 Se una cella è già pubblicata e una delle due fonti (OpenStreetMap o Overture) fallisce, la cella non si ripubblica con i soli dati dell'altra: resta la versione pubblicata. Una cella mai pubblicata esce comunque, con quello che c'è.
