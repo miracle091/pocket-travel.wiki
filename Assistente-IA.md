@@ -9,6 +9,10 @@ Due modalità:
 - **Sul dispositivo** – un modello scaricato sul telefono, funziona offline.
 - **Online** – con una chiave API personale dell'utente; le domande vanno direttamente al servizio scelto, mai a un server nostro. Se il servizio risponde che il modello scelto non esiste (HTTP 404, o 400 che parla del modello) l'app mostra un messaggio apposito che invita a correggerne il nome o a scegliere Automatico. Se rifiuta la chiave (HTTP 401 o 403: scaduta o revocata) il messaggio lo dice, con il pulsante "Rimuovi chiave" per inserirne una nuova. Gli altri errori restano generici.
 
+### "Portami a…": navigazione dall'assistente
+
+Una domanda che comincia con un comando di navigazione ("portami al Colosseo a piedi", "indicazioni per Via Roma 12", "come arrivo all'aeroporto in macchina", "take me to the station by bike", "how do I get to the Louvre") non va al modello: la riconoscono regole fisse sul telefono (`parseNavigationRequest`), che tolgono il comando, il mezzo e preposizioni e articoli davanti alla meta. Il Navigatore si apre con il mezzo chiesto e la ricerca della meta già compilata: si sceglie il risultato e si preme **Avvia**, che fa da conferma. Vale in tutte e due le modalità e senza modello, e in modalità Online la richiesta non va al servizio: meta e posizione non escono dal telefono. "Come arrivare a…" e "come si arriva" restano domande per la guida (la sezione "Come arrivare" di Wikivoyage), non comandi.
+
 ## Configurazione e scheda IA
 
 L'assistente si configura in **Altro → Impostazioni → Assistente IA**: il modo (solo quelli che il telefono regge: sotto i 4 GB di RAM solo Online), i modelli da scaricare o eliminare, oppure servizio, chiave API e modello online. È la stessa logica (lo stesso ViewModel) della chat: fuori da una regione basta, la regione conta solo quando si fa una domanda.
