@@ -17,7 +17,7 @@
 
 Tutto è pubblicato come file statici su GitHub: il catalogo (`manifest.json`) su GitHub Pages, i pacchetti come allegati delle release del repository. Non c'è niente da mantenere acceso e nessun dato degli utenti passa da noi. Il catalogo e gli altri indici JSON sono firmati, e l'app rifiuta quelli senza una firma valida (vedi [[Privacy e sicurezza|Privacy-e-sicurezza]]).
 
-Limite di cui tenere conto: una release di GitHub regge al massimo 1000 file. Per questo i pacchetti sono divisi in più release (per continente o per paese grande) e i file vecchi vengono tolti quando né il catalogo nuovo né quello precedente li usano più (così chi sta scaricando durante l'aggiornamento non resta a metà).
+Limite di cui tenere conto: una release di GitHub regge al massimo 1000 file. Per questo i pacchetti delle regioni sono distribuiti su 32 release (`region-data-r00` … `region-data-r31`), ciascuna regione sempre sulla stessa in base al suo identificativo: circa 140 file per release, con margine per il doppio delle regioni senza dover dividere nulla a mano. Le vecchie release per continente si svuotano man mano che le regioni si rigenerano e vengono tolte quando restano vuote. I file vecchi vengono tolti quando né il catalogo nuovo né quello precedente li usano più (così chi sta scaricando durante l'aggiornamento non resta a metà).
 
 ## Contenuti separati
 
