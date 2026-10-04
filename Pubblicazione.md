@@ -1,11 +1,12 @@
 # Pubblicazione
 
-Tre workflow di GitHub Actions:
+Quattro workflow di GitHub Actions:
 
 | Workflow | Quando | Cosa fa |
 |---|---|---|
 | `android-ci.yml` | a ogni push | compila, lint, test dell'app e della pipeline, controlli sul calendario delle regioni; il job `device-tests` lancia in parallelo i test sul dispositivo su un emulatore (API 34, x86_64, con KVM): interfaccia Compose, rotte di navigazione, migrazioni Room e installazione dei pacchetti; i test che chiedono il modello GGUF o i segmenti `.rd5` si saltano da soli |
-| `publish-apk.yml` | a ogni nuova versione su `main` | lint e test unitari, firma l'APK, crea la release `vX.Y.Z` con le note dal CHANGELOG, aggiorna e firma `app-status.json` (così l'app sa che c'è un aggiornamento) |
+| `publish-apk.yml` | a ogni nuova versione su `main`, o a mano | lint e test unitari, firma l'APK, crea la release `vX.Y.Z` con le note dal CHANGELOG, aggiorna e firma `app-status.json` (così l'app sa che c'è un aggiornamento); a mano aggiorna solo `app-status.json` (vedi sotto) |
+| `release-notes.yml` | a ogni push su `main` che cambia `CHANGELOG.md`, o a mano | riallinea le note delle release `vX.Y.Z` alle sezioni del CHANGELOG (`sync-release-notes.sh`): una voce aggiunta dopo un rilascio, come un cambiamento incompatibile emerso più tardi, arriva anche nella release; modifica solo le note diverse |
 | `publish-regions.yml` | ogni notte | rigenera un settimo delle regioni e un trentesimo delle celle dei civici, le guide in italiano e in inglese (con le ambasciate e i consolati da Wikidata) e, per ogni regione, le città nelle due lingue; unisce il catalogo, lo valida, lo firma e lo pubblica su GitHub Pages; il lunedì controlla le fonti dei dati vaccinali, e con la variabile `TRANSLATE_GUIDES` uguale a `true` arricchisce le guide dall'altra lingua (oggi spenta) |
 
 ## Controlli prima di pubblicare i dati
@@ -35,6 +36,16 @@ I JSON che l'app scarica sono firmati con ECDSA P-256 e SHA-256 (perché e come 
 - **`publishedAt`**: prima della firma ogni JSON riceve l'ora di pubblicazione (secondi Unix): `jq` nei workflow per `manifest.json`, `transit.json` e `app-status.json`, il generatore (`GenerateAddressGrid`) per `address-grid.json`. L'app rifiuta un file più vecchio dell'ultimo accettato.
 - **Ordine di rilascio**: prima una pubblicazione delle regioni con le firme (`publish-regions.yml`, che pubblica `.sig` accanto a ogni JSON), poi la versione dell'app che le verifica. Al contrario, l'app nuova troverebbe un catalogo senza firme e lo rifiuterebbe. Le app vecchie ignorano i file `.sig`.
 - Cambiare chiave vuol dire una nuova versione dell'app con la nuova chiave pubblica: le app con la chiave vecchia rifiuterebbero i file firmati con quella nuova.
+
+## app-status.json e impronte dei modelli
+
+`app-status.json` dice all'app l'ultima versione e i modelli dell'assistente con impronta (sha256) e dimensione; dalla versione successiva alla 0.9.0 l'app verifica i download dei modelli con queste impronte (vedi [[Assistente IA|Assistente-IA]]). `publish-apk.yml` lo aggiorna in tre modi:
+
+- **al rilascio** (cambio di `versionCode`): versione dal catalogo di `main`; per ogni modello l'impronta che coincide con il file su HuggingFace, presa dal catalogo o dal file online se la sua firma è valida (`resolve-ai-models.sh` e `resolve_ai_models.py`, che leggono `X-Linked-ETag` e `X-Linked-Size` con una richiesta HEAD senza seguire il redirect). Se nessuna coincide il job si ferma prima di compilare: una release che rifiuterebbe i download non esce;
+- **a mano con `update_models`**, lanciato da `upload_hf.py --push --update-app-status` dopo il caricamento di un GGUF con lo stesso nome file: il job `update-app-status-models` scarica il file online, ne verifica la firma (`verify-app-status.sh`; mai firmare un asset manomesso), prende l'URL del modello dal catalogo del tag rilasciato, controlla che sha256 e dimensione coincidano con HuggingFace e cambia solo quelle voci, con un `publishedAt` nuovo. L'input passa dall'ambiente, non dentro lo script, e ha un formato rigido (id, sha256 di 64 cifre esadecimali, dimensione intera). Lo script dà al run un identificativo nel nome (`request_id`), così segue il proprio run e non un altro lancio manuale, e aggiorna `LlmModelCatalog.kt` solo se il job riesce;
+- **a mano con `resign_app_status`**: ricostruisce il file dai sorgenti del tag della versione rilasciata, con le stesse regole del rilascio per le impronte, e lo firma.
+
+Nessuno dei tre chiede un nuovo `versionCode` solo per cambiare un'impronta.
 
 ## Limite di 6 ore
 

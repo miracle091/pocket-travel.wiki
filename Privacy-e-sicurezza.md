@@ -12,6 +12,8 @@ Mentre la cassaforte è aperta la finestra ha `FLAG_SECURE`: niente screenshot, 
 
 Lo scatto passa da un file temporaneo nella cache dell'app, perché l'EXIF (posizione, modello del telefono) si toglie in modo affidabile solo su un file; il file si cancella appena letto in memoria, anche se la rimozione dell'EXIF fallisce (in quel caso lo scatto si scarta). Se il processo muore in mezzo, la cartella dei temporanei si svuota all'apertura della cassaforte e a ogni avvio dell'app. Le foto di un documento non ancora salvato si cancellano anche quando la cassaforte si blocca (per esempio con l'app in background), e la fotocamera non si accende se il dialogo è già stato chiuso.
 
+Un pulsante con il lucchetto blocca subito la cassaforte, con lo stesso effetto del blocco automatico: chiave scartata, lista e miniature svuotate. Ogni tipo di documento ha i suoi campi (`DocumentFields`), e quelli che il tipo non mostra non si salvano. Per i biglietti i suggerimenti di compagnie aeree e aeroporti vengono da elenchi compressi dentro l'app (OurAirports, pubblico dominio; Wikidata, CC0), caricati solo quando si compila un biglietto: quello che si scrive non esce dal telefono.
+
 ## Note personali
 
 Le note (prenotazioni, indirizzi, itinerario) sono cifrate con una chiave di Android Keystore che non richiede la biometria: così l'assistente IA può usarle per rispondere senza chiedere ogni volta l'impronta. Restano solo sul telefono. Per i dati più delicati, come il passaporto, c'è la sezione Documenti con lo sblocco biometrico.
@@ -48,7 +50,7 @@ L'impronta sha256 protegge i pacchetti solo se il catalogo che la contiene è au
 | `manifest.json` (catalogo delle regioni) | `publish-regions.yml`, su GitHub Pages |
 | `transit.json` (indice dei mezzi pubblici) | `publish-regions.yml`, su GitHub Pages |
 | `address-grid.json` (indice delle celle dei civici) | `publish-regions.yml`, su GitHub Pages |
-| `app-status.json` (nuova versione dell'app e dei modelli IA) | `publish-apk.yml`, sulla release `app-status` |
+| `app-status.json` (nuova versione dell'app e dei modelli IA, con le impronte con cui si verificano i download dei modelli) | `publish-apk.yml`, sulla release `app-status` |
 
 Accanto a ogni file c'è `<nome>.sig`, la firma DER sui byte esatti del file. L'app la scarica dallo stesso host (solo quelli ammessi per il catalogo) e la verifica con la **chiave pubblica incorporata nell'app** prima di leggere il file: una firma mancante, sbagliata o illeggibile vale come un download fallito, mai come un via libera. Un errore temporaneo del server (5xx, 408, 429) fa riprovare; una firma assente (404) no. Per gli indici salvati per versione la firma verificata resta accanto al file, così si ricontrolla anche senza rete. Con un catalogo alternativo (solo nelle build di debug) la firma non si controlla, perché un server locale di prova non ha la chiave.
 
