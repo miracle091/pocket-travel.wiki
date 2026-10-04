@@ -4,9 +4,9 @@ Tre workflow di GitHub Actions:
 
 | Workflow | Quando | Cosa fa |
 |---|---|---|
-| `android-ci.yml` | a ogni push | compila, lint, test dell'app e della pipeline, controlli sul calendario delle regioni |
+| `android-ci.yml` | a ogni push | compila, lint, test dell'app e della pipeline, controlli sul calendario delle regioni; il job `device-tests` lancia in parallelo i test sul dispositivo su un emulatore (API 34, x86_64, con KVM): interfaccia Compose, rotte di navigazione, migrazioni Room e installazione dei pacchetti; i test che chiedono il modello GGUF o i segmenti `.rd5` si saltano da soli |
 | `publish-apk.yml` | a ogni nuova versione su `main` | lint e test unitari, firma l'APK, crea la release `vX.Y.Z` con le note dal CHANGELOG, aggiorna e firma `app-status.json` (così l'app sa che c'è un aggiornamento) |
-| `publish-regions.yml` | ogni notte | rigenera un settimo delle regioni e un trentesimo delle celle dei civici, le guide in italiano e in inglese (con le ambasciate e i consolati da Wikidata) e, per ogni regione, le città nelle due lingue; unisce il catalogo, lo valida, lo firma e lo pubblica su GitHub Pages |
+| `publish-regions.yml` | ogni notte | rigenera un settimo delle regioni e un trentesimo delle celle dei civici, le guide in italiano e in inglese (con le ambasciate e i consolati da Wikidata) e, per ogni regione, le città nelle due lingue; unisce il catalogo, lo valida, lo firma e lo pubblica su GitHub Pages; il lunedì controlla le fonti dei dati vaccinali, e con la variabile `TRANSLATE_GUIDES` uguale a `true` arricchisce le guide dall'altra lingua (oggi spenta) |
 
 ## Controlli prima di pubblicare i dati
 
@@ -20,6 +20,9 @@ Tre workflow di GitHub Actions:
 - Ogni job ha **solo i permessi che gli servono**: in `publish-apk.yml` il permesso di scrittura ce l'ha solo il job che pubblica la release.
 - Ogni job ha un **tempo massimo** (`timeout-minutes`, da 10 minuti per il controllo della versione a 350 per gli shard delle regioni) e i download con `curl` della pipeline un limite di tempo (`--max-time`) e di velocità minima (`--speed-limit`): una connessione appesa fallisce e si riprova invece di tenere fermo il job fino al limite di 6 ore.
 - La pulizia degli asset non più usati riprova ogni cancellazione; se una non riesce (per esempio un 502 di GitHub) resta solo un avviso e l'asset lo toglie la pulizia della notte dopo, senza far fallire un job che ha già pubblicato.
+- I checkout dei job con permesso di scrittura hanno `persist-credentials: false`: il token di scrittura non resta salvato nel repository clonato. In `publish-apk.yml` `GH_TOKEN` è passato solo ai passi che pubblicano, e il blocco di concorrenza riguarda solo il job di pubblicazione.
+- Prima di pubblicare, `publish-regions.yml` controlla anche lo sha256 di `address-grid.json` e `transit.json` rispetto al manifest; la pulizia degli asset parte da un elenco scritto su file e cancella per id, dopo le continuazioni.
+- Il **controllo delle fonti vaccinali** (job `vaccinations-check`, il lunedì e nelle esecuzioni manuali) confronta Travel.gc.ca, il PDF saudita per Hajj e Umrah e l'ultimo statement OMS sulla polio con un'istantanea nel repository. Se qualcosa è cambiato lascia un avviso e il resoconto nel riepilogo, senza toccare i dati e senza bloccare la pubblicazione: i TSV si aggiornano a mano e l'istantanea si rigenera con `vaccinations_drift.py --update`.
 - `go-pmtiles` si installa da un solo script (`.github/scripts/install-go-pmtiles.sh`), con versione e sha256 fissati, uguale per tutti i job.
 
 ## Firma del catalogo
@@ -29,6 +32,7 @@ I JSON che l'app scarica sono firmati con ECDSA P-256 e SHA-256 (perché e come 
 - Firma lo script `.github/scripts/sign-files.sh`, con `openssl`. La chiave privata (PEM) arriva dal secret **`MANIFEST_SIGNING_KEY`**, passato solo al passo che firma; sta su disco, con permessi 0600, solo per la durata dello script. Dopo ogni firma lo script la verifica con la chiave pubblica derivata.
 - **Senza il secret il job fallisce**: pubblicare file non firmati romperebbe tutti gli utenti appena l'app richiede la firma. Anche una chiave che non è P-256 fa fallire il passo, perché l'app non verificherebbe nessuna firma.
 - Impostazione, una volta sola: si genera la chiave con `openssl ecparam -name prime256v1 -genkey -noout`, si ricava la chiave pubblica in DER e base64 da incorporare nell'app (`SyncConfig.MANIFEST_PUBLIC_KEY`) e si salva la chiave privata come secret del repository (`gh secret set MANIFEST_SIGNING_KEY`). I comandi esatti, compreso il controllo a mano di un file scaricato, sono in [`tools/data-pipeline/README.md`](https://github.com/miracle091/pocket-travel/blob/main/tools/data-pipeline/README.md). La chiave privata non va mai nel repository (il `.gitignore` esclude `*.pem`, `*.jks`, `*.keystore`, `*.p12` e `keystore.properties`).
+- **`publishedAt`**: prima della firma ogni JSON riceve l'ora di pubblicazione (secondi Unix): `jq` nei workflow per `manifest.json`, `transit.json` e `app-status.json`, il generatore (`GenerateAddressGrid`) per `address-grid.json`. L'app rifiuta un file più vecchio dell'ultimo accettato.
 - **Ordine di rilascio**: prima una pubblicazione delle regioni con le firme (`publish-regions.yml`, che pubblica `.sig` accanto a ogni JSON), poi la versione dell'app che le verifica. Al contrario, l'app nuova troverebbe un catalogo senza firme e lo rifiuterebbe. Le app vecchie ignorano i file `.sig`.
 - Cambiare chiave vuol dire una nuova versione dell'app con la nuova chiave pubblica: le app con la chiave vecchia rifiuterebbero i file firmati con quella nuova.
 
@@ -64,6 +68,10 @@ Quasi tre quarti del tempo di una generazione completa erano le richieste dei pu
 ## Fonti Overture dei civici
 
 A ogni nuovo rilascio di Overture la pipeline confronta tutte le fonti del rilascio con l'elenco di quelle riviste. Se ce ne sono di nuove o con la licenza cambiata (che resterebbero fuori in silenzio) apre una issue con etichetta `overture-licenze` e la tabella delle fonti da rivedere. Non blocca la pubblicazione. Dopo un cambio dell'elenco si possono rigenerare subito le celle toccate, invece di aspettare il loro turno di 30 giorni (input `address_cells`).
+
+## Traduzione delle guide
+
+Il passo che arricchisce le guide dall'altra lingua con MarianMT (vedi [[Dati e pacchetti|Dati-e-pacchetti]]) è **spento**: gira solo con la variabile del repository `TRANSLATE_GUIDES` uguale a `true`, da impostare dopo una revisione a campione, perché sui dati attuali sostituirebbe circa 2.000 sezioni italiane. Quando è acceso non è mai bloccante: l'azione `setup-translation` prepara motore, modelli convertiti e cache delle frasi, i tempi hanno un tetto per direzione e per shard, e se qualcosa non riesce le guide escono come prima.
 
 ## Versioni
 

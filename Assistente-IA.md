@@ -4,10 +4,19 @@
 
 L'assistente non "sa" le cose da solo: **cerca nella guida del paese, nelle guide delle sue città e nelle note personali** (ricerca full-text nel database, ordinata per pertinenza: le parole rare contano di più e il titolo della sezione conta tre volte; il nome della regione non entra nella ricerca perché comparirebbe ovunque), mette fino a 3 sezioni, più una nota se pertinente, nella domanda al modello e gli chiede di rispondere solo con quelle, in massimo 3 frasi, dicendo chiaramente quando la guida non basta. È un RAG semplice: niente vettori, niente server.
 
+Dettagli della ricerca (`TravelAssistant`, `FtsRanking`):
+
+- **Punteggio**: BM25 sulle statistiche sommate della guida della nazione e di quelle delle città. Se la domanda nomina una città installata si cerca solo fra le sue sezioni, altrimenti la guida della nazione viene prima. Le sezioni lunghe non vincono solo perché ripetono le parole della domanda; Storia e Clima (da Wikipedia, citata come fonte) pesano poco se la domanda non parla di storia o di clima; di una sezione troppo lunga per il contesto entrano i paragrafi che contengono le parole della domanda, non solo l'inizio.
+- **Città omonime**: il nome di una città di una sola parola conta solo con l'iniziale maiuscola o dopo una preposizione di luogo ("a Forlì", "to Porto"): "mobile data", "a nice beach" o "mi sento male" non portano più la ricerca su Mobile, Nice o Male.
+- **"Qui vicino" e mezzi**: per le domande su cosa c'è vicino o sui mezzi il contesto ha anche i punti di interesse e le prossime partenze attorno all'ultima posizione recente. "La farmacia più vicina a Roma" o "nearest pharmacy to the station" **non** sono "vicino a me": non aggiungono i punti attorno alla posizione dell'utente; "vicino a me" e "near me" sì.
+- **Vaccini**: quando la domanda parla di vaccini il contesto contiene l'esito del calcolo delle vaccinazioni; con Hajj o Umrah il viaggio si calcola con quello scopo (prima l'assistente diceva che non serviva nessun certificato, senza il vaccino contro il meningococco obbligatorio).
+- **Fonti citate**: solo quelle delle sezioni che sono davvero entrate nel contesto: se lo spazio finisce, le ultime sezioni restano fuori e non si citano.
+- **Misura**: `eval_retrieval.py` replica la ricerca in Python e la misura sulle guide pubblicate (italiano e inglese): le domande pratiche sulle città trovate sono passate dal 3% al 72%, Storia e Clima dall'8% al 71%, la guida della nazione è rimasta al 68%. Va aggiornato insieme alla ricerca dell'app.
+
 Due modalità:
 
 - **Sul dispositivo** – un modello scaricato sul telefono, funziona offline.
-- **Online** – con una chiave API personale dell'utente; le domande vanno direttamente al servizio scelto, mai a un server nostro. Se il servizio risponde che il modello scelto non esiste (HTTP 404, o 400 che parla del modello) l'app mostra un messaggio apposito che invita a correggerne il nome o a scegliere Automatico. Se rifiuta la chiave (HTTP 401 o 403: scaduta o revocata) il messaggio lo dice, con il pulsante "Rimuovi chiave" per inserirne una nuova. Gli altri errori restano generici.
+- **Online** – con una chiave API personale dell'utente; le domande vanno direttamente al servizio scelto, mai a un server nostro. Se il servizio risponde che il modello scelto non esiste (HTTP 404, o 400 con `model_not_found`) l'app mostra un messaggio apposito che invita a correggerne il nome o a scegliere Automatico. Se rifiuta la chiave (HTTP 401 o 403: scaduta o revocata) il messaggio lo dice, con il pulsante "Rimuovi chiave" per inserirne una nuova. Gli altri errori restano generici.
 
 ### "Portami a…": navigazione dall'assistente
 
@@ -28,14 +37,17 @@ La chiave è cifrata e resta sul telefono (vedi [[Privacy e sicurezza|Privacy-e-
 
 ## Modelli sul telefono
 
-- Motore: **llama.cpp** compilato nell'app (JNI), modelli in formato **GGUF** quantizzati a circa 4 bit. Un test sul dispositivo (`LlamaEngineDeviceTest`) carica un modello vero, genera testo e verifica il recupero dopo un file non valido: il modello (~530 MB) non sta nel repository e va copiato a mano.
+- Motore: **llama.cpp** compilato nell'app (JNI), modelli in formato **GGUF** quantizzati a circa 4 bit. Il motore è al tag v0.5.0. Un test sul dispositivo (`LlamaEngineDeviceTest`) carica un modello vero, genera testo e verifica il recupero dopo un file non valido: il modello (~530 MB) non sta nel repository e va copiato a mano.
 - Un modello per **fascia di memoria**: 0,8B con 4 GB di RAM, 2B con 8 GB, 4B con 12 GB. Sotto i 4 GB resta solo la modalità online.
 - Solo modelli **non gated** (Apache 2.0 o MIT): si scaricano senza account né token. Per questo niente Gemma.
 - Due gruppi: **Ufficiali** (Qwen come li pubblicano gli autori) e **Addestrati da noi** (predefiniti), pubblicati su [huggingface.co/pockettravel](https://huggingface.co/pockettravel).
+- **Aggiornamenti dei modelli**: dopo l'installazione l'app salva lo sha256 del modello e lo confronta con quello del catalogo remoto: chi ha una versione precedente (per esempio la v7) riceve l'avviso quando ne esce una migliorata, anche se il nome del file non cambia. Un modello già in memoria si ricarica se il file cambia. I download interrotti (`.part`) abbandonati si tolgono e non occupano più spazio nascosto, e un `.part` già completo si verifica con lo sha256 senza riscaricarlo.
 - **Download dei modelli**: si interrompe appena supera la dimensione attesa dal catalogo (contando anche la parte già scaricata di un download ripreso), invece di riempire il disco fino alla fine della risposta.
 
 ### Robustezza del motore nativo
 
+- **Contesto**: 4096 token nativi.
+- **Prompt senza rientro**: il prompt su cui sono addestrati i modelli non ha rientri. Il sorgente Kotlin applicava `trimIndent()` dopo l'interpolazione e, con un contesto di più righe senza rientro, il rientro minimo era 0: il prompt arrivava con 16 spazi davanti a ogni riga, diverso da quello di addestramento e con risposte meno precise. Ora il prompt è composto da stringhe esplicite, con un test su un contesto di più righe (prima falliva).
 - **Prompt troppo lungo**: si taglia l'inizio del contenuto della domanda (il contesto della guida), tenendo l'apertura del turno utente e la coda del template (`<|im_start|>assistant` in poi), tokenizzate a parte: i token speciali fanno da confine. Tagliare la coda, come prima, toglieva l'apertura del turno dell'assistente e il modello rispondeva in modo incoerente. Vale solo per il formato ChatML, l'unico usato.
 - **Shift del contesto**: scarta metà dei token più vecchi, ma sul primo turno preserva l'apertura del turno utente; se lo shift non è possibile la generazione si ferma come al limite dei token, con cache e posizioni coerenti.
 - **Errori di decodifica**: arrivano a Kotlin come errore, non come fine della generazione (prima una risposta troncata sembrava finita).
@@ -45,7 +57,7 @@ La chiave è cifrata e resta sul telefono (vedi [[Privacy e sicurezza|Privacy-e-
 ## Addestramento
 
 - LoRA con Unsloth (i modelli pubblicati sono addestrati su una GPU AMD), poi unito al modello e convertito in GGUF Q4_K_M con una matrice d'importanza calcolata sulle domande di viaggio.
-- Dataset di circa 7.300 esempi costruiti da Wikivoyage e Wikipedia in italiano, un quarto sono rifiuti ("il contesto non contiene informazioni…").
+- Dataset di circa 7.300 esempi (prima versione) costruiti da Wikivoyage e Wikipedia in italiano, un quarto sono rifiuti ("il contesto non contiene informazioni…"); le versioni successive sono descritte più sotto.
 - Valutazione su 11 regioni mai viste in addestramento, con domande scritte a mano.
 
 | Modello | Rifiuta quando la guida non risponde | Rifiuta per sbaglio domande legittime |
@@ -73,6 +85,10 @@ Prova del 30 settembre 2026 su una **GTX 1660 SUPER** (6 GB, Windows, Qwen3-0.6B
 - **Con 4 bit (QLoRA) niente NaN**: in una prova di 18 passi la loss resta normale (0,36, 0,33 e 0,42 ai passi 5, 10 e 15), a circa 97 secondi per passo. Su AMD invece il 4 bit resta escluso, per un problema noto di bitsandbytes.
 
 I modelli pubblicati (dal 28 settembre 2026, con la versione 0.8.0) sono addestrati su 12.677 esempi, con anche le pagine delle città di Wikivoyage e domande fuori tema più varie. Rispetto ai precedenti, addestrati su circa 7.300 esempi, rifiutano come prima le domande a cui la guida non risponde, anche quelle sulle città (100%). Sulle città rispondono molto più vicino alla guida (somiglianza con la risposta attesa 0,74-0,81 contro 0,44-0,56). Sui paesi il 4B migliora (0,72 contro 0,66), il 2B resta simile e lo 0,8B perde un poco (0,67 contro 0,70): per lui è prevista una prova con un addestramento più lungo.
+
+### Modelli v8 e dataset v9 e v10
+
+I tre modelli italiani nel catalogo sono la versione v8: riaddestrati su guide pulite come nell'app, con fatti rapidi e note personali, con lo stesso peso dei precedenti; i file sono negli stessi repository di [huggingface.co/pockettravel](https://huggingface.co/pockettravel), con lo sha256 verificato dopo il caricamento. Le schede dei modelli riportano i risultati sul test esteso da 428 domande, confrontati con la versione precedente rimisurata sullo stesso test. Il **dataset v9** si genera con lo stesso generatore in italiano e in inglese (`generate_sft.py --lang it|en`: stesse fonti, stessa composizione, stessi tipi di domanda) e con `--vaccinations` aggiunge domande sui vaccini, con il riassunto che l'app mette nel contesto. Il **v10** (`--nearby`) aggiunge esempi con i blocchi "Punti di interesse entro…" e "Prossime partenze…" che l'app inserisce per le domande su cosa c'è vicino e sui mezzi (dati sintetici, circa un quarto di rifiuti); senza il flag l'output resta il v9. I test estesi hanno in fondo le righe `pos_near`/`neg_near` e `pos_dep`/`neg_dep` su quegli stessi blocchi, con domande, nomi e seme diversi da quelli del training. I modelli in catalogo sono addestrati sul v8; i dataset v9 e v10 servono ai prossimi addestramenti, compresi i modelli in inglese, ancora previsti.
 
 ## In inglese
 
