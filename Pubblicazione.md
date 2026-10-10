@@ -88,6 +88,10 @@ Il passo che traduce con MarianMT i consigli di viaggio del Governo del Canada p
 
 [Semantic Versioning](https://semver.org/lang/it/). Ogni modifica visibile va nel `CHANGELOG.md`, nella sezione "Non rilasciato"; al rilascio la sezione prende il numero di versione e diventa le note della release.
 
+Le licenze stanno su Pages, non nel repository: il job `publish` genera `licenses.html` e `licenses-en.html` con `licenses_page.py` dagli `address-grid.json` e `transit.json` appena copiati nel sito, così le fonti dei civici e le reti dei mezzi pubblici sono sempre quelle pubblicate. Software, modelli e dati fissi sono tabelle nello script, da tenere allineate a `LicenseData.kt`. Se lo script fallisce la pubblicazione continua, con un avviso. Un file nel repository avrebbe richiesto un commit automatico su `main` a ogni pubblicazione, che nessun workflow fa.
+
+Il README non si aggiorna a ogni rilascio: i collegamenti per scaricare l'app puntano a `releases/latest`, che GitHub fa coincidere con l'ultima release `vX.Y.Z` perché le release di dati nascono con `--latest=false`, e il badge della versione legge il tag `v*` più alto in ordine semver (`github/v/tag` di shields.io con `filter=v*&sort=semver`). Il badge `github/v/release` con `filter` non si usa: legge l'elenco delle release, dove i circa 100 tag delle release di dati non sono numeri di versione, e mostra "invalid".
+
 ## Modelli dell'assistente
 
 Si pubblicano a mano con `tools/data-pipeline/scripts/upload_hf.py`, mai dalla pipeline automatica: il repository nasce privato e diventa pubblico solo con un'opzione esplicita, e lo script rifiuta di pubblicare pesi addestrati su testi con licenza non verificata.

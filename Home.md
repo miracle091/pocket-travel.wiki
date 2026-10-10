@@ -26,3 +26,7 @@ Un'app di viaggio che funziona **senza connessione** e **senza un server nostro*
 | Assistente | llama.cpp con modelli GGUF da 0,5-2,5 GB | funziona offline, anche su dispositivi di fascia media |
 | Aggiornamenti | pipeline settimanale automatica | dati sempre recenti senza lavoro manuale |
 | Lingue | italiano e inglese: interfaccia, guide, città, assistente (dalla versione 0.9.0) | inglese di default per tutti i dispositivi non in italiano |
+
+## Contribuire
+
+Come segnalare un errore, preparare una modifica e aprire una pull request è spiegato nelle [linee guida per contribuire](https://github.com/miracle091/pocket-travel/blob/main/CONTRIBUTING.md) ([in inglese](https://github.com/miracle091/pocket-travel/blob/main/CONTRIBUTING.en.md)). Chi partecipa al progetto rispetta il [codice di condotta](https://github.com/miracle091/pocket-travel/blob/main/CODE_OF_CONDUCT.md) ([in inglese](https://github.com/miracle091/pocket-travel/blob/main/CODE_OF_CONDUCT.en.md)). Le licenze di software, modelli e dati sono nella [pagina delle licenze](https://miracle091.github.io/pocket-travel/licenses.html), rigenerata a ogni pubblicazione dei dati. Il README è in [italiano](https://github.com/miracle091/pocket-travel/blob/main/README.md) e in [inglese](https://github.com/miracle091/pocket-travel/blob/main/README.en.md).
