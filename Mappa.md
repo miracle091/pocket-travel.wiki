@@ -116,6 +116,8 @@ Il **Navigatore** è una voce della barra principale (Nazioni, Navigatore, Docum
 
 ## Problemi risolti (da ricordare)
 
+- **Fiumi come aree**: lo strato `water` di Protomaps contiene anche le linee dei corsi d'acqua, e lo stile le riempiva come poligoni (cunei d'acqua nel deserto di Gibuti, il Reno larghissimo in Liechtenstein). Ora le aree hanno il filtro `Polygon` e fiumi, torrenti e canali sono linee blu sottili in uno strato `waterways` a parte, anche nella mappa del mondo online; vale per le mappe già scaricate, senza scaricarle di nuovo.
+
 - **MapLibre tiene in memoria l'intestazione di un file PMTiles per tutta la vita dell'app**: se il file viene sostituito, legge dati sbagliati e si chiude. Soluzione: ogni versione del file ha un percorso diverso (`.v-<nome>-<data>/../file.pmtiles`). Collegamenti al file (link) non si possono usare: Android li vieta alle app.
 - **Leggere le strade della mappa prima che sia disegnata** (`querySourceFeatures`) manda in crash MapLibre (SIGSEGV nel renderer). Per i nomi delle strade la ricerca parte solo a mappa ferma e disegnata (`OnDidBecomeIdle`), non alla fine del movimento della camera.
 - **Svolte di BRouter**: i profili hanno `turnInstructionMode = 1`, che vuol dire "decide chi chiede"; senza `timode` nella richiesta BRouter non calcola le svolte. L'arrivo lo aggiungiamo noi: BRouter lo toglie. Per le rotonde percorse a sinistra (paesi con guida a sinistra) il numero dell'uscita arriva negativo.
