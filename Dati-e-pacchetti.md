@@ -146,7 +146,7 @@ I civici per regione (solo OpenStreetMap) non si pubblicano più: le app più ve
 
 ## Compressione
 
-Guide, punti di interesse e civici si scaricano compressi in **xz** (le guide da 6,3 a 1,5 MB). Sul Wi-Fi cambia poco, ma su rete mobile e in roaming conta. Il catalogo dice sia il file compresso sia l'impronta (sha256) di quello decompresso: l'app li controlla entrambi.
+Guide, punti di interesse e civici si scaricano compressi in **xz** (`-9e`, dizionario da 16 MiB; le guide di ottobre 2026 da 8,8 a 2,0 MB in italiano e da 19,5 a 3,7 MB in inglese, dopo la guida generale e Cosa vedere circa 2,6 e 4,5 MB). Sul Wi-Fi cambia poco, ma su rete mobile e in roaming conta: le guide si aggiornano da sole anche su rete mobile solo sotto i 5 MB compressi (`GUIDES_METERED_MAX_BYTES`), sopra aspettano il Wi-Fi. Snellirle senza togliere testo rende poco (misura dell'11 ottobre 2026 sulla guida inglese): il testo di Wikivoyage è il 70% del file compresso; i paragrafi ripetuti dei consigli del Canada valgono 20 KB, una sola colonna del nome nelle 10.249 sedi diplomatiche 30 KB, `VACUUM` e altri parametri di xz meno di 10 KB. Il catalogo dice sia il file compresso sia l'impronta (sha256) di quello decompresso: l'app li controlla entrambi.
 
 ## Aggiornamenti settimanali
 
