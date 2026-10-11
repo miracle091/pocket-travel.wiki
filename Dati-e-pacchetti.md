@@ -144,6 +144,8 @@ Nell'indice delle celle (`address-grid.json`) la voce `search` è **facoltativa*
 
 I civici per regione (solo OpenStreetMap) non si pubblicano più: le app più vecchie della 0.8.0, che non conoscono le celle, tengono quelli già scaricati ma non ne ricevono di nuovi. È un sacrificio scelto apposta, per avere un solo modo di pubblicare i civici da mantenere.
 
+Sul dispositivo le celle della ricerca restano compresse (`<cella>.db.xz` in `addresses-search/`, il file scaricato e verificato): servono solo per sapere quali riscaricare e per ricostruire `addresses-search.db`, l'unico letto dalla ricerca, e si scompattano in una cartella temporanea durante l'unione. Prima restavano scompattate accanto all'unione, che non è più piccola della loro somma: per l'Italia circa 170 MB in meno.
+
 ## Compressione
 
 Guide, punti di interesse e civici si scaricano compressi in **xz** (`-9e`, dizionario da 16 MiB; le guide di ottobre 2026 da 8,8 a 2,0 MB in italiano e da 19,5 a 3,7 MB in inglese, dopo la guida generale e Cosa vedere circa 2,6 e 4,5 MB). Sul Wi-Fi cambia poco, ma su rete mobile e in roaming conta: le guide si aggiornano da sole anche su rete mobile solo sotto i 5 MB compressi (`GUIDES_METERED_MAX_BYTES`), sopra aspettano il Wi-Fi. Snellirle senza togliere testo rende poco (misura dell'11 ottobre 2026 sulla guida inglese): il testo di Wikivoyage è il 70% del file compresso; i paragrafi ripetuti dei consigli del Canada valgono 20 KB, una sola colonna del nome nelle 10.249 sedi diplomatiche 30 KB, `VACUUM` e altri parametri di xz meno di 10 KB. Il catalogo dice sia il file compresso sia l'impronta (sha256) di quello decompresso: l'app li controlla entrambi.
