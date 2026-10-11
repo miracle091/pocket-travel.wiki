@@ -73,7 +73,7 @@ llama.cpp è compilato in più varianti, una per famiglia di CPU (`libggml-cpu-*
 
 Nelle build di debug il task manager ha la sezione **Variante CPU di llama.cpp**, per confrontare le varianti su un telefono senza adb: estensioni della CPU (SVE2, SME, lunghezza dei vettori SVE), variante caricata (letta dalle librerie mappate nel processo; "automatica" quando non è forzata) e la scelta fra le varianti dell'APK per il prossimo avvio, con "Riavvia ora". La scelta (`CpuBackendOverride`) arriva all'init nativo, che carica la variante con `ggml_backend_load`; una variante che la CPU non supporta viene rifiutata e si torna a quella automatica. Le build di release ignorano la scelta. Nel file esportato la variante è nella riga `cpu_backend`. La procedura di confronto è in `docs/GUIDA.md`.
 
-Nelle build di debug il task manager ha anche la sezione **Scelta del contesto**, con l'interruttore "Liste di parole" (`WordListsOverride`), acceso di default: spento, la ricerca torna a quella senza liste, per confrontarle sul telefono. In release le liste sono sempre accese (vedi "Liste di parole" più sopra).
+Nelle build di debug il task manager ha anche la sezione **Scelta del contesto**, con l'interruttore "Liste di parole" (`WordListsOverride`), acceso di default: spento, la ricerca torna a quella senza liste, per confrontarle sul dispositivo. In release le liste sono sempre accese (vedi "Liste di parole" più sopra).
 
 ### Robustezza del motore nativo
 
