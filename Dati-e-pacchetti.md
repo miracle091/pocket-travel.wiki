@@ -45,7 +45,7 @@ Nel **primo avvio** si possono già scaricare più regioni: in cima quelle del p
 
 Le **Isole Canarie** sono una regione a sé (prima non erano in nessuna: la Spagna arriva fino allo stretto di Gibilterra), con gli orari dei traghetti Fred. Olsen fra le isole.
 
-Le **guide** invece sono un pacchetto unico per tutto il mondo: pesano poco (circa 1,5 MB compresse) e così si può leggere la guida di qualunque paese. Nello stesso `guides.db` (e in `guides-en.db`) c'è anche la tabella delle ambasciate e dei consolati di tutto il mondo (vedi sotto), e le sezioni delle pagine tematiche di Wikivoyage su salute, jet lag, documenti, truffe, telefono all'estero e simili (dieci in italiano, undici in inglese con le mance) con regionId `_world`, che l'assistente IA usa per le domande generali (vedi [Assistente IA](Assistente-IA)). Pesano circa il 5% del file compresso; una pagina non scaricata riprende le sezioni già pubblicate.
+Le **guide** invece sono un pacchetto unico per tutto il mondo: pesano poco (circa 2,6 MB compresse in italiano, 4,5 MB in inglese) e così si può leggere la guida di qualunque paese, comprese le sezioni "Cosa vedere" e "Cosa fare" della nazione. Nello stesso `guides.db` (e in `guides-en.db`) c'è anche la tabella delle ambasciate e dei consolati di tutto il mondo (vedi sotto), e le sezioni delle pagine tematiche di Wikivoyage su salute, jet lag, documenti, truffe, telefono all'estero e simili (dieci in italiano, undici in inglese con le mance) con regionId `_world`, che l'assistente IA usa per le domande generali (vedi [Assistente IA](Assistente-IA)). Pesano circa il 5% del file compresso; una pagina non scaricata riprende le sezioni già pubblicate.
 
 ## Ambasciate e consolati da Wikidata
 
