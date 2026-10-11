@@ -44,6 +44,8 @@ Nella scheda IA restano il selettore del modo e il menu ⋮ (eliminazione del mo
 - **chiave salvata, ma modo "Sul dispositivo" senza modello**: la scheda c'è grazie alla chiave, quindi propone "Usa online" o "Rimuovi chiave" (se è scaduta);
 - **scaricato un modello diverso da quello scelto**: propone "Usa <modello scaricato>" o "Scarica <modello scelto>".
 
+Sotto la risposta le fonti stanno in una riga sola ("3 fonti"), chiusa: toccandola si aprono le fonti complete, con la sezione della guida e l'indirizzo della pagina. Aperte prendevano spesso più spazio della risposta.
+
 La chiave è cifrata e resta sul dispositivo (vedi [[Privacy e sicurezza|Privacy-e-sicurezza]]); cambiando servizio si cancella, perché vale solo per il suo servizio.
 
 ## Modelli sul dispositivo
