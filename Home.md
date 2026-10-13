@@ -9,7 +9,7 @@ Un'app di viaggio che funziona **senza connessione** e **senza un server del pro
 ## Pagine
 
 - [[Architettura dell'app|Architettura]] – moduli, librerie, database e migrazioni, primo avvio, come sono collegati.
-- [[Dati e pacchetti|Dati-e-pacchetti]] – da dove vengono guide, mappe, punti di interesse e civici, e come arrivano sul dispositivo.
+- [[Dati e pacchetti|Dati-e-pacchetti]] – da dove vengono guide, mappe, punti di interesse e numeri civici, e come arrivano sul dispositivo.
 - [[Mappa|Mappa]] – mappa offline, mappa d'insieme, mappa del mondo online, Navigatore e navigazione passo passo.
 - [[Assistente IA|Assistente-IA]] – modelli sul dispositivo, configurazione, scelta del contesto, addestramento.
 - [[Privacy e sicurezza|Privacy-e-sicurezza]] – niente account, documenti cifrati, posizione, catalogo firmato, chiavi.
@@ -21,7 +21,7 @@ Un'app di viaggio che funziona **senza connessione** e **senza un server del pro
 |---|---|---|
 | Backend | nessuno: GitHub Pages + release | zero costi e zero dati degli utenti |
 | Dati | pacchetti separati per regione | si scarica solo quello che serve |
-| Civici | celle da circa 10 MB condivise tra regioni | i dati crescono senza ridisegnare le regioni |
+| Numeri civici | celle da circa 10 MB condivise tra regioni | i dati crescono senza ridisegnare le regioni |
 | Mappa | PMTiles estratto sul dispositivo | nessun server di tile, file unico |
 | Assistente | llama.cpp con modelli GGUF da 0,5–2,5 GB | funziona offline, anche su dispositivi di fascia media |
 | Aggiornamenti | pipeline settimanale automatica | dati sempre recenti senza lavoro manuale |
