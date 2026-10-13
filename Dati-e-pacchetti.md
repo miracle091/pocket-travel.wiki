@@ -136,7 +136,7 @@ Se una cella è già pubblicata e una delle due fonti (OpenStreetMap o Overture)
 
 Per cercare un indirizzo nel Navigatore ("Via Roma 12", vedi [[Mappa|Mappa]]) ogni cella pubblica, accanto ai civici, un piccolo database SQLite, `addresses-search.db` (formato 2):
 
-- una tabella `street` con il nome della via, la città e una chiave di ricerca (minuscole, senza accenti, punteggiatura ridotta a spazi: la stessa funzione nella pipeline e nell'app);
+- una tabella `street` con il nome della via, la città e una chiave di ricerca (minuscole, senza accenti, punteggiatura ridotta a spazi: la stessa funzione nella pipeline e nell'app). Nella ricerca il numero civico si riconosce anche quando lo separa dalla via uno spazio unificatore, che alcune tastiere inseriscono;
 - una tabella `address` `WITHOUT ROWID`, con chiave primaria (via, civico) e coordinate relative a un'origine della cella, in pagine da 1 KB: file piccolo e ricerca per chiave primaria;
 - la via di ogni civico viene dalla fonte (Overture, `addr:street` di OSM) o, se manca, dalla strada con nome più vicina entro 50 m, presa dalle tile della mappa già scaricate per la cella.
 
