@@ -9,6 +9,13 @@ Quattro workflow di GitHub Actions:
 | `release-notes.yml` | a ogni push su `main` che cambia `CHANGELOG.md`, o a mano | riallinea le note delle release `vX.Y.Z` alle sezioni del CHANGELOG (`sync-release-notes.sh`): una voce aggiunta dopo un rilascio, come un cambiamento incompatibile emerso più tardi, arriva anche nella release; modifica solo le note diverse |
 | `publish-regions.yml` | ogni notte | rigenera un settimo delle regioni e un trentesimo delle celle dei numeri civici, le guide in italiano e in inglese (con le ambasciate e i consolati da Wikidata e, in inglese, i consigli di viaggio di travel.gc.ca e gov.uk, ripubblicati al più una volta a settimana se non cambia il livello di rischio) e, per ogni regione, le città nelle due lingue; unisce il catalogo, lo valida, lo firma e lo pubblica su GitHub Pages; il lunedì controlla le fonti dei dati vaccinali, e con la variabile `TRANSLATE_GUIDES` uguale a `true` aggiunge alle guide italiane i consigli di viaggio del Governo del Canada tradotti (oggi spenta) |
 
+## Cache di GitHub Actions
+
+Il repository ha 10 GB di cache: oltre il limite, GitHub toglie le voci usate meno di recente, anche quelle utili (dump di Wikivoyage, frasi tradotte).
+
+- La cache di Gradle la scrive solo il job `build` di `android-ci.yml`, a ogni push su `main`. Il job compila l'app e la pipeline, quindi la cache contiene le dipendenze di tutti i job. Gli altri job la leggono soltanto (`cache-read-only` di `setup-gradle`).
+- I due job di `android-ci.yml` compilano llama.cpp con ccache. La cache dei file compilati cambia solo con i sorgenti di llama.cpp, le sue patch, il codice nativo di `feature/ai` o il suo `build.gradle.kts`. Il controllo del compilatore usa la versione dell'NDK letta da `ndkVersion`.
+
 ## Controlli prima di pubblicare i dati
 
 - Il catalogo viene **validato** (indirizzi consentiti, sha256, zoom, rettangoli).
