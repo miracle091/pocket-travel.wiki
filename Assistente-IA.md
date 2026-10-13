@@ -103,7 +103,7 @@ Nelle build di debug il task manager ha anche la sezione **Scelta del contesto**
 
 ### GPU AMD e NVIDIA
 
-Il training parte da un unico script, `train_auto.py`, sia con AMD (ROCm) sia con NVIDIA (CUDA), su Windows o Linux: sceglie la GPU dedicata con più memoria, usa Unsloth se è installato (altrimenti peft) e controlla che la memoria video non sia già occupata da altri programmi. `run_train_nvidia.sh` è solo un wrapper per Linux/WSL.
+Il training parte da un unico script, `train_auto.py`, sia con AMD (ROCm) sia con NVIDIA (CUDA), su Windows o Linux: sceglie la GPU dedicata con più memoria (la grafica integrata AMD non regge i calcoli con ROCm: sui PC che ne hanno una, `HIP_VISIBLE_DEVICES` impostata per tutto il sistema lascia visibile solo la dedicata, e lo script la rispetta), usa Unsloth se è installato (altrimenti peft) e controlla che la memoria video non sia già occupata da altri programmi. `run_train_nvidia.sh` è solo un wrapper per Linux/WSL.
 
 Prova del 30 settembre 2026 su una **GTX 1660 SUPER** (6 GB, Windows, Qwen3-0.6B, pochi passi per configurazione):
 
