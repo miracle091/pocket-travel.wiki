@@ -131,6 +131,8 @@ Quasi tutto il resto sono davvero numeri civici diversi e vicini. Non si uniscon
 
 Le celle stanno su **12 release** (`address-cells-0` … `address-cells-11`, scelta con un hash stabile dell'id della cella), per restare lontani dal limite di 1000 file per release; all'inizio erano 6. Dodici è un multiplo di sei: una cella con hash modulo 12 minore di 6 resta dov'era, le altre passano alla release n+6 solo quando si rigenerano, e gli indirizzi già pubblicati in `address-grid.json` restano validi fino ad allora.
 
+Nel file `addresses.pmtiles` unito sul dispositivo le tile sono sempre compresse in gzip, il formato che MapLibre legge. Le celle possono arrivare con tile in gzip o senza compressione: durante l'unione l'app comprime in gzip le tile delle celle senza compressione, quindi una regione con celle dei due tipi funziona e lo spazio occupato sul dispositivo non cambia.
+
 Se una cella è già pubblicata e una delle due fonti (OpenStreetMap o Overture) fallisce, la cella non si ripubblica con i soli dati dell'altra: resta la versione pubblicata. Una cella mai pubblicata esce comunque, con quello che c'è.
 
 ### Indice di ricerca degli indirizzi
