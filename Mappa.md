@@ -50,6 +50,8 @@ La scheda Mappa non è mai vuota:
 3. altrimenti, se c'è rete, la **mappa del mondo online** (zoom 0–8), un file del progetto pubblicato su GitHub e letto a pezzi;
 4. altrimenti uno sfondo che dice che la mappa manca, con il pulsante per scaricarla.
 
+Tornando alla scheda Mappa dalla Guida o dal Navigatore la mappa resta dove era stata lasciata: le schede della pagina della regione stanno in un `SaveableStateHolder`, che conserva la camera, e l'area inquadrata si azzera solo cambiando regione. La sorgente della mappa resta indefinita (`null` in `MapRouteViewModel`) finché il controllo dei file non finisce: così la barra "Scarica la mappa" non compare per un attimo quando la mappa è già installata.
+
 I punti di interesse si vedono sempre. Una barra ricorda che il dettaglio delle strade e il calcolo dei percorsi richiedono la mappa e la rete stradale scaricate.
 
 ## In sedia a rotelle
