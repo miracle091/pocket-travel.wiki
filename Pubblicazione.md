@@ -1,20 +1,23 @@
 # Pubblicazione
 
-Quattro workflow di GitHub Actions:
+Cinque workflow di GitHub Actions:
 
 | Workflow | Quando | Cosa fa |
 |---|---|---|
-| `android-ci.yml` | a ogni push | controlla che le patch dei third-party (`third-party/patches/`) siano applicate, compila, lint, test dell'app e della pipeline, controlli sul calendario delle regioni, verifica la firma di `app-status.json` pubblicato (`verify-app-status.sh`) e controlla le dipendenze (`.github/scripts/check-dependencies.py`: le librerie risolte da Gradle, transitive comprese, si cercano su OSV, e una vulnerabilità nota fa fallire il job; una versione più nuova di quelle del catalogo delle versioni è solo una nota, e un servizio che non risponde un avviso, perché la CI non fallisca per un'API di terzi); il job `device-tests` lancia in parallelo i test sul dispositivo su un emulatore (API 34, x86_64, con KVM): interfaccia Compose, rotte di navigazione, migrazioni Room e installazione dei pacchetti; i test che chiedono il modello GGUF o i segmenti `.rd5` si saltano da soli |
+| `android-ci.yml` | a ogni push | controlla che le patch dei third-party (`third-party/patches/`) siano applicate, compila, lint, test dell'app e della pipeline, controlli sul calendario delle regioni, verifica la firma di `app-status.json` pubblicato (`verify-app-status.sh`) e controlla le dipendenze (`.github/scripts/check-dependencies.py`: le librerie risolte da Gradle, transitive comprese, si cercano su OSV, e una vulnerabilità nota fa fallire il job; una versione più nuova di quelle del catalogo delle versioni è solo una nota, e un servizio che non risponde un avviso, perché la CI non fallisca per un'API di terzi); il job `device-tests` lancia in parallelo i test sul dispositivo su un emulatore (API 34, x86_64, con KVM): interfaccia Compose, rotte di navigazione, migrazioni Room e installazione dei pacchetti; i test che chiedono il modello GGUF o i segmenti `.rd5` si saltano da soli; il job `windows-scripts` esegue su Windows i test Python e una prova degli script dei workflow (vedi sotto) |
 | `publish-apk.yml` | a ogni nuova versione su `main`, o a mano | lint e test unitari, firma l'APK, crea la release `vX.Y.Z` con le note dal CHANGELOG (l'unica con il badge "Latest": le release di dati nascono con `--latest=false`), aggiorna e firma `app-status.json` (così l'app sa che c'è un aggiornamento); a mano aggiorna solo `app-status.json` (vedi sotto) |
 | `release-notes.yml` | a ogni push su `main` che cambia `CHANGELOG.md`, o a mano | riallinea le note delle release `vX.Y.Z` alle sezioni del CHANGELOG (`sync-release-notes.sh`): una voce aggiunta dopo un rilascio, come un cambiamento incompatibile emerso più tardi, arriva anche nella release; modifica solo le note diverse |
-| `publish-regions.yml` | ogni notte | rigenera un settimo delle regioni e un trentesimo delle celle dei numeri civici, le guide in italiano e in inglese (con le ambasciate e i consolati da Wikidata e, in inglese, i consigli di viaggio di travel.gc.ca e gov.uk, ripubblicati al più una volta a settimana se non cambia il livello di rischio) e, per ogni regione, le città nelle due lingue; unisce il catalogo, lo valida, lo firma e lo pubblica su GitHub Pages; il lunedì controlla le fonti dei dati vaccinali, e con la variabile `TRANSLATE_GUIDES` uguale a `true` aggiunge alle guide italiane i consigli di viaggio del Governo del Canada tradotti (oggi spenta) |
+| `publish-regions.yml` | ogni notte | rigenera un settimo delle regioni e un trentesimo delle celle dei numeri civici, le guide in italiano e in inglese (con le ambasciate e i consolati da Wikidata e, in inglese, i consigli di viaggio di travel.gc.ca e gov.uk, ripubblicati al più una volta a settimana se non cambia il livello di rischio) e, per ogni regione, le città nelle due lingue; unisce il catalogo, lo valida, lo firma e lo pubblica su GitHub Pages; il lunedì controlla le fonti dei dati vaccinali, e con la variabile `TRANSLATE_GUIDES` uguale a `true` aggiunge alle guide italiane i consigli di viaggio del Governo del Canada tradotti (oggi spenta); dopo il deploy il job `cleanup` toglie dalle release gli asset non più usati |
+| `cache-cleanup.yml` | ogni domenica, o a mano | toglie le cache di Actions superate (vedi sotto); a mano, con `dry_run`, le elenca senza cancellarle |
 
 ## Cache di GitHub Actions
 
 Il repository ha 10 GB di cache: oltre il limite, GitHub toglie le voci usate meno di recente, anche quelle utili (dump di Wikivoyage, frasi tradotte).
 
 - La cache di Gradle la scrive solo il job `build` di `android-ci.yml`, a ogni push su `main`. Il job compila l'app e la pipeline, quindi la cache contiene le dipendenze di tutti i job. Gli altri job la leggono soltanto (`cache-read-only` di `setup-gradle`).
-- I due job di `android-ci.yml` compilano llama.cpp con ccache. La cache dei file compilati cambia solo con i sorgenti di llama.cpp, le sue patch, il codice nativo di `feature/ai` o il suo `build.gradle.kts`. Il controllo del compilatore usa la versione dell'NDK letta da `ndkVersion`.
+- I due job di `android-ci.yml` compilano llama.cpp con ccache. La cache dei file compilati cambia solo con i sorgenti di llama.cpp, le sue patch, il codice nativo di `feature/ai` o il suo `build.gradle.kts`. Il controllo del compilatore usa la versione dell'NDK letta da `ndkVersion`. La scrive solo il job `build`; `device-tests` e la build di rilascio di `publish-apk.yml` la leggono soltanto.
+- L'immagine di sistema dell'emulatore di `device-tests` (circa 1,3 GB) è in cache con una chiave fissa: non si riscarica a ogni run.
+- **Pulizia**: `cache-cleanup.yml` tiene, per ogni famiglia di chiavi (la chiave senza hash, data o numero della run), le 2 voci usate più di recente; toglie le voci di una sola run dopo 3 giorni (salvo la più recente della famiglia) e quelle di rami diversi da `main`. Il riepilogo della run mostra le voci tolte e lo spazio prima e dopo.
 
 ## Controlli prima di pubblicare i dati
 
@@ -32,6 +35,12 @@ Il repository ha 10 GB di cache: oltre il limite, GitHub toglie le voci usate me
 - Prima di pubblicare, `publish-regions.yml` controlla anche lo sha256 di `address-grid.json` e `transit.json` rispetto a `manifest.json`; la pulizia degli asset parte da un elenco scritto su file e cancella per id, dopo le continuazioni.
 - Il **controllo delle fonti vaccinali** (job `vaccinations-check`, il lunedì e nelle esecuzioni manuali) confronta Travel.gc.ca, il PDF saudita per Hajj e Umrah e l'ultimo statement OMS sulla polio con un'istantanea nel repository. Se qualcosa è cambiato lascia un avviso e il resoconto nel riepilogo, senza toccare i dati e senza bloccare la pubblicazione: i TSV si aggiornano a mano e l'istantanea si rigenera con `vaccinations_drift.py --update`.
 - `go-pmtiles` si installa da un solo script (`.github/scripts/install-go-pmtiles.sh`), con versione e sha256 fissati, uguale per tutti i job.
+
+## Script dei workflow e prove in locale
+
+I passi lunghi dei job stanno in script (`.github/scripts/`, `.github/scripts/publish-regions/`), controllati con shellcheck e actionlint; la preparazione comune dei job delle regioni (JDK, Gradle, go-pmtiles, duckdb, osmium) è l'azione `.github/actions/setup-pipeline`.
+
+Gli script girano anche su un PC, Linux o Windows con Git Bash (macOS no). Fuori da GitHub Actions eseguono solo i comandi `gh` che leggono e stampano quelli che scriverebbero sul repository (upload, cancellazioni, cache, issue, nuove run), così una prova non tocca i dati pubblicati; `PUBLISH=1` li esegue davvero. Requisiti ed esempi nel README di `tools/data-pipeline`, sezione "Prove in locale".
 
 ## Firma del catalogo
 
