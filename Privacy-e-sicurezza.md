@@ -20,7 +20,7 @@ Le note (prenotazioni, indirizzi, itinerario) sono cifrate con una chiave di And
 
 ## Nazionalità e lingua
 
-La nazionalità (per mostrare ambasciate, consolati e fonti ufficiali del proprio paese) e la lingua dell'app si scelgono al primo avvio e restano sul dispositivo: non vengono inviate da nessuna parte.
+La nazionalità (per mostrare ambasciate, consolati, fonti ufficiali del proprio paese e le sezioni delle guide scritte per i suoi cittadini) e la lingua dell'app si scelgono al primo avvio e restano sul dispositivo: non vengono inviate da nessuna parte.
 
 ## Posizione
 
