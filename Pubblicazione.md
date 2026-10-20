@@ -36,6 +36,15 @@ Il repository ha 10 GB di cache: oltre il limite, GitHub toglie le voci usate me
 - Il **controllo delle fonti vaccinali** (job `vaccinations-check`, il lunedì e nelle esecuzioni manuali) confronta Travel.gc.ca, il PDF saudita per Hajj e Umrah e l'ultimo statement OMS sulla polio con un'istantanea nel repository. Se qualcosa è cambiato lascia un avviso e il resoconto nel riepilogo, senza toccare i dati e senza bloccare la pubblicazione: i TSV si aggiornano a mano e l'istantanea si rigenera con `vaccinations_drift.py --update`.
 - `go-pmtiles` si installa da un solo script (`.github/scripts/install-go-pmtiles.sh`), con versione e sha256 fissati, uguale per tutti i job.
 
+## Avvisi nei log della CI
+
+Build e test non devono lasciare avvisi del progetto. Molti task in CI arrivano dalla cache e non ristampano i loro avvisi: per vederli tutti si rilancia il controllo in locale con `--rerun-tasks --warning-mode all`. Restano due avvisi che non dipendono dal codice del progetto:
+
+- "Deprecated Gradle features were used": viene da AGP (`Configuration.setVisible`) e sparisce con una versione di AGP che lo corregge.
+- `sun.misc.Unsafe` da protobuf nei test sul dispositivo: esce dal processo che AGP avvia per eseguirli, a cui il progetto non può passare opzioni JVM; `JAVA_TOOL_OPTIONS` lo toglierebbe, ma stampa a sua volta un avviso in ogni processo Java.
+
+I messaggi dell'emulatore (libX11, Netsim, Quickboot) vengono dall'emulatore e dall'action che lo avvia.
+
 ## Script dei workflow e prove in locale
 
 I passi lunghi dei job stanno in script (`.github/scripts/`, `.github/scripts/publish-regions/`), controllati con shellcheck e actionlint; la preparazione comune dei job delle regioni (JDK, Gradle, go-pmtiles, duckdb, osmium) è l'azione `.github/actions/setup-pipeline`.
