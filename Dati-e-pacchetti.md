@@ -109,7 +109,7 @@ Perché separati: l'Italia completa pesa gigabyte, ma a chi serve solo la guida 
 
 ## Numeri civici a celle
 
-I numeri civici non sono pubblicati per regione ma in **celle** di una griglia: ogni cella è un file intero di al massimo circa 10 MB compressi. Dove i numeri civici sono tanti la cella si divide in quattro, fino a rettangoli di pochi chilometri; dove sono pochi una cella copre un territorio grande. L'app scarica le celle che coprono la regione e le unisce in un solo file; agli aggiornamenti riscarica solo le celle cambiate. Per un viaggio servono pochi file: Roma 1, Lazio 5, Italia 109, Stati Uniti continentali 474.
+I numeri civici non sono pubblicati per regione ma in **celle** di una griglia: ogni cella è un file intero di al massimo circa 10 MB compressi. Dove i numeri civici sono tanti la cella si divide in quattro, fino a rettangoli di pochi chilometri; dove sono pochi una cella copre un territorio grande. L'app scarica le celle che coprono la regione e le unisce in un solo file; agli aggiornamenti riscarica solo le celle cambiate. Le celle si assegnano alle regioni quando l'app legge il catalogo, fuori dal thread principale e leggendo gli id delle celle una volta sola, perché il calcolo riguarda centinaia di regioni e migliaia di celle (`attachAddressGridCells`). Per un viaggio servono pochi file: Roma 1, Lazio 5, Italia 109, Stati Uniti continentali 474.
 
 Perché così:
 
