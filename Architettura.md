@@ -10,7 +10,7 @@ L'app è divisa in moduli Gradle con una regola semplice: **ogni `feature` dipen
 | `core:data` | database Room, file dei pacchetti sul disco, cifratura |
 | `core:sync` | catalogo, download e installazione dei pacchetti (WorkManager) |
 | `core:poi` | categorie dei punti di interesse (Kotlin puro, usato anche dalla pipeline) |
-| `core:ui` | tema Material 3, icone, componenti comuni |
+| `core:ui` | tema Material 3 (con i colori del sistema, da Android 12, se l'interruttore "Colori del sistema" di Impostazioni → Aspetto è acceso), icone, componenti comuni |
 | `core:routing-engine` | BRouter compilato dal submodule `third-party/brouter` con le patch del progetto (usato anche dalla pipeline) |
 | `feature:guide`, `feature:map`, `feature:ai`, `feature:vault`, `feature:sources` | le singole funzioni |
 
