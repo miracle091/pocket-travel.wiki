@@ -11,6 +11,7 @@ L'app è divisa in moduli Gradle con una regola semplice: **ogni `feature` dipen
 | `core:sync` | catalogo, download e installazione dei pacchetti (WorkManager) |
 | `core:poi` | categorie dei punti di interesse (Kotlin puro, usato anche dalla pipeline) |
 | `core:ui` | tema Material 3 (con i colori del sistema, da Android 12, se l'interruttore "Colori del sistema" di Impostazioni → Aspetto è acceso), icone, componenti comuni |
+| `core:speech` | lettura ad alta voce con la voce di sistema (`ReadAloud`, `SystemReadAloud`), per l'assistente e in seguito per il Navigatore |
 | `core:routing-engine` | BRouter compilato dal submodule `third-party/brouter` con le patch del progetto (usato anche dalla pipeline) |
 | `feature:guide`, `feature:map`, `feature:ai`, `feature:vault`, `feature:sources` | le singole funzioni |
 
