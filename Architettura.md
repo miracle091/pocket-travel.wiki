@@ -10,12 +10,13 @@ L'app è divisa in moduli Gradle con una regola semplice: **ogni `feature` dipen
 | `core:data` | database Room, file dei pacchetti sul disco, cifratura |
 | `core:sync` | catalogo, download e installazione dei pacchetti (WorkManager) |
 | `core:poi` | categorie dei punti di interesse (Kotlin puro, usato anche dalla pipeline) |
+| `core:tiles` | id delle tile PMTiles di un rettangolo, a blocchi (Kotlin puro, usato anche dalla pipeline per l'impronta della mappa) |
 | `core:ui` | tema Material 3 (con i colori del sistema, da Android 12, se l'interruttore "Colori del sistema" di Impostazioni → Aspetto è acceso), icone, componenti comuni |
 | `core:speech` | lettura ad alta voce con la voce di sistema (`ReadAloud`, `SystemReadAloud`), per l'assistente e in seguito per il Navigatore |
 | `core:routing-engine` | BRouter compilato dal submodule `third-party/brouter` con le patch del progetto (usato anche dalla pipeline) |
 | `feature:guide`, `feature:map`, `feature:ai`, `feature:vault`, `feature:sources` | le singole funzioni |
 
-`core:poi` è Kotlin puro apposta: le stesse regole sui punti di interesse servono sia all'app sia alla pipeline che prepara i dati, e non devono divergere.
+`core:poi` e `core:tiles` sono Kotlin puro apposta: le stesse regole sui punti di interesse e gli stessi id delle tile servono sia all'app sia alla pipeline che prepara i dati, e non devono divergere.
 
 Quando una `feature` ha bisogno di qualcosa che sta in un'altra, l'interfaccia va in `core` e l'implementazione resta dove sono i dati: l'assistente (`feature:ai`) chiede il percorso in auto tra due città a `CarRouteCalculator` di `core:data`, che `feature:map` implementa con BRouter (`BRouterCarRouteCalculator`) e collega con Hilt.
 
