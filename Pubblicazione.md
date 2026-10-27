@@ -23,7 +23,7 @@ Il repository ha 10 GB di cache: oltre il limite, GitHub toglie le voci usate me
 
 ## Controlli prima di pubblicare i dati
 
-- Il catalogo viene **validato** (indirizzi consentiti, sha256, zoom, rettangoli).
+- Il catalogo viene **validato** (indirizzi consentiti, sha256, zoom, rettangoli). Per `transit.json` una rete con il nome vuoto si rifiuta, e anche una voce di `missing` con il nome vuoto o con id di regione non sicuri. Per `address-grid.json` gli id di cella devono essere in forma canonica, senza zeri iniziali ("1/1/0", non "1/01/0").
 - Se il nuovo catalogo **perde regioni** rispetto al precedente, la pubblicazione si ferma: è quasi sempre un errore, non una scelta.
 - Il **catalogo precedente è obbligatorio** per quel confronto e per la pulizia degli asset: solo un 404 vale come prima pubblicazione. Ogni altro esito (rete, errore 5xx) dopo i tentativi ferma la pubblicazione, invece di saltare in silenzio il confronto e la pulizia.
 - Se i dati richiedono una **versione dell'app non ancora rilasciata**, la pubblicazione si ferma.
@@ -35,6 +35,7 @@ Il repository ha 10 GB di cache: oltre il limite, GitHub toglie le voci usate me
 - Ogni job ha un **tempo massimo** (`timeout-minutes`, da 10 minuti per il controllo della versione a 350 per gli shard delle regioni) e i download con `curl` della pipeline un limite di tempo (`--max-time`) e di velocità minima (`--speed-limit`): una connessione appesa fallisce e si riprova invece di tenere fermo il job fino al limite di 6 ore.
 - La pulizia degli asset non più usati riprova ogni cancellazione; se una non riesce (per esempio un 502 di GitHub) resta solo un avviso e l'asset lo toglie la pulizia della notte dopo, senza far fallire un job che ha già pubblicato.
 - I checkout dei job con permesso di scrittura hanno `persist-credentials: false`: il token di scrittura non resta salvato nel repository clonato. In `publish-apk.yml` `GH_TOKEN` è passato solo ai passi che pubblicano, e il blocco di concorrenza riguarda solo il job di pubblicazione.
+- `publish-regions.yml` pubblica solo da `refs/heads/main`.
 - Prima di pubblicare, `publish-regions.yml` controlla anche lo sha256 di `address-grid.json` e `transit.json` rispetto a `manifest.json`; la pulizia degli asset parte da un elenco scritto su file e cancella per id, dopo le continuazioni.
 - Il **controllo delle fonti vaccinali** (job `vaccinations-check`, il lunedì e nelle esecuzioni manuali) confronta Travel.gc.ca, il PDF saudita per Hajj e Umrah e l'ultimo statement OMS sulla polio con un'istantanea nel repository. Se qualcosa è cambiato lascia un avviso e il resoconto nel riepilogo, senza toccare i dati e senza bloccare la pubblicazione: i TSV si aggiornano a mano e l'istantanea si rigenera con `vaccinations_drift.py --update`.
 - `go-pmtiles` si installa da un solo script (`.github/scripts/install-go-pmtiles.sh`), con versione e sha256 fissati, uguale per tutti i job.
