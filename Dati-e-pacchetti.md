@@ -29,6 +29,8 @@ Limite di cui tenere conto: una release di GitHub regge al massimo 1000 file. Pe
 
 ## Contenuti separati
 
+Nella schermata **Nazioni** le nazioni scaricate hanno gli stessi nomi e gli stessi gruppi dei continenti: le regioni di una nazione divisa (Francia, Stati Uniti, Guinea Equatoriale) stanno sotto il nome della nazione anche quando nella sezione ce n'è una sola. Ogni gruppo conta le regioni della sua sezione, il contatore delle nazioni scaricate conta le nazioni; tra le scaricate le regioni sono aperte di default e le nazioni da aggiornare vengono prima.
+
 Ogni regione (nella schermata **Nazioni** dell'app) ha contenuti che si scaricano e si aggiornano da soli, ognuno a parte dal foglio **Contenuti per <regione>**:
 
 - **mappa** – estratta sul dispositivo dalla build di Protomaps, solo per il rettangolo della regione;
