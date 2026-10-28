@@ -87,6 +87,12 @@ Nelle build di debug il task manager ha la sezione **Variante CPU di llama.cpp**
 
 Nelle build di debug il task manager ha anche la sezione **Scelta del contesto**, con l'interruttore "Liste di parole" (`WordListsOverride`), acceso di default: spento, la ricerca torna a quella senza liste, per confrontarle sul dispositivo. In release le liste sono sempre accese (vedi "Liste di parole" più sopra).
 
+### Decodifica speculativa ngram
+
+Con i modelli Addestrati sulle guide `ai_chat.cpp` usa la decodifica speculativa ngram di llama.cpp (`common_ngram_simple_draft`). Quando gli ultimi 4 token compaiono già nel prompt o nella risposta, i fino a 8 token che li seguivano lì diventano un'ipotesi, che il modello verifica in un solo batch insieme al token appena campionato. Restano le ipotesi che il sampler avrebbe scelto da solo, più il token che campiona dopo l'ultima accettata (`common_sampler_sample_and_accept_n`): la risposta segue la stessa distribuzione del campionamento un token alla volta. Le ipotesi scartate escono dalla cache con `llama_memory_seq_rm` (Qwen3, sola KV cache). La memoria ricorrente di Qwen3.5 non toglie una parte della sequenza: l'app salva lo stato ricorrente prima della verifica, lo ripristina e decodifica di nuovo i token tenuti.
+
+I valori 4 e 8 vengono dalla misura sulla CPU a 4 thread: i modelli addestrati copiano frasi della guida, e la risposta arriva 2,1–2,4 volte prima sui v10 0.8B e 2B, quasi sempre identica in greedy; con i valori di default di llama.cpp (12 e 48) le frasi copiate sono troppo corte per essere trovate. Sugli Ufficiali il guadagno resta sotto il 13% e la decodifica speculativa è spenta (`speculativeNgram` di `loadModel`). Sull'emulatore, con il v10 0.8B italiano e 5 domande su una guida, le risposte greedy sono uguali con e senza ngram, in 8,4 secondi contro 18,8 (`SpeculativeNgramDeviceTest`); con il 4B addestrato, che passa da `llama_memory_seq_rm`, in 54,9 secondi contro 68,5, perché sul 4B pesa di più la lettura del prompt, che il ngram non accorcia. Il logcat riporta per ogni risposta le ipotesi proposte e accettate ("Speculative ngram decoding").
+
 ### Robustezza del codice nativo
 
 - **Contesto**: 4096 token nativi.
