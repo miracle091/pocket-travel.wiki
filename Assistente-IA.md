@@ -50,7 +50,7 @@ Nella scheda IA restano il selettore del motore e il menu ⋮ (eliminazione del 
 - **chiave salvata, ma motore "Sul dispositivo" senza modello**: la scheda c'è grazie alla chiave, quindi propone "Usa online" o "Rimuovi chiave" (se è scaduta);
 - **scaricato un modello diverso da quello scelto**: propone "Usa <modello scaricato>" o "Scarica <modello scelto>".
 
-Sotto la risposta le fonti occupano una riga sola, chiusa: "Fonti" con tra parentesi il numero delle fonti citate. Toccandola si apre l'elenco completo, con la sezione della guida e l'indirizzo della pagina; sempre aperto occuperebbe spesso più spazio della risposta.
+Sotto ogni risposta, anche mentre arriva, una riga dice "Generata da un modello IA", e la schermata vuota dell'assistente dice che le risposte sono generate da un modello IA: l'articolo 50 del regolamento europeo sull'intelligenza artificiale (AI Act) chiede di dire a chi usa l'app che parla con un sistema di IA e di segnare i testi che genera. Sotto la risposta le fonti occupano una riga sola, chiusa: "Fonti" con tra parentesi il numero delle fonti citate. Toccandola si apre l'elenco completo, con la sezione della guida e l'indirizzo della pagina; sempre aperto occuperebbe spesso più spazio della risposta.
 
 La chiave è cifrata e resta sul dispositivo (vedi [[Privacy e sicurezza|Privacy-e-sicurezza]]); cambiando servizio si cancella, perché vale solo per il suo servizio.
 
