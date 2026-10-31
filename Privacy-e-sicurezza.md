@@ -38,7 +38,7 @@ Con il permesso già dato, l'ultima posizione nota al dispositivo (senza accende
 
 ## Chiave dell'assistente online
 
-La chiave API personale è cifrata con Android Keystore e resta sul dispositivo. Le domande vanno direttamente al servizio scelto dall'utente.
+La chiave API personale è cifrata con Android Keystore e resta sul dispositivo. Le domande vanno direttamente al servizio scelto dall'utente. Con la domanda partono i testi pertinenti delle guide scaricate; nota personale, dati vicini alla posizione, partenza e nazionalità solo con **Invia dati personali al servizio** acceso, spento all'inizio.
 
 ## Download
 
