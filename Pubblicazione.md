@@ -42,9 +42,10 @@ Il repository ha 10 GB di cache: oltre il limite, GitHub toglie le voci usate me
 - Anche i checkout di `android-ci.yml` e dei controlli di `publish-regions.yml` (`overture-check`, `vaccinations-check`) hanno `persist-credentials: false`.
 - `manifest.json`, `address-grid.json` e `transit.json` già pubblicati si leggono con un parametro diverso a ogni run e `Cache-Control: no-cache`: GitHub Pages risponde con `max-age=600` dietro una CDN, e una run partita meno di 10 minuti dopo il deploy precedente unirebbe le regioni a un catalogo vecchio.
 - Un giorno del calendario settimanale senza regioni pubblica solo le regioni in ritardo della quota adattiva: "tutte le regioni" vale solo per le run manuali senza `regions`.
+- Una run manuale con l'input `only` (`addresses`, `transit`, `guides`, `world-map` o `regions`) costruisce solo quel tipo di dati: gli altri job non partono e il catalogo tiene le loro voci pubblicate. Gli shard senza regioni non partono mai.
 - `publish-regions.yml` pubblica solo da `refs/heads/main`.
 - Prima di pubblicare, `publish-regions.yml` controlla anche lo sha256 di `address-grid.json` e `transit.json` rispetto a `manifest.json`; la pulizia degli asset parte da un elenco scritto su file e cancella per id, dopo le continuazioni.
-- Il **controllo delle fonti vaccinali** (job `vaccinations-check`, il lunedì e nelle esecuzioni manuali) confronta Travel.gc.ca, il PDF saudita per Hajj e Umrah e l'ultimo statement OMS sulla polio con un'istantanea nel repository. Se qualcosa è cambiato lascia un avviso e il resoconto nel riepilogo, senza toccare i dati e senza bloccare la pubblicazione: i TSV si aggiornano a mano e l'istantanea si rigenera con `vaccinations_drift.py --update`.
+- Il **controllo delle fonti vaccinali** (job `vaccinations-check`, il lunedì e nelle esecuzioni manuali con `only` uguale a `all`) confronta Travel.gc.ca, il PDF saudita per Hajj e Umrah e l'ultimo statement OMS sulla polio con un'istantanea nel repository. Se qualcosa è cambiato lascia un avviso e il resoconto nel riepilogo, senza toccare i dati e senza bloccare la pubblicazione: i TSV si aggiornano a mano e l'istantanea si rigenera con `vaccinations_drift.py --update`.
 - `go-pmtiles` si installa da un solo script (`.github/scripts/install-go-pmtiles.sh`), con versione e sha256 fissati, uguale per tutti i job.
 
 ## Avvisi nei log della CI
