@@ -191,7 +191,7 @@ Il **dataset v11** corregge i due punti deboli comuni a tutti i modelli v10: ris
 - radici di Cibo per specialità e dolci;
 - una risposta estratta senza le frasi che annunciano un elenco rimasto senza seguito (a San Marino la prima frase di "Valuta e acquisti" annuncia i link al cambio, spariti con la pulizia del testo);
 - domande sulle sezioni della guida generale;
-- rifiuti sulle domande di servizio degli alloggi di WebFAQ (CC BY 4.0: check-in, animali, parcheggio dell'hotel, che le guide non coprono) e domande fuori tema di MKQA (CC BY 3.0) nelle due lingue, sempre solo le domande;
+- rifiuti sulle domande di servizio degli alloggi di WebFAQ (CC BY 4.0: check-in, animali, parcheggio dell'hotel, che le guide non coprono) e domande fuori tema di MKQA (CC BY-SA 3.0) nelle due lingue, sempre solo le domande;
 - righe con il contesto scelto dalla ricerca vera dell'app (`sft_retrieval.py`), sui giri di frase che il modello 0,8B rifiutava con la sezione giusta nel contesto.
 
 Nel dataset inglese le note di `ATTRIBUTION` sono in inglese. Il test esteso del v11 tiene le righe del v10, salvo le poche con l'etichetta sbagliata. Fanno eccezione i rifiuti sulle città con la sezione chiesta nel contesto e una domanda ambigua su "connection". In coda, con un seme proprio, ha righe in più per i gruppi troppo piccoli per misurare bene: 100 rifiuti sulle città e 136 domande sui punti vicini con sinonimi che il training non ha. Nel test inglese ci sono anche 79 righe con la domanda in italiano. Sul test nuovo i sei modelli v10 rifiutano il 94–100% dei rifiuti sulle città in più. Sulle domande in più sui punti vicini rifiutano a torto dal 26% al 56%.
