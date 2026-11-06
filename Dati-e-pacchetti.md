@@ -171,7 +171,7 @@ Una pipeline in `tools/data-pipeline`, lanciata ogni notte da GitHub Actions, ri
 
 ## Compatibilità con le versioni vecchie dell'app
 
-Il catalogo porta `minAppVersionCode`: se i dati richiedono un'app più recente, l'app non prova a scaricarli e mostra "Aggiorna l'app" invece di un errore. La pipeline, a sua volta, si rifiuta di pubblicare dati che richiedono un'app non ancora rilasciata. Dalla versione 0.10.0 il catalogo richiede almeno quella versione (`minAppVersionCode` 11): le guide hanno sezioni per una sola nazionalità (`#for-nationality=`), che la 0.9.0 mostrerebbe a tutti. Dalla versione 0.11.0 richiede la 0.11.0 (`minAppVersionCode` 12): le celle dei numeri civici hanno le tile senza compressione, che le versioni precedenti copierebbero così come sono nel file unito, che dichiara le tile in gzip.
+Il catalogo porta `minAppVersionCode`: se i dati richiedono un'app più recente, l'app non prova a scaricarli e, invece di un errore, mostra in basso "Aggiorna Pocket Travel per scaricare le nazioni" con l'azione "Aggiorna", che apre Aggiornamenti; il download automatico delle guide si salta in silenzio. La pipeline, a sua volta, si rifiuta di pubblicare dati che richiedono un'app non ancora rilasciata. Dalla versione 0.10.0 il catalogo richiede almeno quella versione (`minAppVersionCode` 11): le guide hanno sezioni per una sola nazionalità (`#for-nationality=`), che la 0.9.0 mostrerebbe a tutti. Dalla versione 0.11.0 richiede la 0.11.0 (`minAppVersionCode` 12): le celle dei numeri civici hanno le tile senza compressione, che le versioni precedenti copierebbero così come sono nel file unito, che dichiara le tile in gzip.
 
 ## Pulizia del testo delle guide
 
