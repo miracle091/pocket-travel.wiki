@@ -15,7 +15,7 @@
 | Cucina, tradizioni, media e telecomunicazioni nelle guide | Wikipedia, voce della regione (italiano o inglese, come la guida) | CC BY-SA 4.0 |
 | Popolazione, capitale e coordinate delle città | Wikivoyage e Wikidata | CC BY-SA 4.0 e CC0 |
 | Fatti rapidi: capitale, prefisso telefonico, lato di guida e i campi che la pagina di Wikivoyage non ha | Wikidata | CC0 |
-| Fama e patrimonio dei punti di interesse (bene tutelato, patrimonio dell'umanità UNESCO; Pocket Travel non è affiliata all'UNESCO) | Wikidata | CC0 |
+| Fama e patrimonio dei punti di interesse (bene tutelato, patrimonio dell'umanità UNESCO; Pocket Travel non è affiliata all'UNESCO) | Wikidata; il patrimonio UNESCO anche dal tag `ref:whc` di OpenStreetMap | CC0, ODbL |
 | Vaccinazioni per il viaggio | Travel.gc.ca e TravelHealthPro, riformulati; per la polio in ingresso di Egitto, India, Nepal e Iran France Diplomatie e GOV.UK | Open Government Licence - Canada 2.0 e v3.0, Licence Ouverte 2.0 |
 | Consigli di viaggio delle guide in inglese | Travel.gc.ca; gov.uk Foreign travel advice (FCDO) per Palestina, Pitcairn e Wallis e Futuna e, per tutti i paesi, per ingresso e assistenza consolare dei britannici | Open Government Licence - Canada 2.0 e v3.0 |
 | Meteo | Open-Meteo, scaricato dall'app mentre si legge la guida | CC BY 4.0 |
