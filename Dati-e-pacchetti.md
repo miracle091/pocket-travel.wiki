@@ -143,7 +143,7 @@ Lo "stesso numero" si confronta senza spazi né maiuscole, e con bis, ter e quat
 
 Quasi tutto il resto sono davvero numeri civici diversi e vicini. Non si uniscono di proposito un numero senza lettera e uno con la lettera ("12" e "12a"): nei Paesi Bassi Overture non ha le lettere, ma unirli toglierebbe anche i "12" veri accanto ai "12a".
 
-Le celle stanno su **12 release** (`address-cells-0` … `address-cells-11`, scelta con un hash stabile dell'id della cella), per restare lontani dal limite di 1000 file per release; all'inizio erano 6. Dodici è un multiplo di sei: una cella con hash modulo 12 minore di 6 resta dov'era, le altre passano alla release n+6 solo quando si rigenerano, e gli indirizzi già pubblicati in `address-grid.json` restano validi fino ad allora.
+Le celle stanno su **24 release** (`address-cells-0` … `address-cells-23`, scelta con un hash stabile dell'id della cella), per restare lontani dal limite di 1000 file per release; all'inizio erano 6, poi 12. Ventiquattro è un multiplo di dodici: una cella con hash modulo 24 minore di 12 resta dov'era, le altre passano alla release n+12 solo quando si rigenerano, e gli indirizzi già pubblicati in `address-grid.json` restano validi fino ad allora.
 
 Nel file `addresses.pmtiles` unito sul dispositivo le tile sono sempre compresse in gzip, il formato che MapLibre legge. Le celle possono arrivare con tile in gzip o senza compressione: durante l'unione l'app comprime in gzip le tile delle celle senza compressione, quindi una regione con celle dei due tipi funziona e lo spazio occupato sul dispositivo non cambia.
 
