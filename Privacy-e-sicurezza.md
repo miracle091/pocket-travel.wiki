@@ -36,6 +36,10 @@ Le allerte in corso (GDACS, USGS, Meteoalarm, centri tsunami del NOAA e servizi 
 
 Con il permesso già dato, l'ultima posizione nota al dispositivo (senza accendere il GPS) serve anche a proporre le reti dei mezzi pubblici vicine e a mettere in cima ambasciate e consolati entro 100 km; il paese si ricava dai confini già nell'app, senza servizi esterni. La posizione non esce dal dispositivo, con una sola eccezione voluta: per il meteo "Vicino a te" a Open-Meteo arriva solo la posizione arrotondata a circa 10 km, mai la posizione esatta; Open-Meteo non richiede chiave né account.
 
+## Widget e testo da altre app
+
+I widget «Emergenza» e «Scorciatoie» stanno solo sulla schermata Home, non su quella di blocco, e mostrano l'ultima regione aperta, i numeri di emergenza e l'ambasciata della nazionalità scelta: niente documenti, note o posizione, e nessun accesso alla rete. Documenti dal widget chiede ancora lo sblocco biometrico. Il testo selezionato o condiviso da un'altra app resta sul dispositivo con il motore Sul dispositivo; con il motore Online parte al servizio scelto insieme alla domanda, solo dopo un tocco, senza posizione, vaccinazioni o nota personale, e non entra nella cronologia.
+
 ## Chiave dell'assistente online
 
 La chiave API personale è cifrata con Android Keystore e resta sul dispositivo. Le domande vanno direttamente al servizio scelto dall'utente. Con la domanda partono i testi pertinenti delle guide scaricate (senza le sezioni scritte per la nazionalità scelta, come i visti, se l'interruttore è spento); nota personale, dati vicini alla posizione, partenza e nazionalità solo con **Invia dati personali al servizio** acceso, spento all'inizio. Una risposta non riuscita lascia nel log di sistema solo il motore e il tipo dell'errore, con il codice HTTP: mai la domanda, la chiave o il testo della risposta. «Ascolta» legge le risposte, di entrambi i motori, solo con voci installate sul dispositivo; con **Voci online per Ascolta** acceso, spento all'inizio, la voce la sceglie la sintesi vocale del dispositivo e, se è online, riceve il testo della risposta.
