@@ -122,7 +122,7 @@ A ogni nuovo rilascio di Overture la pipeline confronta tutte le fonti del rilas
 
 ## Traduzione delle guide
 
-Il passo che traduce con MarianMT i consigli di viaggio del Governo del Canada per le guide italiane (vedi [[Dati e pacchetti|Dati-e-pacchetti]]) è **spento**: gira solo con la variabile del repository `TRANSLATE_GUIDES` uguale a `true`. Traduce solo le sezioni di travel.gc.ca che la passata inglese pubblica (`GUIDES_FINAL_COPY`), quindi parte dopo le guide inglesi; la traduzione delle sezioni di Wikivoyage resta spenta anche con la variabile accesa. Quando è acceso non è mai bloccante: l'azione `setup-translation` prepara motore, modelli convertiti e cache delle frasi, i tempi hanno un tetto per direzione e per shard, e se qualcosa non riesce le guide escono come prima.
+Il passo che aggiunge alle guide italiane i consigli di viaggio del Governo del Canada tradotti (vedi [[Dati e pacchetti|Dati-e-pacchetti]]) è **spento**: gira solo con la variabile del repository `TRANSLATE_GUIDES` uguale a `true`. Le traduzioni si fanno sul PC e stanno nell'asset `guide-translations.en-it.jsonl.xz` della release `guide-translations`; il job le scarica e le applica alle sezioni di travel.gc.ca che la passata inglese pubblica (`GUIDES_FINAL_COPY`), quindi dopo le guide inglesi. La passata inglese non traduce nulla. La traduzione delle sezioni di Wikivoyage resta spenta anche con la variabile accesa. Quando è acceso non è mai bloccante: se l'asset non si scarica il passo fallisce con il motivo nel riepilogo e le guide escono come prima. I paragrafi senza traduzione vanno nell'artifact `guide-translations-missing`. Le città traducono ancora con MarianMT (`setup-translation`).
 
 ## Versioni
 
