@@ -15,7 +15,7 @@ L'app è divisa in moduli Gradle con una regola semplice: **ogni `feature` dipen
 | `core:speech` | lettura ad alta voce con la voce di sistema (`ReadAloud`, `SystemReadAloud`), per l'assistente e in seguito per il Navigatore |
 | `core:routing-engine` | BRouter compilato dal submodule `third-party/brouter` con le patch del progetto (usato anche dalla pipeline) |
 | `core:transit-routing` | Viaggi con i mezzi pubblici su una rete GTFS (RAPTOR), in Kotlin puro: fino a tre cambi, cambi a piedi entro 300 m e fermate entro 800 m da partenza e arrivo |
-| `core:translate` | traduttore sul dispositivo: bergamot-translator, il motore di Firefox Translations, compilato con JNI dal submodule `third-party/bergamot-translator` (`BergamotTranslator`, un modello per direzione di traduzione; nell'app arriva con le fasi successive) |
+| `core:translate` | traduttore sul dispositivo: bergamot-translator, il motore di Firefox Translations, compilato con JNI dal submodule `third-party/bergamot-translator` (`BergamotTranslator`, un modello per direzione di traduzione) e decompressore zstd (1.5.7, BSD, compilato nella stessa libreria JNI, `Zstd`) per i modelli scaricati; nell'app c'è il download dei modelli, la schermata per tradurre arriva con una versione successiva |
 | `feature:guide`, `feature:map`, `feature:ai`, `feature:vault`, `feature:sources` | le singole funzioni |
 
 `core:poi` e `core:tiles` sono Kotlin puro apposta: le stesse regole sui punti di interesse e gli stessi id delle tile servono sia all'app sia alla pipeline che prepara i dati, e non devono divergere.
