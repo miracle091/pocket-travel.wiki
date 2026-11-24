@@ -120,7 +120,7 @@ Dalla versione 0.9.0 guide e città esistono anche in inglese, prese dalle **pag
 - **Conteggio pubblicato**: il catalogo porta il numero di punti di interesse di ogni regione (`poi.count`). La pipeline rifiuta un `poi.db` vuoto o con meno della metà dei punti di quello pubblicato (una risposta valida ma vuota di una fonte, non una regione che ha perso davvero metà dei punti) e tiene quello di prima.
 - **Nomi tradotti** (`name:en`, `name:it`) quando OpenStreetMap li ha, solo se diversi dal nome; `name:it` uguale al nome resta se c'è anche `name:en`, così l'app in italiano non mostra il nome inglese: con alfabeti diversi fanno la differenza ("Kiyomizu-dera" invece di "清水寺"). Indirizzi e numeri civici restano nella lingua del posto, come sui cartelli.
 - Le pensiline delle fermate (`shelter_type=public_transport`) si scartano: sarebbero centinaia di segnalini.
-- Il file `poi.db` cresce solo con **colonne facoltative in più**: le versioni vecchie dell'app leggono solo le colonne che conoscono.
+- Il file `poi.db` cresce solo con **colonne facoltative in più**: le versioni vecchie dell'app leggono solo le colonne che conoscono. L'app legge solo il formato compatto (`PRAGMA user_version` 1, tabella `poi_code`, coordinate in microgradi): un `poi.db` del formato di prima del 2026-09-27 (`user_version` 0), che `MergeManifests` produce ancora convertendo una regione v1, fa fallire l'installazione con un errore permanente.
 
 Perché separati: l'Italia completa pesa gigabyte, ma a chi serve solo la guida e i ristoranti bastano pochi megabyte.
 
