@@ -55,7 +55,7 @@ La scheda Mappa non è mai vuota:
 
 Tornando alla scheda Mappa dalla Guida o dal Navigatore la mappa resta dove era stata lasciata: le schede della pagina della regione stanno in un `SaveableStateHolder`, che conserva la camera, e l'area inquadrata si azzera solo cambiando regione. La sorgente della mappa resta indefinita (`null` in `MapRouteViewModel`) finché il controllo dei file non finisce: così la barra "Scarica la mappa" non compare per un attimo quando la mappa è già installata.
 
-I punti di interesse si vedono sempre. Una barra ricorda che il dettaglio delle strade e il calcolo dei percorsi richiedono la mappa e la rete stradale scaricate.
+I punti di interesse si vedono sempre. Una barra ricorda che il dettaglio delle strade e il calcolo dei percorsi richiedono la mappa e la rete stradale scaricate. Se il suo «Scarica» non raggiunge il catalogo, la barra lo dice al posto del promemoria, con il motivo quando Android blocca la rete dell'app.
 
 ## In sedia a rotelle
 
