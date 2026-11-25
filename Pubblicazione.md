@@ -54,7 +54,7 @@ Il repository ha 10 GB di cache: oltre il limite, GitHub toglie le voci usate me
 
 Build e test non devono lasciare avvisi del progetto. Molti task in CI arrivano dalla cache e non ristampano i loro avvisi: per vederli tutti si rilancia il controllo in locale con `--rerun-tasks --warning-mode all`. Restano due avvisi che non dipendono dal codice del progetto:
 
-- "Deprecated Gradle features were used": viene da AGP (`Configuration.setVisible`) e sparisce con una versione di AGP che lo corregge.
+- "Deprecated Gradle features were used": viene dal plugin di detekt 2.0.0-alpha.6 (`Configuration.setVisible`) e sparisce con una versione di detekt che lo corregge.
 - `sun.misc.Unsafe` da protobuf nei test sul dispositivo: esce dal processo che AGP avvia per eseguirli, a cui il progetto non può passare opzioni JVM; `JAVA_TOOL_OPTIONS` lo toglierebbe, ma stampa a sua volta un avviso in ogni processo Java.
 
 I messaggi dell'emulatore (libX11, Netsim, Quickboot) vengono dall'emulatore e dall'action che lo avvia.
