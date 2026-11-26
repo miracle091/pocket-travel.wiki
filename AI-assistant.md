@@ -170,7 +170,7 @@ The on-device model was also tried with a GBNF grammar to clean up the destinati
 
 With the app in English, instructions to the model, fallback text and citations are in English, and the context comes from the English guides. The catalog knows in which language each model answers (`language`). **In English the list shows only the models with English support**: the **Official** ones and the three English **Trained on the guides** models (0.8B, 2B and 4B, v11 dataset, on the English guides and on the travel advice of the Government of Canada and the FCDO).
 
-With the app in English the default of each tier is the English trained model, which refuses questions the guide does not answer much more often than the Official model. Users who already downloaded an Official model keep it until they choose the other. The fingerprints of the English trained models are in the catalog bundled in the APK and in `app-status.json` (see [[Publishing|Publishing]]).
+With the app in English the default of each tier is the English trained model, which refuses questions the guide does not answer much more often than the Official model. Users who already downloaded an Official model keep it until they choose the other. The SHA-256 hashes of the English trained models are in the catalog bundled in the APK and in `app-status.json` (see [[Publishing|Publishing]]).
 
 A model trained in Italian, chosen earlier, does not apply with the app in English. The app uses an already downloaded model suited to the language, otherwise the default of the tier (`selectedModelId`). The file stays on the device and is deleted from Storage.
 

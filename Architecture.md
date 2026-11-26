@@ -47,20 +47,20 @@ flowchart TD
 | `core:ui` | Material 3 theme, icons, shared components |
 | `core:speech` | reading aloud with the system voice |
 | `core:routing-engine` | BRouter with the project's patches (also used by the pipeline) |
-| `core:transit-routing` | public transport trips on a GTFS network (RAPTOR), in pure Kotlin |
+| `core:transit-routing` | public transport journeys on a GTFS network (RAPTOR), in pure Kotlin |
 | `core:translate` | on-device translator (bergamot-translator) and zstd decompressor |
 | `feature:guide`, `feature:map`, `feature:ai`, `feature:vault`, `feature:sources` | the individual features |
 | `baselineprofile` | generates the app's baseline profile and measures startup (not part of the APK) |
 
 ### Module details
 
-- `core:tiles` also serves the pipeline for the map fingerprint.
+- `core:tiles` also serves the pipeline for the SHA-256 hash of the map.
 - `core:ui` uses the system colors, from Android 12, if the "System colors" switch in Settings → Appearance is on.
 - `core:speech` (`ReadAloud`, `SystemReadAloud`) reads aloud for the assistant and provides the Navigator's voice (`NavigationVoice`): see [[Accessibility and voice|Accessibility-and-voice#reading-aloud]].
 - `core:routing-engine` builds BRouter from the `third-party/brouter` submodule.
 - `baselineprofile` runs on an emulator or a phone and measures startup with and without the profile.
 
-`core:transit-routing` uses RAPTOR to compute public transport trips on a network ([[Public transport|Public-transport#routing-parameters]]).
+`core:transit-routing` uses RAPTOR to compute public transport journeys on a network ([[Public transport|Public-transport#routing-parameters]]).
 
 `core:translate` builds bergamot-translator and the zstd decompressor with JNI: see [[On-device translation|Translation#on-device-translation]].
 
@@ -99,9 +99,9 @@ On Android 12 and later, a retry started from the background cannot start the fo
 
 #### One job per request
 
-Each download request is a job of its own, with a unique name per request. The tag `region-download:<regione>` is used to follow and cancel it. With a chain on the region name, one failed download would also make the ones queued after it fail.
+Each download request is a job of its own, with a unique name per request. The tag `region-download:<region>` is used to follow and cancel it. With a chain on the region name, one failed download would also make the ones queued after it fail.
 
-Requests for the same region are queued on the preparation lock. Among several finished downloads, the screens follow the last one queued (tag `region-download-at:<ora>`), because WorkManager does not return the jobs of a tag in order. Each request cleans up only its own staging folder. This way a second request for the same region does not delete that of the first, which is waiting to retry.
+Requests for the same region are queued on the preparation lock. Among several finished downloads, the screens follow the last one queued (tag `region-download-at:<time>`), because WorkManager does not return the jobs of a tag in order. Each request cleans up only its own staging folder. This way a second request for the same region does not delete that of the first, which is waiting to retry.
 
 #### The catalog entry in a file
 
@@ -220,7 +220,7 @@ The Back arrows call `popBackStack()` inside `dropUnlessResumed`, which ignores 
 
 The `changes` flow of `WidgetStateLoader` makes `WidgetRefresher` redraw the widgets, with a 1 s wait. While a Glance session is open it also makes them reread, with `produceState`, because `updateAll` alone redraws without rereading the data.
 
-Taps open `MainActivity` with `EXTRA_OPEN_SCREEN` (`region:<id>:<scheda>`, `navigator`, `documents`), with the values checked by `openScreenTarget`. A region page opens on top of Countries. If the same region is already open, only the tab changes (`OpenScreenRequests.regionTab`), so a response in progress is not lost.
+Taps open `MainActivity` with `EXTRA_OPEN_SCREEN` (`region:<id>:<tab>`, `navigator`, `documents`), with the values checked by `openScreenTarget`. A region page opens on top of Countries. If the same region is already open, only the tab changes (`OpenScreenRequests.regionTab`), so a response in progress is not lost.
 
 A number opens the dialer with `ACTION_DIAL`, without calling. "This region has no single emergency number" appears only if the table says so. If the data is missing, "Numbers not available yet" appears.
 
@@ -289,7 +289,7 @@ The notification makes a sound only when something new arrives: a republished co
 
 ### App update
 
-When `app-status.json` has the fingerprint and size of the APK, the App section shows "Update" with the size. The APK is downloaded in the background (`AppUpdateDownloads`). Then the fingerprint, package, `versionCode` and signing certificate are checked, and "Install" hands the APK to `PackageInstaller`.
+When `app-status.json` has the SHA-256 hash and size of the APK, the App section shows "Update" with the size. The APK is downloaded in the background (`AppUpdateDownloads`). Then the hash, package, `versionCode` and signing certificate are checked, and "Install" hands the APK to `PackageInstaller`.
 
 On Android 12 and later, an app that updates itself does not show the system dialog. The first time, the "Install unknown apps" permission is needed, which the section explains with a button to the settings. On a metered connection the download asks for confirmation with the size ("Download without Wi-Fi?").
 
@@ -297,9 +297,9 @@ If the required network is missing, WorkManager stops the download. The section 
 
 After the update, Android closes the app and does not reopen it. For this reason `AppUpdatedReceiver` (`MY_PACKAGE_REPLACED`) shows the notification "Pocket Travel updated to X.Y.Z". The notification appears only if the installed version is the one handed over by "Install" (`PendingAppInstall`), not after an update from the browser.
 
-"What's new" opens the `vX.Y.Z` release on GitHub, which carries the CHANGELOG section. "Download from GitHub" remains as an alternative. It is the only action when the file has no fingerprint (versions up to 0.14.0). It is also the only one after an error that the same APK would repeat: wrong signature, package, version or archive (`canRetry`).
+"What's new" opens the `vX.Y.Z` release on GitHub, which carries the CHANGELOG section. "Download from GitHub" remains as an alternative. It is the only action when the file has no hash (versions up to 0.14.0). It is also the only one after an error that the same APK would repeat: wrong signature, package, version or archive (`canRetry`).
 
-After a network error or a different fingerprint, "Update" remains. The error applies only to the version that caused it: with a newer version in `app-status.json`, "Update" returns (`relevantDownload`).
+After a network error or a different hash, "Update" remains. The error applies only to the version that caused it: with a newer version in `app-status.json`, "Update" returns (`relevantDownload`).
 
 ### Update check and network
 

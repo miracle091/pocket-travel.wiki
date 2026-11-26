@@ -8,7 +8,7 @@ A few terms recur throughout the page:
 
 - an **asset** is a file attached to a GitHub release, which the app can download;
 - an **artifact** is a file that a job leaves to the run, so that the other jobs of the same run can read it;
-- the **sha256 hash** is a code of 64 hexadecimal digits computed from the content of a file: it changes if even a single byte changes;
+- the **SHA-256 hash** is a code of 64 hexadecimal digits computed from the content of a file: it changes if even a single byte changes;
 - a **shard** is a group of regions that a job of `publish-regions.yml` generates in parallel with the others;
 - a **continuation run** is a new run of `publish-regions.yml` that the workflow launches by itself for the postponed regions.
 
@@ -58,7 +58,7 @@ The workflow starts only with a push to `main` that touches `app/build.gradle.kt
 - The app release is the only one with the "Latest" badge: data releases are created with `--latest=false`.
 - It updates and signs `app-status.json`, from which the app learns that an update exists.
 
-A rerun on the same version rebuilds the APK only from the same commit as the tag. From another commit a new `versionCode` is required. When started manually, the workflow only updates `app-status.json` (see "`app-status.json` and model fingerprints").
+A rerun on the same version rebuilds the APK only from the same commit as the tag. From another commit a new `versionCode` is required. When started manually, the workflow only updates `app-status.json` (see "`app-status.json` and model hashes").
 
 ### `publish-online-models.yml`
 
@@ -258,9 +258,9 @@ An app version that verifies signatures is released only after a regions publica
 
 Changing the key requires a new app version with the new public key: apps with the old key would reject the files signed with the new one.
 
-## `app-status.json` and model fingerprints
+## `app-status.json` and model hashes
 
-`app-status.json` tells the app the latest version, with the hash (`apkSha256`) and size (`apkSizeBytes`) of its APK. It also contains the assistant's models, with sha256 hash and size. The app verifies the model downloads with these hashes; versions before 0.10.0 do not use them (see [[Updates and model fingerprints|AI-assistant-models-and-training#updates-and-fingerprints]]).
+`app-status.json` tells the app the latest version, with the hash (`apkSha256`) and size (`apkSizeBytes`) of its APK. It also contains the assistant's models, with SHA-256 hash and size. The app verifies the model downloads with these hashes; versions before 0.10.0 do not use them (see [[Updates and model hashes|AI-assistant-models-and-training#updates-and-sha-256-hashes]]).
 
 `publish-apk.yml` updates the file in three ways. None of the three requires a new `versionCode` just to change a hash.
 
@@ -457,7 +457,7 @@ UNESCO heritage also comes from the OpenStreetMap `ref:whc` tag, on the point of
 
 A separate job publishes the timetables of the networks in `tools/data-pipeline/transit-feeds.tsv`: about 160 networks, only with an open license confirmed by a text of the agency or its portal. The region's guide declares the networks excluded because of the license. The networks excluded by hand (license, or timetables without a source to recheck) are in `tools/data-pipeline/transit-missing.tsv`.
 
-How the app uses the timetables, real time and trips is described in [[Public transport|Public-transport]].
+How the app uses the timetables, real time and journeys is described in [[Public transport|Public-transport]].
 
 ### Download and conversion
 

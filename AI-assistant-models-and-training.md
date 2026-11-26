@@ -47,7 +47,7 @@ At load time llama.cpp can copy the weights into an order that is faster for the
 
 ### RAM estimate for each model
 
-Under each model, next to the file size, is the RAM it uses ("about 639 MB of RAM"). The estimate comes from the metadata at the head of the GGUF. The metadata is read before the download with a Range request for the first 64 KB (from the file, if the model is already downloaded) and saved by fingerprint.
+Under each model, next to the file size, is the RAM it uses ("about 639 MB of RAM"). The estimate comes from the metadata at the head of the GGUF. The metadata is read before the download with a Range request for the first 64 KB (from the file, if the model is already downloaded) and saved by SHA-256 hash.
 
 The estimate adds up:
 
@@ -60,11 +60,11 @@ On the emulator, with the 0.8B, the PSS (process memory, with shared pages divid
 
 When the estimate is available, it decides the notice "The model needs at least N GB of RAM". N is the lowest tier in which the model, with the app, leaves the system and the other apps at least 2.8 GiB. With the catalog's models the estimate gives the same tiers as above. Without a network the catalog's tier is kept.
 
-### Updates and fingerprints
+### Updates and SHA-256 hashes
 
 After installation the app saves the model's SHA-256 hash and compares it with the one in the remote catalog. Users with an earlier version of the model get a notice when an improved one comes out, even if the file name does not change. A model already in memory is reloaded if the file changes.
 
-Fingerprint, size and required free space come from the signed file `app-status.json` when the entry has the same id and the same file name as the entry in the APK's catalog (`withPublishedFingerprint`). Without a network or without a valid signature, the APK's values are kept. This way a model re-uploaded to Hugging Face under the same name is downloaded without releasing the app: `upload_hf.py --push --update-app-status` checks the fingerprints on Hugging Face and launches `publish-apk.yml` to update them (see [[Publishing|Publishing]]).
+SHA-256 hash, size and required free space come from the signed file `app-status.json` when the entry has the same id and the same file name as the entry in the APK's catalog (`withPublishedFingerprint`). Without a network or without a valid signature, the APK's values are kept. This way a model re-uploaded to Hugging Face under the same name is downloaded without releasing the app: `upload_hf.py --push --update-app-status` checks the hashes on Hugging Face and launches `publish-apk.yml` to update them (see [[Publishing|Publishing]]).
 
 ### Model downloads
 
@@ -72,7 +72,7 @@ Progress is written only when the percentage changes: at most 101 writes in the 
 
 #### Partial file and model version
 
-Next to the `.part`, a file `<nome>.part.sha256` records for which version of the model the download was started. The file may have been re-uploaded in the meantime under the same name (new fingerprint in `app-status.json`). In that case the partial file of the old version is deleted and the download restarts from zero, instead of failing the integrity check once first. A `.part` without this file, started by an earlier version of the app, is resumed without a version check.
+Next to the `.part`, a file `<name>.part.sha256` records for which version of the model the download was started. The file may have been re-uploaded in the meantime under the same name (new hash in `app-status.json`). In that case the partial file of the old version is deleted and the download restarts from zero, instead of failing the integrity check once first. A `.part` without this file, started by an earlier version of the app, is resumed without a version check.
 
 Abandoned interrupted downloads (`.part`) are removed, so they do not take up hidden space. A `.part` that is already complete is verified with the SHA-256 hash without downloading it again.
 
@@ -80,7 +80,7 @@ Abandoned interrupted downloads (`.part`) are removed, so they do not take up hi
 
 A file of 32 MB or more is downloaded over 4 separate HTTP/1.1 connections, in 16 MB segments (`SegmentedDownload` in `core:sync`, the same one used for the region packages). A first request `Range: bytes=0-0` must answer 206 with the catalog's size; otherwise the file is downloaded over a single connection.
 
-The `.part` is preallocated. Next to it is `<nome>.part.map` with the finished segments, written after the data: a resume skips those segments and never restarts in the middle of a segment. A `.part` downloaded inline by an earlier version of the app is finished inline. A signed URL that is rejected (401/403) is resolved again from the catalog once.
+The `.part` is preallocated. Next to it is `<name>.part.map` with the finished segments, written after the data: a resume skips those segments and never restarts in the middle of a segment. A `.part` downloaded inline by an earlier version of the app is finished inline. A signed URL that is rejected (401/403) is resolved again from the catalog once.
 
 Measurement of Nov 24, 2026 from the Hugging Face CDN, with `SegmentedDownload` on a PC: 30–41 MB/s with one connection, 45–50 MB/s with 4. On the emulator all modes (one GET over HTTP/2, 1 or 4 connections) run at about 5.3 MB/s, the limit of its network: there the difference cannot be measured.
 
@@ -107,10 +107,10 @@ When another model is chosen, the installed one stays in use until the new one i
 
 ### Sending and importing
 
-"Send to another phone" shares the downloaded GGUF through Android's share sheet (`ModelFileProvider`, models folder only). "Import from file", under the list of models, copies the file to a temporary folder, computing the SHA-256 hash during the copy. It then compares it with the catalog and with the fingerprints in `app-status.json`.
+"Send to another phone" shares the downloaded GGUF through Android's share sheet (`ModelFileProvider`, models folder only). "Import from file", under the list of models, copies the file to a temporary folder, computing the SHA-256 hash during the copy. It then compares it with the catalog and with the hashes in `app-status.json`.
 
-- If the fingerprint matches, the installation is the same as that of a finished download.
-- A file with the same name or the same size as a model, but a different fingerprint, gives "Damaged file: ask for it to be sent again".
+- If the hash matches, the installation is the same as that of a finished download.
+- A file with the same name or the same size as a model, but a different hash, gives "Damaged file: ask for it to be sent again".
 - Any other file gives "This file is not in the Pocket Travel catalog".
 
 In the last two cases the temporary copy is deleted. Free space is checked first: if it is not enough, "Not enough space to import the AI model" appears.
@@ -485,7 +485,7 @@ On the Italian Qwen3.5-0.8B QLoRA gives the same results as LoRA in bf16, with 8
 
 ## v11 models
 
-The trained models in the catalog from 0.14.0 are the v11 version: six Q5_K_M GGUF files trained on the v11 dataset (below). The 0.8B and the 2B are in the same repositories as the v10 models (`pockettravel/qwen3.5-<taglia>-travel-<lingua>-GGUF`), next to the v10 Q4_K_M files, which stay for earlier versions of the app. The 4B is Qwen3.5-4B, in two repositories (`pockettravel/qwen3.5-4b-travel-it-GGUF` and `pockettravel/qwen3.5-4b-travel-en-GGUF`), in place of the v10's Qwen3-4B-Instruct-2507.
+The trained models in the catalog from 0.14.0 are the v11 version: six Q5_K_M GGUF files trained on the v11 dataset (below). The 0.8B and the 2B are in the same repositories as the v10 models (`pockettravel/qwen3.5-<size>-travel-<language>-GGUF`), next to the v10 Q4_K_M files, which stay for earlier versions of the app. The 4B is Qwen3.5-4B, in two repositories (`pockettravel/qwen3.5-4b-travel-it-GGUF` and `pockettravel/qwen3.5-4b-travel-en-GGUF`), in place of the v10's Qwen3-4B-Instruct-2507.
 
 Each model is published with `ATTRIBUTION.tsv` and the base model's license, and with the SHA-256 hash verified after upload.
 

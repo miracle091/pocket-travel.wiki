@@ -196,7 +196,7 @@ The technical terms used in the wiki, in alphabetical order. Each entry points t
 
 **semantics**: in Compose, the information each element passes to the accessibility services (text, role, state, heading), from which TalkBack reads. See [[TalkBack and semantics|Accessibility-and-voice#talkback-and-semantics]].
 
-**SHA-256 hash**: code of 64 hexadecimal digits computed from the content of a file, which changes if even a single byte changes. See [[app-status.json and model fingerprints|Publishing#app-statusjson-and-model-fingerprints]].
+**SHA-256 hash**: code of 64 hexadecimal digits computed from the content of a file, which changes if even a single byte changes. See [[app-status.json and model hashes|Publishing#app-statusjson-and-model-hashes]].
 
 **shard**: group of regions that a job of `publish-regions.yml` generates in parallel with the others. See [[6-hour limit|Publishing#6-hour-limit]].
 

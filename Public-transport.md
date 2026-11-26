@@ -2,7 +2,7 @@
 
 English Â· [[Italiano|Mezzi-pubblici]]
 
-Pocket Travel shows departures from stops, nearby stops and trips with transfers, even without a connection. The timetables come with the region content and stay on the device. For some networks, when online, the app adds delays, cancellations and service alerts downloaded from the operator's website. This page explains where the data comes from, how the app uses it and what its limits are. The commands to build and test the networks are in the [developer guide](https://github.com/miracle091/pocket-travel/blob/main/docs/GUIDA.md) (Italian, file docs/GUIDA.md) and in the [pipeline README](https://github.com/miracle091/pocket-travel/blob/main/tools/data-pipeline/README.md).
+Pocket Travel shows departures from stops, nearby stops and journeys with transfers, even without a connection. The timetables come with the region content and stay on the device. For some networks, when online, the app adds delays, cancellations and service alerts downloaded from the operator's website. This page explains where the data comes from, how the app uses it and what its limits are. The commands to build and test the networks are in the [developer guide](https://github.com/miracle091/pocket-travel/blob/main/docs/GUIDA.md) (Italian, file docs/GUIDA.md) and in the [pipeline README](https://github.com/miracle091/pocket-travel/blob/main/tools/data-pipeline/README.md).
 
 ## Timetable data
 
@@ -202,7 +202,7 @@ There are 13 networks with alerts (licenses read on Nov 11, 2026): Renfe CercanÃ
 
 The feed addresses come from `transit.json`, which is signed, and are HTTPS only. The operator sees the IP address of the device, as for any web page. The details are in [[Privacy and security|Privacy-and-security#public-transport-feeds]].
 
-## Trips by public transport
+## Journeys by public transport
 
 ### Routing with RAPTOR
 

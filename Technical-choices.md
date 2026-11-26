@@ -15,7 +15,7 @@ A travel app that works **without a connection** and **without a project server*
 - [[App architecture|Architecture]] – modules, libraries, database and migrations, first launch, how they are connected.
 - [[Guide screen|Guide-screen]] – the Guide cards: weather, alerts, vaccinations, embassies, travel advice, exchange rate.
 - [[Map|Map]] – offline map, overview map, country map, Navigator and turn-by-turn navigation.
-- [[Public transport|Public-transport]] – offline timetables, departures, real time and public transport trips.
+- [[Public transport|Public-transport]] – offline timetables, departures, real time and public transport journeys.
 - [[AI assistant|AI-assistant]] – the two engines, the configuration and the limits, with three detail pages:
   - [[Context search|AI-assistant-context-search]] – how the assistant chooses the parts of the guide to use;
   - [[Online engine|AI-assistant-online-engine]] – services, data sent, filters and errors;
@@ -27,7 +27,7 @@ A travel app that works **without a connection** and **without a project server*
 ### Data and publishing
 
 - [[Data and packages|Data-and-packages]] – where guides, maps, points of interest and house numbers come from, and how they reach the device.
-- [[Publishing|Publishing]] – GitHub workflows, checks, catalog signing, model fingerprints, versions.
+- [[Publishing|Publishing]] – GitHub workflows, checks, catalog signing, model SHA-256 hashes, versions.
 
 ### Reference
 

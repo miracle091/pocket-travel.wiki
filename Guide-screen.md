@@ -260,7 +260,7 @@ Below "Currency" appears the rate from the currency of the chosen nationality to
 
 For currencies with a parallel market (VES, MMK, IRR, ARS, LBP, NGN), a note is added that the rate is official and that the actual exchange rate may be very different. For the Cuban peso, a note is added that the rate is that of the Central Bank of Cuba and may differ from the actual exchange rate.
 
-The rate comes from `exchange-rates.json`, the project's signed file (see [[Exchange rate|Data-and-packages#exchange-rate]]). The app downloads it when the guide is opened and with the catalog check, only when it has changed: the request sends the ETag of the saved copy. The ETag is the fingerprint that the site gives to each version of a file; with the same ETag the site answers without sending the file again. Offline, or with a file rejected by the signature check, the last verified copy applies.
+The rate comes from `exchange-rates.json`, the project's signed file (see [[Exchange rate|Data-and-packages#exchange-rate]]). The app downloads it when the guide is opened and with the catalog check, only when it has changed: the request sends the ETag of the saved copy. The ETag is the identifier that the site gives to each version of a file; with the same ETag the site answers without sending the file again. Offline, or with a file rejected by the signature check, the last verified copy applies.
 
 The rate of a currency not updated for more than 14 days disappears, because an old rate would look like today's. Without a nationality, with the same currency or without a known currency for the country, the row does not appear.
 

@@ -53,7 +53,7 @@ This page collects the known limitations of the app, the data and publishing. Ea
 - The check with text at 200% covers only the Navigator. See [[Large text|Accessibility-and-voice#large-text]].
 - In the Map tab the markers are drawn by MapLibre, and TalkBack does not read them one by one. See [[Accessibility limits|Accessibility-and-voice#known-limitations]].
 - The app has no rule of its own for reducing animations. See [[Accessibility limits|Accessibility-and-voice#known-limitations]].
-- Public transport trips do not take into account the accessibility of stops and trips. See [[Stations and stops|Accessibility-and-voice#stations-and-stops]].
+- Public transport journeys do not take into account the accessibility of stops and trips. See [[Stations and stops|Accessibility-and-voice#stations-and-stops]].
 - Wheelchair routes depend on OpenStreetMap tags on stairs, curbs, surfaces and slopes, which are often missing. The screen points this out. See [[Walking routes in a wheelchair|Accessibility-and-voice#walking-routes-in-a-wheelchair]].
 - The dictated question requires Android 12 and an on-device recognizer; without one, the microphone does not appear. See [[Dictated question|Accessibility-and-voice#dictated-question]].
 

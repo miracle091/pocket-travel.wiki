@@ -81,7 +81,7 @@ The resulting file is not identical to a map downloaded from scratch. In the tes
 
 ### A different path for each version of the file
 
-MapLibre keeps the header of a PMTiles file in memory for the whole life of the app. If the file is replaced at the same path, MapLibre reads wrong data and the app crashes. For this reason each version of the file has a different path (`.v-<nome>-<data>/../file.pmtiles`). Links to the file are not an alternative: Android does not allow apps to use them.
+MapLibre keeps the header of a PMTiles file in memory for the whole life of the app. If the file is replaced at the same path, MapLibre reads wrong data and the app crashes. For this reason each version of the file has a different path (`.v-<name>-<date>/../file.pmtiles`). Links to the file are not an alternative: Android does not allow apps to use them.
 
 ### Light map
 
@@ -371,9 +371,9 @@ The interface says only "route not found" or "road network missing". The BRouter
 
 When the road networks of several regions do not join (damaged file, full storage), the Navigator calculates with the first region only. If the route leaves it, it says that the networks could not be joined and asks to free up space and try again.
 
-### Trips by public transport
+### Journeys by public transport
 
-The "By public transport" mode uses RAPTOR to calculate itineraries with at most three transfers, on a single network: parameters and limits are in [[Public transport|Public-transport#trips-by-public-transport]].
+The "By public transport" mode uses RAPTOR to calculate itineraries with at most three transfers, on a single network: parameters and limits are in [[Public transport|Public-transport#journeys-by-public-transport]].
 
 ### Arrival time and departure reminder
 

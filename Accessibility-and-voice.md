@@ -176,6 +176,6 @@ How "Listen" works (interruption, engine limit, missing voices) is in [[Reading 
 - The Oct 2, 2026 check with text at 200% covers only the Navigator.
 - In the Map tab the markers are drawn by MapLibre: TalkBack does not read them one by one.
 - The app has no rule of its own for reducing animations.
-- Trips by public transport do not take the accessibility of stops and individual runs into account.
+- Journeys by public transport do not take the accessibility of stops and individual trips into account.
 - The wheelchair route depends on OSM tags on stairs, curbs, surfaces and slopes, which are often missing.
 - The dictated question requires Android 12 and an on-device recognizer; below that, the microphone does not appear.
