@@ -293,7 +293,7 @@ When `app-status.json` has the fingerprint and size of the APK, the App section 
 
 On Android 12 and later, an app that updates itself does not show the system dialog. The first time, the "Install unknown apps" permission is needed, which the section explains with a button to the settings. On a metered connection the download asks for confirmation with the size ("Download without Wi-Fi?").
 
-If the required network is missing, WorkManager stops the download. The section then says "Waiting for network", or "Waiting for Wi-Fi" if the metered connection was not accepted, with the percentage read from the `.part` file (`networkWait`). When the network returns, the download resumes with `Range`. If the user cancels in the system dialog, the section says "Installation cancelled".
+If the required network is missing, WorkManager stops the download. The section then says "Waiting for network", or "Waiting for Wi-Fi" if the metered connection was not accepted, with the percentage read from the `.part` file (`networkWait`). When the network returns, the download resumes with `Range`. If the user cancels in the system dialog, the section says "Installation canceled".
 
 After the update, Android closes the app and does not reopen it. For this reason `AppUpdatedReceiver` (`MY_PACKAGE_REPLACED`) shows the notification "Pocket Travel updated to X.Y.Z". The notification appears only if the installed version is the one handed over by "Install" (`PendingAppInstall`), not after an update from the browser.
 
