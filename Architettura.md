@@ -323,7 +323,7 @@ I punti di interesse sono in forma compatta (`PoiRow`). `regionRef` e `code` son
 
 La migrazione 24→25 converte i dati in SQL se il disco ha due volte la stima della tabella più 8 MB, perché la tabella nuova passa dal WAL. Ricalcola anche in SQL il peso dei POI di ogni nazione, con le stesse costanti della stima. Senza spazio toglie i POI e scrive come versione `da-riscaricare`.
 
-Una nazione con la versione `da-riscaricare` risulta "da aggiornare". All'avvio un controllo del catalogo, al massimo uno al giorno, manda la notifica "Punti di interesse da riscaricare", che apre Aggiornamenti. Spazio di archiviazione mostra la stima `PoiEntity.estimatedStorageBytes`, tarata sull'Italia (−0,7%).
+Una nazione con la versione `da-riscaricare` risulta "da aggiornare". All'avvio un controllo del catalogo, al massimo uno al giorno, manda la notifica degli aggiornamenti disponibili, con il testo "<nazione>: mancava lo spazio per aggiornarli", che apre Aggiornamenti. Spazio di archiviazione mostra la stima `PoiEntity.estimatedStorageBytes`, tarata sull'Italia (−0,7%).
 
 ### File temporanei
 
@@ -335,7 +335,7 @@ All'avvio si cancellano i file `.part` dei download rimasti a metà, anche per l
 
 ### Download solo quando cambia
 
-`manifest.json`, il file delle regioni del catalogo (circa 3,6 MB), va verificato e letto per intero. Si scarica però solo quando è cambiato. Con l'`ETag` della copia salvata il sito risponde 304, e l'app rilegge la copia, verificata di nuovo (vedi [[Catalogo firmato, in Privacy e sicurezza|Privacy-e-sicurezza#catalogo-firmato]]). Sull'emulatore il secondo avvio dell'app riceve 8 kB invece di 5,5 MB.
+`manifest.json`, il file delle regioni del catalogo (circa 3,7 MB), va verificato e letto per intero. Si scarica però solo quando è cambiato. Con l'`ETag` della copia salvata il sito risponde 304, e l'app rilegge la copia, verificata di nuovo (vedi [[Catalogo firmato, in Privacy e sicurezza|Privacy-e-sicurezza#catalogo-firmato]]). Sull'emulatore il secondo avvio dell'app riceve 8 kB invece del file intero.
 
 ### Copia recente e copia dal sito
 
@@ -343,7 +343,7 @@ All'avvio si cancellano i file `.part` dei download rimasti a metà, anche per l
 
 `fetchManifest()` lo chiede sempre al sito. Serve al controllo manuale degli aggiornamenti e prima di scaricare un pacchetto.
 
-`ManifestClient` è un singleton. Con un'istanza per ViewModel la cache varrebbe solo dentro la stessa schermata, e ogni apertura della pagina di una regione riscaricherebbe i 2,5 MB.
+`ManifestClient` è un singleton. Con un'istanza per ViewModel la cache varrebbe solo dentro la stessa schermata, e ogni apertura della pagina di una regione riscaricherebbe il file intero.
 
 ### Elenco delle nazioni all'avvio
 

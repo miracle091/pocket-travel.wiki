@@ -84,6 +84,12 @@ The workflow realigns the notes of the `vX.Y.Z` releases with the sections of th
 
 The cron is at 02:17 UTC because jobs scheduled at minute 0 run hours late on GitHub. Every night the workflow:
 
+- regenerates a seventh of the regions and a thirtieth of the house number cells;
+- regenerates the guides in Italian and English, with the embassies and consulates from Wikidata;
+- adds to the English guides the travel advice from travel.gc.ca and gov.uk, republished at most once a week if the risk level does not change;
+- regenerates, for each region, the cities in both languages;
+- merges the catalog, validates it, signs it and publishes it on GitHub Pages.
+
 The order of the jobs of `publish-regions.yml`: the arrows follow the workflow's `needs`. The check jobs (Overture, vaccinations) run separately and do not stop the publication.
 
 ```mermaid
@@ -102,12 +108,6 @@ flowchart LR
     deploy --> after["After deploy"]
     after --> cleanup["Asset cleanup"]
 ```
-
-- regenerates a seventh of the regions and a thirtieth of the house number cells;
-- regenerates the guides in Italian and English, with the embassies and consulates from Wikidata;
-- adds to the English guides the travel advice from travel.gc.ca and gov.uk, republished at most once a week if the risk level does not change;
-- regenerates, for each region, the cities in both languages;
-- merges the catalog, validates it, signs it and publishes it on GitHub Pages.
 
 On Mondays the workflow also checks the sources of the vaccination data. With the repository variable `TRANSLATE_GUIDES` equal to `true` it adds to the Italian guides the translated travel advice of the Government of Canada (see "Guide translation"). After the deploy, the `cleanup` job removes the assets that are no longer used from the releases.
 

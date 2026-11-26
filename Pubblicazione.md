@@ -84,6 +84,12 @@ Il workflow riallinea le note delle release `vX.Y.Z` alle sezioni del CHANGELOG 
 
 Il cron è alle 02:17 UTC perché al minuto 0 GitHub accumula ore di ritardo. Ogni notte il workflow:
 
+- rigenera un settimo delle regioni e un trentesimo delle celle dei numeri civici;
+- rigenera le guide in italiano e in inglese, con le ambasciate e i consolati da Wikidata;
+- aggiunge alle guide inglesi i consigli di viaggio di travel.gc.ca e gov.uk, ripubblicati al più una volta a settimana se il livello di rischio non cambia;
+- rigenera, per ogni regione, le città nelle due lingue;
+- unisce il catalogo, lo valida, lo firma e lo pubblica su GitHub Pages.
+
 L'ordine dei job di `publish-regions.yml`: le frecce seguono i `needs` del workflow. I job di controllo (Overture, vaccinazioni) girano a parte e non fermano la pubblicazione.
 
 ```mermaid
@@ -102,12 +108,6 @@ flowchart LR
     deploy --> after["Dopo il deploy"]
     after --> cleanup["Pulizia degli asset"]
 ```
-
-- rigenera un settimo delle regioni e un trentesimo delle celle dei numeri civici;
-- rigenera le guide in italiano e in inglese, con le ambasciate e i consolati da Wikidata;
-- aggiunge alle guide inglesi i consigli di viaggio di travel.gc.ca e gov.uk, ripubblicati al più una volta a settimana se il livello di rischio non cambia;
-- rigenera, per ogni regione, le città nelle due lingue;
-- unisce il catalogo, lo valida, lo firma e lo pubblica su GitHub Pages.
 
 Il lunedì il workflow controlla anche le fonti dei dati vaccinali. Con la variabile del repository `TRANSLATE_GUIDES` uguale a `true` aggiunge alle guide italiane i consigli di viaggio del Governo del Canada tradotti (vedi "Traduzione delle guide"). Dopo il deploy il job `cleanup` toglie dalle release gli asset non più usati.
 
@@ -276,7 +276,7 @@ Questo modo lo lancia `upload_hf.py --push --update-app-status`, dopo il caricam
 
 - scarica il file online e ne verifica la firma (`verify-app-status.sh`), per non firmare mai un asset manomesso;
 - prende l'URL del modello dal catalogo del tag rilasciato;
-- controlla che sha256 e dimensione coincidano con HuggingFace;
+- controlla che sha256 e dimensione coincidano con Hugging Face;
 - cambia solo quelle voci, con un `publishedAt` nuovo.
 
 L'input passa dall'ambiente, non dentro lo script, e ha un formato rigido: id, sha256 di 64 cifre esadecimali, dimensione intera. Lo script dà al run un identificativo nel nome (`request_id`), così segue il proprio run e non un altro lancio manuale. Aggiorna `LlmModelCatalog.kt` solo se il job riesce.

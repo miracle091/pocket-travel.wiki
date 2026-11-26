@@ -323,7 +323,7 @@ Points of interest are in compact form (`PoiRow`). `regionRef` and `code` are in
 
 Migration 24→25 converts the data in SQL if the disk has twice the table's estimate plus 8 MB, because the new table goes through the WAL. It also recomputes in SQL the weight of each country's POIs, with the same constants as the estimate. Without space, it removes the POIs and writes `da-riscaricare` as the version.
 
-A country with the version `da-riscaricare` counts as "update available". At startup a catalog check, at most one a day, sends the notification "Points of interest to download again", which opens Updates. Storage shows the estimate `PoiEntity.estimatedStorageBytes`, calibrated on Italy (−0.7%).
+A country with the version `da-riscaricare` counts as "update available". At startup a catalog check, at most one a day, sends the available-updates notification, with the text "<country>: there was not enough space to update them", which opens Updates. Storage shows the estimate `PoiEntity.estimatedStorageBytes`, calibrated on Italy (−0.7%).
 
 ### Temporary files
 
@@ -335,7 +335,7 @@ At startup, the `.part` files of downloads left half-finished are deleted, also 
 
 ### Download only when it changes
 
-`manifest.json`, the catalog's file of regions (about 3.6 MB), must be verified and read in full. It is downloaded, however, only when it has changed. With the `ETag` of the saved copy the site answers 304, and the app rereads the copy, verified again (see [[Signed catalog, in Privacy and security|Privacy-and-security#signed-catalog]]). On the emulator, the second launch of the app receives 8 kB instead of 5.5 MB.
+`manifest.json`, the catalog's file of regions (about 3.7 MB), must be verified and read in full. It is downloaded, however, only when it has changed. With the `ETag` of the saved copy the site answers 304, and the app rereads the copy, verified again (see [[Signed catalog, in Privacy and security|Privacy-and-security#signed-catalog]]). On the emulator, the second launch of the app receives 8 kB instead of the whole file.
 
 ### Recent copy and copy from the site
 
@@ -343,7 +343,7 @@ At startup, the `.part` files of downloads left half-finished are deleted, also 
 
 `fetchManifest()` always asks the site for it. It is used for the manual check for updates and before downloading a package.
 
-`ManifestClient` is a singleton. With one instance per ViewModel the cache would be valid only within the same screen, and every opening of a region page would download the 2.5 MB again.
+`ManifestClient` is a singleton. With one instance per ViewModel the cache would be valid only within the same screen, and every opening of a region page would download the whole file again.
 
 ### Country list at startup
 
