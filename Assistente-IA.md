@@ -1,5 +1,7 @@
 # Assistente IA
 
+Italiano · [[English|AI-assistant]]
+
 L'assistente risponde alle domande di viaggio con le guide scaricate, con un modello sul dispositivo o con un servizio online. Questa pagina è la panoramica; i dettagli sono in tre pagine:
 
 - [[Ricerca del contesto|Assistente-IA-ricerca-del-contesto]] – come si scelgono le sezioni delle guide, città e nazioni, guida generale, clima, distanze, emergenze, allerte, previsioni, fonti e misure della ricerca.

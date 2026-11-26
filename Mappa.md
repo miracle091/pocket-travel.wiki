@@ -1,5 +1,7 @@
 # Mappa
 
+Italiano · [[English|Map]]
+
 Questa pagina spiega le scelte della mappa offline, della mappa d'insieme, della mappa del mondo, del Navigatore e della navigazione passo passo.
 
 ## Mappa offline in PMTiles

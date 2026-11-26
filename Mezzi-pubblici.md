@@ -1,5 +1,7 @@
 # Mezzi pubblici
 
+Italiano · [[English|Public-transport]]
+
 Pocket Travel mostra le partenze dalle fermate, le fermate vicine e i viaggi con i cambi anche senza connessione. Gli orari arrivano con i contenuti della regione e restano sul dispositivo. Per alcune reti, con la rete, l'app aggiunge ritardi, soppressioni e avvisi di servizio scaricati dal sito dell'ente. Questa pagina spiega da dove vengono i dati, come li usa l'app e quali limiti ha. I comandi per costruire e provare le reti sono nella [guida per sviluppatori](https://github.com/miracle091/pocket-travel/blob/main/docs/GUIDA.md) e nel [README della pipeline](https://github.com/miracle091/pocket-travel/blob/main/tools/data-pipeline/README.md).
 
 ## Dati degli orari

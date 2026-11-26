@@ -1,5 +1,7 @@
 # Modelli e addestramento dell'assistente
 
+Italiano · [[English|AI-assistant-models-and-training]]
+
 Questa pagina spiega i modelli sul dispositivo, il codice nativo che li esegue, l'addestramento e i dataset; la panoramica è in [[Assistente IA|Assistente-IA]].
 
 ## Modelli sul dispositivo

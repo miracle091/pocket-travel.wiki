@@ -1,5 +1,7 @@
 # Architettura dell'app
 
+Italiano · [[English|Architecture]]
+
 ## Moduli
 
 L'app è divisa in moduli Gradle con una regola semplice: **ogni `feature` dipende solo dai moduli `core`, mai da un'altra `feature`**. Così una schermata non può rompere le altre. Ogni parte si compila e si prova da sola.

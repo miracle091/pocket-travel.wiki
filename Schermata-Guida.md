@@ -1,5 +1,7 @@
 # Schermata Guida
 
+Italiano · [[English|Guide-screen]]
+
 Questa pagina descrive la scheda Guida della pagina della regione nell'app, non la [guida per sviluppatori](https://github.com/miracle091/pocket-travel/blob/main/docs/GUIDA.md).
 
 La Guida è la prima scheda della pagina della regione, accanto a Mappa, Navigatore e IA. Mostra il testo di Wikivoyage della nazione e una serie di riquadri con i dati pratici del viaggio. Il testo e quasi tutti i riquadri vengono dai pacchetti scaricati e funzionano senza rete. Meteo, allerte, avviso sui consigli di viaggio e tasso di cambio vengono da file o servizi online, con l'ultima risposta salvata per l'uso senza rete. Come si generano i pacchetti è spiegato in [[Dati e pacchetti|Dati-e-pacchetti]]; i comandi per provare la schermata sono nella [guida per sviluppatori](https://github.com/miracle091/pocket-travel/blob/main/docs/GUIDA.md).

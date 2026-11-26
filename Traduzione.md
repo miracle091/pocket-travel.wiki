@@ -1,5 +1,7 @@
 # Traduzione
 
+Italiano · [[English|Translation]]
+
 Pocket Travel traduce in due punti distinti, con motori diversi. Sul dispositivo un traduttore offline traduce tra italiano e inglese. Nella pipeline dei dati un modello sul PC traduce in italiano parti delle guide inglesi prima della pubblicazione. I comandi sono nella [guida per sviluppatori](https://github.com/miracle091/pocket-travel/blob/main/docs/GUIDA.md) e nel [README della pipeline](https://github.com/miracle091/pocket-travel/blob/main/tools/data-pipeline/README.md).
 
 ## Traduzione sul dispositivo

@@ -1,5 +1,7 @@
 # Limiti noti
 
+Italiano · [[English|Known-limits]]
+
 Questa pagina raccoglie i limiti noti dell'app, dei dati e della pubblicazione. Ogni voce dice che cosa si vede, perché succede e dove la wiki lo spiega per intero. I termini tecnici sono spiegati nel [[Glossario|Glossario]].
 
 ## Dati e regioni

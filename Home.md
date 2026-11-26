@@ -1,5 +1,7 @@
 # Pocket Travel – scelte tecniche
 
+Italiano · [[English|Technical-choices]]
+
 Questa wiki spiega **perché** Pocket Travel è fatta così: le scelte tecniche, le alternative scartate e i limiti noti. Per **come** si usa il codice (compilare, provare, pubblicare) c'è la [guida per sviluppatori](https://github.com/miracle091/pocket-travel/blob/main/docs/GUIDA.md).
 
 ## L'idea di fondo

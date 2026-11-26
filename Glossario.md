@@ -1,5 +1,7 @@
 # Glossario
 
+Italiano · [[English|Glossary]]
+
 I termini tecnici usati nella wiki, in ordine alfabetico. Ogni voce rimanda alla pagina in cui il termine si usa di più. I nomi dell'interfaccia (nazione, regione, zona, contenuto…) sono nella tabella "Terminologia" di [`docs/STYLE.md`](https://github.com/miracle091/pocket-travel/blob/main/docs/STYLE.md).
 
 ## A

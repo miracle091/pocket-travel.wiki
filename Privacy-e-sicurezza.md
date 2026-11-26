@@ -1,5 +1,7 @@
 # Privacy e sicurezza
 
+Italiano · [[English|Privacy-and-security]]
+
 ## Niente account, niente dati raccolti
 
 L'app non ha un server suo: scarica file pubblici e basta. Non ci sono account, statistiche d'uso o pubblicità.

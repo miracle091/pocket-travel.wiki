@@ -1,4 +1,7 @@
-**[[Pocket Travel|Home]]**
+**[[Pocket Travel|Home]]** · **[[English|Technical-choices]]**
+
+<details open>
+<summary><b>Italiano</b></summary>
 
 ### L'app
 - [[Architettura|Architettura]]
@@ -21,3 +24,32 @@
 - [[Limiti noti|Limiti-noti]]
 - [[Glossario|Glossario]]
 - [Guida per sviluppatori](https://github.com/miracle091/pocket-travel/blob/main/docs/GUIDA.md)
+
+</details>
+
+<details open>
+<summary><b>English</b></summary>
+
+### The app
+- [[Architecture|Architecture]]
+- [[Guide screen|Guide-screen]]
+- [[Map|Map]]
+- [[Public transport|Public-transport]]
+- [[AI assistant|AI-assistant]]
+  - [[Context search|AI-assistant-context-search]]
+  - [[Online engine|AI-assistant-online-engine]]
+  - [[Models and training|AI-assistant-models-and-training]]
+- [[Translation|Translation]]
+- [[Accessibility and voice|Accessibility-and-voice]]
+- [[Privacy and security|Privacy-and-security]]
+
+### Data and publishing
+- [[Data and packages|Data-and-packages]]
+- [[Publishing|Publishing]]
+
+### Reference
+- [[Known limitations|Known-limits]]
+- [[Glossary|Glossary]]
+- [Developer guide (Italian)](https://github.com/miracle091/pocket-travel/blob/main/docs/GUIDA.md)
+
+</details>

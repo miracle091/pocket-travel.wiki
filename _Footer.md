@@ -1,1 +1,3 @@
 [Guida per sviluppatori](https://github.com/miracle091/pocket-travel/blob/main/docs/GUIDA.md) · [Linee guida per contribuire](https://github.com/miracle091/pocket-travel/blob/main/CONTRIBUTING.md) · [Licenze di software, modelli e dati](https://miracle091.github.io/pocket-travel/licenses.html) · [Codice sorgente](https://github.com/miracle091/pocket-travel)
+
+[Developer guide (Italian)](https://github.com/miracle091/pocket-travel/blob/main/docs/GUIDA.md) · [Contributing guidelines](https://github.com/miracle091/pocket-travel/blob/main/CONTRIBUTING.en.md) · [Software, model and data licenses](https://miracle091.github.io/pocket-travel/licenses.html) · [Source code](https://github.com/miracle091/pocket-travel)

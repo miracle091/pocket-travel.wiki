@@ -1,5 +1,7 @@
 # Dati e pacchetti
 
+Italiano · [[English|Data-and-packages]]
+
 Questa pagina spiega da dove vengono i dati di Pocket Travel e perché arrivano sul dispositivo in pacchetti separati. I comandi della pipeline sono nel [README di `tools/data-pipeline`](https://github.com/miracle091/pocket-travel/blob/main/tools/data-pipeline/README.md).
 
 ## Da dove vengono

@@ -1,5 +1,7 @@
 # Motore Online dell'assistente
 
+Italiano · [[English|AI-assistant-online-engine]]
+
 Questa pagina spiega il motore Online: servizi, dati inviati, filtro delle istruzioni nascoste, errori, modelli e foto; la panoramica è in [[Assistente IA|Assistente-IA]].
 
 ## Richiesta e contesto

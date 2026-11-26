@@ -1,5 +1,7 @@
 # Pubblicazione
 
+Italiano · [[English|Publishing]]
+
 Il progetto non ha un server: app, catalogo e dati si pubblicano con sette workflow di GitHub Actions, su GitHub Pages e sulle release del repository. Questa pagina spiega come sono fatti i workflow, quali controlli fermano una pubblicazione, come si firmano i file e come si gestiscono le versioni. I comandi per usarli sono nella [guida per sviluppatori](https://github.com/miracle091/pocket-travel/blob/main/docs/GUIDA.md) e nel [README della pipeline dei dati](https://github.com/miracle091/pocket-travel/blob/main/tools/data-pipeline/README.md).
 
 Alcuni termini ricorrono in tutta la pagina:

@@ -1,5 +1,7 @@
 # Ricerca del contesto dell'assistente
 
+Italiano · [[English|AI-assistant-context-search]]
+
 Questa pagina spiega come l'assistente sceglie le sezioni delle guide da dare al modello; la panoramica è in [[Assistente IA|Assistente-IA]].
 
 ## Ricerca a testo pieno

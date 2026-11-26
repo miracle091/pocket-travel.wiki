@@ -1,5 +1,7 @@
 # Accessibilità e voce
 
+Italiano · [[English|Accessibility-and-voice]]
+
 Questa pagina spiega le scelte per chi usa l'app con TalkBack, con il testo grande o in sedia a rotelle, e le funzioni con la voce: guida vocale del Navigatore, vibrazione a piedi, domanda dettata e lettura ad alta voce. Le scelte sulla privacy di microfono e voci sono in [[Privacy e sicurezza|Privacy-e-sicurezza#microfono]].
 
 ## Accessibilità dell'app
