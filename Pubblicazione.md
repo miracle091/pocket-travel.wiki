@@ -1,6 +1,6 @@
 # Pubblicazione
 
-Sei workflow di GitHub Actions:
+Sette workflow di GitHub Actions:
 
 | Workflow | Quando | Cosa fa |
 |---|---|---|
