@@ -9,11 +9,11 @@ Questa pagina spiega da dove vengono i dati di Pocket Travel e perché arrivano 
 | Dato | Fonte | Licenza |
 |---|---|---|
 | Guide | Wikivoyage in italiano e, per l'app in inglese, in inglese | CC BY-SA 4.0 |
-| Mappe | OpenStreetMap, nella build giornaliera di Protomaps | ODbL |
+| Mappe | OpenStreetMap, Natural Earth e la copertura del suolo di ESA WorldCover (z0-7, non disegnata), nella build giornaliera di Protomaps | ODbL; Natural Earth pubblico dominio; ESA WorldCover CC BY 4.0 |
 | Punti di interesse (con orari, indirizzi, contatti e nomi tradotti) | OpenStreetMap | ODbL |
 | Numeri civici | OpenStreetMap e i registri ufficiali degli indirizzi di decine di paesi, raccolti da Overture Maps (una fondazione che pubblica dati geografici aperti uniti da più fonti) | ODbL per OpenStreetMap; per gli altri la licenza di ogni registro (per lo più CC BY 4.0, Licence Ouverte o pubblico dominio), elencata nella schermata Licenze |
 | Rete stradale | segmenti di BRouter (da OpenStreetMap) | ODbL |
-| Orari dei mezzi pubblici | reti GTFS degli enti (GTFS è il formato standard degli orari dei mezzi pubblici): copia del Mobility Database, siti e portali di dati aperti degli enti, opentransportdata.swiss, Bus Open Data Service | quella di ogni rete, elencata nella schermata Licenze: CC0, CC BY, CC BY-SA, ODbL, Licence Ouverte, OGL, MIT, le condizioni del NAP spagnolo (il portale nazionale dei dati di trasporto), del CRTM e di opentransportdata.swiss, i termini propri di alcuni enti, come BART e MBTA |
+| Orari dei mezzi pubblici | reti GTFS degli enti (GTFS è il formato standard degli orari dei mezzi pubblici): copia del Mobility Database, siti e portali di dati aperti degli enti, opentransportdata.swiss, Bus Open Data Service | quella di ogni rete, elencata nella schermata Licenze: CC0, CC BY, CC BY-SA, ODbL, Licence Ouverte, OGL, MIT, la Otvorena dozvola croata, le condizioni del NAP spagnolo (il portale nazionale dei dati di trasporto), del CRTM, di opentransportdata.swiss e di data.gov.gr, i termini propri di alcuni enti, come BART e MBTA |
 | Ambasciate e consolati (oltre a quelli dei punti di interesse) | Wikidata | CC0 |
 | Storia e clima delle città | Wikipedia (italiano o inglese, come la guida) | CC BY-SA 4.0 |
 | Cucina, tradizioni, media e telecomunicazioni nelle guide | Wikipedia, voce della regione (italiano o inglese, come la guida) | CC BY-SA 4.0 |

@@ -14,7 +14,7 @@ Each bus, tram, metro, train and ferry network of the region is a separate packa
 
 ### Networks included
 
-Only networks with an open license confirmed by a text of the operator or its portal are included. The list comprises:
+Only networks with an open license confirmed by a text of the operator or its portal are included. If the dataset itself states no license, the open license set by a national law or by the terms of use of the official portal that publishes it applies (as for Croatia, Greece and Belgium), provided they were read and cited. The list comprises:
 
 - Latvia, Milan, Rome and the Swedish national network (all operators);
 - in Spain, Renfe suburban, high-speed, long-distance and medium-distance trains, Madrid, Barcelona and Catalonia, Valencia, Seville and, in the Canary Islands, the Fred. Olsen ferries;
@@ -23,6 +23,7 @@ Only networks with an open license confirmed by a text of the operator or its po
 - 30 Italian networks, including Trenord, regional Trenitalia in Tuscany, Liguria and Sardinia, Autolinee Toscane, ACTV in Venice, Naples, Palermo, Genoa and Bologna;
 - 60 networks in 25 other countries: most of central and northern Europe, Portugal, Turkey, the United States, Canada, Australia, New Zealand and Japan;
 - 15 more networks: Eurostar trains, the buses of the Principality of Monaco, the Corsica Linea ferries (also to Algeria and Tunisia), in Spain Seville (buses), Granada, Palma and Mallorca, Zaragoza, Bilbao and Euskotren, and then Warsaw, Wallonia (TEC), Bogotá and Kuala Lumpur.
+- 3 more networks: Croatian trains (HŽ Putnički prijevoz), Brussels (STIB-MIVB) and Flanders (De Lijn), plus Athens (OASA buses and trolleybuses, STASY metro, suburban railway and tram) as soon as the operators publish valid timetables.
 
 The Baleària ferries are left out. Their only source is the Spanish NAP (National Access Point, the national portal of transport data), which has timetables only up to March 2025. The complete list, with the licenses and the excluded networks, is in the file [`transit-feeds.tsv`](https://github.com/miracle091/pocket-travel/blob/main/tools/data-pipeline/transit-feeds.tsv).
 

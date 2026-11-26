@@ -9,11 +9,11 @@ This page explains where the data of Pocket Travel comes from and why it reaches
 | Data | Source | License |
 |---|---|---|
 | Guides | Wikivoyage in Italian and, for the app in English, in English | CC BY-SA 4.0 |
-| Maps | OpenStreetMap, in the daily Protomaps build | ODbL |
+| Maps | OpenStreetMap, Natural Earth and the ESA WorldCover land cover (z0-7, not drawn), in the daily Protomaps build | ODbL; Natural Earth public domain; ESA WorldCover CC BY 4.0 |
 | Points of interest (with opening hours, addresses, contacts and translated names) | OpenStreetMap | ODbL |
 | House numbers | OpenStreetMap and the official address registries of dozens of countries, collected by Overture Maps (a foundation that publishes open geographic data merged from several sources) | ODbL for OpenStreetMap; for the others, the license of each registry (mostly CC BY 4.0, Licence Ouverte or public domain), listed in the Licenses screen |
 | Road network | BRouter segments (from OpenStreetMap) | ODbL |
-| Public transport timetables | GTFS networks of the agencies (GTFS is the standard format of public transport timetables): copy of the Mobility Database, websites and open data portals of the agencies, opentransportdata.swiss, Bus Open Data Service | that of each network, listed in the Licenses screen: CC0, CC BY, CC BY-SA, ODbL, Licence Ouverte, OGL, MIT, the terms of the Spanish NAP (the national transport data portal), of CRTM and of opentransportdata.swiss, some agencies' own terms, such as BART and MBTA |
+| Public transport timetables | GTFS networks of the agencies (GTFS is the standard format of public transport timetables): copy of the Mobility Database, websites and open data portals of the agencies, opentransportdata.swiss, Bus Open Data Service | that of each network, listed in the Licenses screen: CC0, CC BY, CC BY-SA, ODbL, Licence Ouverte, OGL, MIT, the Croatian Otvorena dozvola, the terms of the Spanish NAP (the national transport data portal), of CRTM, of opentransportdata.swiss and of data.gov.gr, some agencies' own terms, such as BART and MBTA |
 | Embassies and consulates (in addition to those among the points of interest) | Wikidata | CC0 |
 | City history and climate | Wikipedia (Italian or English, like the guide) | CC BY-SA 4.0 |
 | Cuisine, traditions, media and telecommunications in the guides | Wikipedia, the region's article (Italian or English, like the guide) | CC BY-SA 4.0 |

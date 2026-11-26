@@ -14,7 +14,7 @@ Ogni rete di autobus, tram, metro, treni e traghetti della regione è un pacchet
 
 ### Reti incluse
 
-Entrano solo reti con una licenza aperta confermata da un testo dell'ente o del suo portale. L'elenco comprende:
+Entrano solo reti con una licenza aperta confermata da un testo dell'ente o del suo portale. Se il dataset non dichiara nessuna licenza, vale quella fissata da una legge nazionale o dai termini d'uso del portale ufficiale che lo pubblica (è il caso della Croazia, della Grecia e del Belgio), purché letti e citati. L'elenco comprende:
 
 - Lettonia, Milano, Roma e la rete nazionale svedese (tutti gli operatori);
 - in Spagna i treni suburbani e quelli ad alta velocità, lunga e media distanza di Renfe, Madrid, Barcellona e Catalogna, Valencia, Siviglia e, nelle Canarie, i traghetti Fred. Olsen;
@@ -23,6 +23,7 @@ Entrano solo reti con una licenza aperta confermata da un testo dell'ente o del 
 - 30 reti italiane, tra cui Trenord, Trenitalia regionale in Toscana, Liguria e Sardegna, Autolinee Toscane, ACTV a Venezia, Napoli, Palermo, Genova e Bologna;
 - 60 reti in altri 25 paesi: gran parte dell'Europa centrale e settentrionale, Portogallo, Turchia, Stati Uniti, Canada, Australia, Nuova Zelanda e Giappone;
 - altre 15 reti: i treni Eurostar, gli autobus del Principato di Monaco, i traghetti Corsica Linea (anche per Algeria e Tunisia), in Spagna Siviglia (autobus), Granada, Palma e Maiorca, Saragozza, Bilbao ed Euskotren, e poi Varsavia, la Vallonia (TEC), Bogotá e Kuala Lumpur.
+- altre 3 reti: i treni croati (HŽ Putnički prijevoz), Bruxelles (STIB-MIVB) e le Fiandre (De Lijn), più Atene (autobus e filobus OASA, metro, ferrovia suburbana e tram STASY) appena gli enti pubblicano orari validi.
 
 I traghetti Baleària restano fuori. La loro unica fonte è il NAP spagnolo (National Access Point, il portale nazionale dei dati sui trasporti), che ha orari solo fino a marzo 2025. L'elenco completo, con le licenze e le reti escluse, è nel file [`transit-feeds.tsv`](https://github.com/miracle091/pocket-travel/blob/main/tools/data-pipeline/transit-feeds.tsv).
 
