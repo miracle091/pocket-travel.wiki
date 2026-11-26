@@ -274,11 +274,11 @@ Nel campo della destinazione e delle tappe si possono scrivere:
 
 - coordinate in gradi decimali («43.6, 1.44», «43,6 1,44»), con virgola, punto e virgola o spazio fra i due numeri;
 - link di Google Maps (`@lat,lon`, `!3d…!4d…`, `q`, `query`, `ll`, `destination`, `daddr`, il nome da `/place/`);
-- link di OpenStreetMap (`mlat`/`mlon`, `#map=zoom/lat/lon`).
+- link di OpenStreetMap (`mlat`/`mlon`, `#map=zoom/lat/lon`) e i loro link brevi (`osm.org/go/…`), che contengono già le coordinate.
 
 Questi testi danno subito la sola riga «Coordinate», senza la ricerca per nome (`readPlace` in `PlaceReader.kt`). Il punto va alla regione installata il cui riquadro lo contiene, altrimenti a quella aperta.
 
-Gradi, primi e secondi non si leggono. I link abbreviati (`goo.gl`, `maps.app.goo.gl`, `osm.org/go/`) senza rete non si leggono, e l'app chiede di incollare il link completo.
+Gradi, primi e secondi non si leggono. I link abbreviati di Google (`goo.gl`, `maps.app.goo.gl`) senza rete non si leggono, e l'app chiede di incollare il link completo.
 
 #### Da altre app
 

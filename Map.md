@@ -274,11 +274,11 @@ In the destination and waypoint fields, the following can be typed:
 
 - coordinates in decimal degrees ("43.6, 1.44", "43,6 1,44"), with a comma, a semicolon or a space between the two numbers;
 - Google Maps links (`@lat,lon`, `!3d…!4d…`, `q`, `query`, `ll`, `destination`, `daddr`, the name from `/place/`);
-- OpenStreetMap links (`mlat`/`mlon`, `#map=zoom/lat/lon`).
+- OpenStreetMap links (`mlat`/`mlon`, `#map=zoom/lat/lon`) and their short links (`osm.org/go/…`), which already contain the coordinates.
 
 These texts immediately give the single "Coordinates" row, without the search by name (`readPlace` in `PlaceReader.kt`). The point goes to the installed region whose bounding box contains it, otherwise to the open one.
 
-Degrees, minutes and seconds are not read. Shortened links (`goo.gl`, `maps.app.goo.gl`, `osm.org/go/`) cannot be read offline, and the app asks to paste the full link.
+Degrees, minutes and seconds are not read. Google's shortened links (`goo.gl`, `maps.app.goo.gl`) cannot be read offline, and the app asks to paste the full link.
 
 #### From other apps
 

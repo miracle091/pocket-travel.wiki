@@ -26,6 +26,8 @@ La schermata offre il reset anche in altri due casi: se la chiave del Keystore s
 
 Se la biometria forte sparisce mentre la cassaforte è bloccata, al ritorno nell'app compare la spiegazione invece di un errore di sblocco. Con il sensore momentaneamente non disponibile (`BIOMETRIC_ERROR_HW_UNAVAILABLE`) la cassaforte resta bloccata e lo sblocco si riprova. Se Android chiede un aggiornamento di sicurezza per la biometria (`BIOMETRIC_ERROR_SECURITY_UPDATE_REQUIRED`, o `BIOMETRIC_ERROR_UNSUPPORTED`), la schermata lo dice invece di «Sblocco non riuscito».
 
+Su Android 8 e 9 il riquadro dell'impronta non è del sistema ma di `androidx.biometric`, con un tema AppCompat: per questo il tema dell'app deriva da `Theme.AppCompat`. Serve la 1.4.0 di `androidx.biometric`: dalla 1.19 di `androidx.core` le versioni precedenti, su Android 8 e 9, non trovano il sensore e la cassaforte risulta senza biometria.
+
 ### Documento in modifica
 
 I campi di un documento in modifica non entrano nello stato che Android salva per l'activity. Stanno in una bozza nel ViewModel (`DocumentDrafts`), che resta dopo una rotazione e si scarta al salvataggio, all'annullamento e al blocco. Il numero del documento si scrive senza correzione automatica, così la tastiera non lo impara. Ogni tipo di documento ha i suoi campi (`DocumentFields`), e quelli che il tipo non mostra non si salvano.

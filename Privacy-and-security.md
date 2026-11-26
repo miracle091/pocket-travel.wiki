@@ -26,6 +26,8 @@ The screen offers the reset in two other cases as well: if the Keystore key disa
 
 If strong biometrics disappear while the vault is locked, on returning to the app the explanation appears instead of an unlock error. With the sensor temporarily unavailable (`BIOMETRIC_ERROR_HW_UNAVAILABLE`) the vault stays locked and the unlock is retried. If Android asks for a security update for biometrics (`BIOMETRIC_ERROR_SECURITY_UPDATE_REQUIRED`, or `BIOMETRIC_ERROR_UNSUPPORTED`), the screen says so instead of "Unlock failed".
 
+On Android 8 and 9 the fingerprint dialog is not the system's but `androidx.biometric`'s, with an AppCompat theme: this is why the app theme derives from `Theme.AppCompat`. Version 1.4.0 of `androidx.biometric` is needed: since version 1.19 of `androidx.core` the earlier versions, on Android 8 and 9, do not find the sensor and the vault appears to have no biometrics.
+
 ### Document being edited
 
 The fields of a document being edited do not go into the state that Android saves for the activity. They are in a draft in the ViewModel (`DocumentDrafts`), which survives a rotation and is discarded on save, on cancel and on lock. The document number is typed without autocorrect, so the keyboard does not learn it. Each document type has its own fields (`DocumentFields`), and those the type does not show are not saved.
