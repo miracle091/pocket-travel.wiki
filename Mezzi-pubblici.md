@@ -10,7 +10,7 @@ Pocket Travel mostra le partenze dalle fermate, le fermate vicine e i viaggi con
 
 Gli orari vengono dal GTFS della rete. GTFS (General Transit Feed Specification) è il formato aperto in cui gli enti pubblicano linee, fermate e orari.
 
-Ogni rete di autobus, tram, metro, treni e traghetti della regione è un pacchetto a parte. Il GTFS dell'ente diventa un piccolo database, `transit.db`, con 90 giorni di orari. Le corse con le stesse fermate agli stessi intervalli si salvano una volta sola. Così la Svizzera intera occupa 45 MB invece di 248 (6,8 MB da scaricare), e Londra 89 MB invece di 244.
+Ogni rete di autobus, tram, metro, treni e traghetti della regione è un pacchetto a parte. Il GTFS dell'ente diventa un piccolo database, `transit.db`, con 90 giorni di orari. Le corse con le stesse fermate agli stessi intervalli si salvano una volta sola. Le corse a frequenza (`frequencies.txt`, come il metro di Siviglia) diventano una corsa per ogni partenza, ogni tanti minuti dall'inizio alla fine della fascia. Così la Svizzera intera occupa 45 MB invece di 248 (6,8 MB da scaricare), e Londra 89 MB invece di 244.
 
 ### Reti incluse
 
@@ -243,4 +243,4 @@ Un job del workflow `publish-regions` pubblica gli orari di circa 160 reti. Scar
 - Un itinerario usa una rete sola (vedi [Una rete alla volta](#una-rete-alla-volta)).
 - Gli itinerari hanno al più tre cambi, e le tratte a piedi sono stimate dalla linea d'aria (vedi [Parametri del calcolo](#parametri-del-calcolo)).
 - Una corsa partita più di 4 ore prima dell'inizio della finestra di ricerca non si legge: le corse più lunghe, rare, non entrano negli itinerari.
-- Gli orari sono al minuto, e la pipeline non legge `frequencies.txt` e `shapes.txt`.
+- Gli orari sono al minuto, e la pipeline non legge `shapes.txt`.

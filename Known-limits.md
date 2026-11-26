@@ -34,7 +34,7 @@ This page collects the known limitations of the app, the data and publishing. Ea
 - Itineraries with public transport do not use waypoints, are not drawn on the map and have no turn-by-turn navigation. See [[Public transport limits|Public-transport#limitations]].
 - An itinerary uses a single network, because stop ids are valid only inside their network. See [[One network at a time|Public-transport#one-network-at-a-time]].
 - Itineraries have at most three transfers, and walking segments are estimated from the straight-line distance times 1.3. See [[Calculation parameters|Public-transport#routing-parameters]].
-- A trip that departed more than 4 hours before the start of the search window does not enter the itineraries. Timetables are to the minute, and the pipeline does not read `frequencies.txt` and `shapes.txt`. See [[Public transport limits|Public-transport#limitations]].
+- A trip that departed more than 4 hours before the start of the search window does not enter the itineraries. Timetables are to the minute, and the pipeline does not read `shapes.txt`. See [[Public transport limits|Public-transport#limitations]].
 
 ## Guide screen
 

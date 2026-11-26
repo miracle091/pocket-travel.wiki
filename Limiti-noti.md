@@ -34,7 +34,7 @@ Questa pagina raccoglie i limiti noti dell'app, dei dati e della pubblicazione. 
 - Gli itinerari con i mezzi pubblici non usano le tappe, non si disegnano sulla mappa e non hanno la navigazione passo passo. Vedi [[Limiti dei mezzi pubblici|Mezzi-pubblici#limiti]].
 - Un itinerario usa una rete sola, perché gli id delle fermate valgono solo dentro la loro rete. Vedi [[Una rete alla volta|Mezzi-pubblici#una-rete-alla-volta]].
 - Gli itinerari hanno al più tre cambi, e le tratte a piedi sono stimate dalla linea d'aria per 1,3. Vedi [[Parametri del calcolo|Mezzi-pubblici#parametri-del-calcolo]].
-- Una corsa partita più di 4 ore prima dell'inizio della finestra di ricerca non entra negli itinerari. Gli orari sono al minuto, e la pipeline non legge `frequencies.txt` e `shapes.txt`. Vedi [[Limiti dei mezzi pubblici|Mezzi-pubblici#limiti]].
+- Una corsa partita più di 4 ore prima dell'inizio della finestra di ricerca non entra negli itinerari. Gli orari sono al minuto, e la pipeline non legge `shapes.txt`. Vedi [[Limiti dei mezzi pubblici|Mezzi-pubblici#limiti]].
 
 ## Schermata Guida
 

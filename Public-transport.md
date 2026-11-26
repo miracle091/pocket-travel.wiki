@@ -10,7 +10,7 @@ Pocket Travel shows departures from stops, nearby stops and journeys with transf
 
 The timetables come from the network's GTFS. GTFS (General Transit Feed Specification) is the open format in which operators publish lines, stops and timetables.
 
-Each bus, tram, metro, train and ferry network of the region is a separate package. The operator's GTFS becomes a small database, `transit.db`, with 90 days of timetables. Trips with the same stops at the same intervals are stored only once. As a result, the whole of Switzerland takes 45 MB instead of 248 (6.8 MB to download), and London 89 MB instead of 244.
+Each bus, tram, metro, train and ferry network of the region is a separate package. The operator's GTFS becomes a small database, `transit.db`, with 90 days of timetables. Trips with the same stops at the same intervals are stored only once. Frequency-based trips (`frequencies.txt`, such as the Seville metro) become one trip for each departure, every few minutes from the start to the end of the time band. As a result, the whole of Switzerland takes 45 MB instead of 248 (6.8 MB to download), and London 89 MB instead of 244.
 
 ### Networks included
 
@@ -243,4 +243,4 @@ A job of the `publish-regions` workflow publishes the timetables of about 160 ne
 - An itinerary uses a single network (see [One network at a time](#one-network-at-a-time)).
 - Itineraries have at most three transfers, and the walking legs are estimated from the straight line (see [Routing parameters](#routing-parameters)).
 - A trip that left more than 4 hours before the start of the search window is not read: the longest trips, which are rare, do not enter the itineraries.
-- The timetables are to the minute, and the pipeline does not read `frequencies.txt` and `shapes.txt`.
+- The timetables are to the minute, and the pipeline does not read `shapes.txt`.
