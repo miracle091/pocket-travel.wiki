@@ -256,7 +256,7 @@ Lo shift sposta indietro anche le posizioni di fine e di inizio della generazion
 - **Errori di decodifica**: arrivano a Kotlin come errore, non come fine della generazione, perché una risposta troncata non sembri finita.
 - **UTF-8**: un carattere spezzato tra due token resta in attesa (al più 3 byte) fino al token dopo. Le sequenze non valide diventano U+FFFD subito.
 - **Libreria nativa non caricabile** (ABI non supportata, file mancante): l'errore porta il motore in uno stato di errore definitivo, invece di far terminare il processo o lasciarlo bloccato in inizializzazione.
-- **Modello non caricabile**: l'eccezione riporta le ultime righe di errore del log di llama.cpp (al più 400 caratteri) e la causa: architettura sconosciuta (`UnsupportedArchitectureException`), file mancante, corrotto o troncato, memoria insufficiente, o nessuna causa riconosciuta (`ModelLoadException`). Un file che non è un GGUF dà "invalid magic characters" (provato sull'emulatore).
+- **Modello non caricabile**: l'eccezione riporta le ultime righe di errore del log di llama.cpp (al più 400 caratteri) e la causa: architettura sconosciuta (`UnsupportedArchitectureException`), file mancante, corrotto o troncato, memoria insufficiente, o nessuna causa riconosciuta (`ModelLoadException`). Un file che non è un GGUF dà "invalid magic characters" (provato sull'emulatore). Al posto della risposta l'app mostra un messaggio per causa: con il file danneggiato chiede di eliminarlo e scaricarlo di nuovo, con la memoria insufficiente di chiudere le altre app o scegliere un modello più piccolo, con l'architettura sconosciuta di scegliere un altro modello. Senza una causa riconosciuta resta «Impossibile generare una risposta».
 
 ### Caricamento e rilascio del modello
 
