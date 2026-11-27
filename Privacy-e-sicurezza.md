@@ -12,6 +12,8 @@ L'app non ha un server suo: scarica file pubblici e basta. Non ci sono account, 
 
 Le copie di passaporti e biglietti sono **cifrate** (AES-GCM) con una chiave che si sblocca solo con la biometria del dispositivo: impronta o volto, livello "forte". La chiave richiede la biometria forte a ogni operazione, anche sulle versioni di Android più vecchie. Le chiavi già create restano come erano fino a un reset della cassaforte.
 
+Al primo sblocco l'app crea la chiave dei documenti, la avvolge con la chiave del Keystore e la scrive sul dispositivo prima di usarla: se il sistema chiude l'app subito dopo, al riavvio la cassaforte si apre con la stessa chiave e i documenti restano leggibili. Se la scrittura non riesce, per esempio con la memoria piena, lo sblocco non riesce e la chiave non si usa. Lo stesso vale per le chiavi della cronologia dell'assistente: se non si scrivono, la conversazione non si salva.
+
 La chiave sbloccata resta **solo in memoria**. Si scarta quando si esce dalla schermata dei documenti, anche passando a Note nel selettore Documenti | Note, o quando l'app va in background. Ruotare il dispositivo non la scarta. L'array della chiave sbloccata si azzera dopo la copia nella sessione. Le miniature stanno in una cache in memoria che si svuota al blocco.
 
 Un pulsante con il lucchetto blocca subito la cassaforte, con lo stesso effetto del blocco automatico: chiave scartata, lista e miniature svuotate.

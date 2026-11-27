@@ -12,6 +12,8 @@ The app has no server of its own: it downloads public files and nothing else. Th
 
 Copies of passports and tickets are **encrypted** (AES-GCM) with a key that unlocks only with the device's biometrics: fingerprint or face, "strong" level. The key requires strong biometrics for every operation, even on older versions of Android. Keys already created stay as they were until the vault is reset.
 
+At the first unlock the app creates the documents key, wraps it with the Keystore key and writes it to the device before using it: if the system closes the app right after, at the next start the vault opens with the same key and the documents stay readable. If the write fails, for example with full storage, the unlock fails and the key is not used. The same holds for the keys of the assistant history: if they are not written, the conversation is not saved.
+
 The unlocked key stays **in memory only**. It is discarded when leaving the documents screen, including when switching to Notes in the Documents | Notes selector, or when the app goes to the background. Rotating the device does not discard it. The array of the unlocked key is zeroed after it is copied into the session. Thumbnails are kept in an in-memory cache that is emptied on lock.
 
 A button with a padlock locks the vault at once, with the same effect as the automatic lock: key discarded, list and thumbnails emptied.
