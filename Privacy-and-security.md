@@ -68,6 +68,8 @@ Each conversation has its own AES-256-GCM key, wrapped with the RSA public key o
 
 The history window has `FLAG_SECURE`. It closes when the app goes to the background, and the key is discarded from memory. The assistant screen also has `FLAG_SECURE`, as long as it shows a conversation resumed from the history. The same applies while the API key of the Online engine is shown in plain text ("Show key"): no screenshots, screen sharing or recent apps thumbnail with the key.
 
+The conversation search writes nothing on the device: no index on disk, no extra table. After unlocking, the turns are decrypted into an index in memory only (`ConversationSearchIndex`), discarded when the history closes, when the app goes to the background and when the history is deleted.
+
 Deleted rows do not stay in the database file. Android's SQLite is compiled with `SQLITE_SECURE_DELETE` (`PRAGMA secure_delete` = 1, full zeroing). `SecureDeleteDeviceTest` checks that the bytes of a deleted conversation disappear from the file after the WAL checkpoint.
 
 "Delete the history" from Settings also closes the conversation open in the AI tab. If the biometrics change, the history is no longer readable and only deletion remains: of one conversation, or of the whole history from Settings, without an unlock. Conversations unused for 30 days, counted from the last turn, are deleted automatically at app start.

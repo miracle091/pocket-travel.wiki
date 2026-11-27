@@ -68,6 +68,8 @@ Ogni conversazione ha una chiave AES-256-GCM sua, avvolta con la chiave pubblica
 
 La finestra della cronologia ha `FLAG_SECURE`. Si chiude quando l'app va in background, e la chiave si scarta dalla memoria. Anche la schermata dell'assistente ha `FLAG_SECURE`, finché mostra una conversazione ripresa dalla cronologia. Lo stesso vale mentre la chiave API del motore Online è visibile in chiaro ("Mostra la chiave"): niente screenshot, condivisione dello schermo né miniatura delle app recenti con la chiave.
 
+La ricerca nelle conversazioni non scrive niente sul dispositivo: nessun indice su disco, nessuna tabella in più. Dopo lo sblocco i turni si decifrano in un indice solo in memoria (`ConversationSearchIndex`), che si butta quando la cronologia si chiude, quando l'app va in background e quando si elimina la cronologia.
+
 Le righe cancellate non restano nel file del database. L'SQLite di Android è compilato con `SQLITE_SECURE_DELETE` (`PRAGMA secure_delete` = 1, azzeramento completo). `SecureDeleteDeviceTest` controlla che i byte di una conversazione cancellata spariscano dal file dopo il checkpoint del WAL.
 
 "Elimina la cronologia" dalle Impostazioni chiude anche la conversazione aperta nella scheda IA. Se la biometria cambia, la cronologia non è più leggibile e resta solo l'eliminazione: di una conversazione, o dell'intera cronologia da Impostazioni, senza sblocco. Le conversazioni non usate da 30 giorni, contati dall'ultimo turno, si eliminano da sole all'avvio dell'app.

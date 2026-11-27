@@ -78,11 +78,13 @@ Solo con il motore "Sul dispositivo" ogni conversazione si salva nella cronologi
 
 L'icona nell'intestazione dell'assistente apre la cronologia e chiede sempre l'impronta o il volto. L'elenco mostra titolo (la prima domanda), regione e data. Toccando una conversazione i turni tornano sullo schermo, e la domanda successiva la continua, anche dopo il riavvio dell'app, nella regione della conversazione. Se la regione non è più installata la conversazione si apre in sola lettura: un avviso al posto del campo della domanda lo dice e offre "Nuova conversazione".
 
+In cima all'elenco, "Cerca nelle conversazioni" trova le conversazioni che contengono tutte le parole scritte, ognuna come inizio di parola ("sciare inv" trova "Dove posso sciare in inverno?"), senza badare ad accenti e maiuscole. Le parole devono stare nello stesso testo: una risposta, il titolo o una domanda; le fonti non si cercano. Prima le conversazioni trovate in una risposta, poi quelle trovate nel titolo o in una domanda; in ogni gruppo prima quelle con più parole trovate, poi le più recenti. Ogni conversazione compare una volta, con una riga che dice dove sono le parole ("Nella risposta", "Nel titolo", "Nella domanda") e un pezzo del testo di circa 40 caratteri per parte con le parole evidenziate; toccandola si riapre come dall'elenco. Senza conversazioni trovate compare "Nessun risultato".
+
 Ogni conversazione si elimina dal suo menu ⋮ (Altre azioni). L'intera cronologia si elimina da **Altro → Impostazioni → Assistente IA** ("Cronologia: N conversazioni", "Elimina la cronologia"), con conferma e senza sblocco. Le conversazioni non usate da 30 giorni, contati dall'ultimo turno, si eliminano all'avvio dell'app.
 
 Senza biometria forte configurata non si salva nulla, e la cronologia lo spiega. Se la biometria cambia (impronta aggiunta o rimossa) la cronologia non è più leggibile e si può solo eliminare.
 
-Misure sull'emulatore (`ConversationHistoryDeviceTest`): circa 10 KB per una conversazione di 6 turni, circa 0,5 s per aprire un elenco di 500 conversazioni.
+Misure sull'emulatore (`ConversationHistoryDeviceTest`): circa 10 KB per una conversazione di 6 turni, circa 0,5 s per aprire un elenco di 500 conversazioni. Con la ricerca, sulle stesse 500 conversazioni tutte trovate: circa 1 s per la prima ricerca dopo lo sblocco, che decifra i turni, e circa 50 ms per le ricerche dopo, che rileggono solo le conversazioni cambiate.
 
 ### Domande suggerite
 

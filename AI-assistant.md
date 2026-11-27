@@ -78,11 +78,13 @@ Only with the "On device" engine is each conversation saved in the history, in t
 
 The icon in the assistant header opens the history and always asks for the fingerprint or face. The list shows title (the first question), region and date. Tapping a conversation brings the turns back on the screen, and the next question continues it, even after the app restarts, in the region of the conversation. If the region is no longer installed the conversation opens read-only: a notice in place of the question field says so and offers "New conversation".
 
+At the top of the list, "Search the conversations" finds the conversations that contain all the words typed, each one as the start of a word ("ski win" finds "Where can I ski in winter?"), ignoring accents and capitals. The words must be in the same text: one answer, the title or one question; sources are not searched. Conversations found in an answer come first, then those found in the title or a question; within each group, those with more words found first, then the most recent. Each conversation appears once, with a line saying where the words are ("In the answer", "In the title", "In the question") and a piece of the text of about 40 characters on each side with the words highlighted; tapping it reopens it as from the list. With no conversation found, "No results" appears.
+
 Each conversation is deleted from its ⋮ menu (More actions). The whole history is deleted from **More → Settings → AI assistant** ("History: N conversations", "Delete the history"), with confirmation and without an unlock. Conversations unused for 30 days, counted from the last turn, are deleted at app start.
 
 Without strong biometrics configured nothing is saved, and the history explains it. If the biometrics change (fingerprint added or removed) the history is no longer readable and can only be deleted.
 
-Measurements on the emulator (`ConversationHistoryDeviceTest`): about 10 KB for a conversation of 6 turns, about 0.5 s to open a list of 500 conversations.
+Measurements on the emulator (`ConversationHistoryDeviceTest`): about 10 KB for a conversation of 6 turns, about 0.5 s to open a list of 500 conversations. With the search, on the same 500 conversations all found: about 1 s for the first search after unlocking, which decrypts the turns, and about 50 ms for later searches, which read again only the conversations that changed.
 
 ### Suggested questions
 
