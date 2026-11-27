@@ -272,13 +272,15 @@ The data are in the region's address search index (see [[Address search index|Da
 
 In the destination and waypoint fields, the following can be typed:
 
-- coordinates in decimal degrees ("43.6, 1.44", "43,6 1,44"), with a comma, a semicolon or a space between the two numbers;
-- Google Maps links (`@lat,lon`, `!3d…!4d…`, `q`, `query`, `ll`, `destination`, `daddr`, the name from `/place/`);
-- OpenStreetMap links (`mlat`/`mlon`, `#map=zoom/lat/lon`) and their short links (`osm.org/go/…`), which already contain the coordinates.
+- coordinates in decimal degrees ("43.6, 1.44", "43,6 1,44"), with a comma, a semicolon or a space between the two numbers, or in degrees, minutes and seconds (`41°53'24.8"N 12°29'32.3"E`, `N 41° 53.413' E 12° 29.538'`);
+- full Plus Codes ("8FHJVHXV+5Q", also in plus.codes and Google Maps links);
+- Google Maps links (`@lat,lon`, `!3d…!4d…`, `q`, `query`, `ll`, `destination`, `daddr`, the name from `/place/`); of a route (`/maps/dir/…`) only the arrival is taken;
+- OpenStreetMap links (`mlat`/`mlon`, `#map=zoom/lat/lon`) and their short links (`osm.org/go/…`), which already contain the coordinates;
+- Apple Maps links (`ll`, `q`, `coordinate`, `sll`, and for a route the arrival from `daddr`), Waze (`ll` and `waze.com/ul/h…` links), Organic Maps and CoMaps (`omaps.app/…`, `ge0://…`), OsmAnd, HERE WeGo, Mapy and Magic Earth.
 
 These texts immediately give the single "Coordinates" row, without the search by name (`readPlace` in `PlaceReader.kt`). The point goes to the installed region whose bounding box contains it, otherwise to the open one.
 
-Degrees, minutes and seconds are not read. Google's shortened links (`goo.gl`, `maps.app.goo.gl`) cannot be read offline, and the app asks to paste the full link.
+Shortened links that hold only a code (`goo.gl`, `maps.app.goo.gl`, `maps.apple/p/…`, `share.here.com/p/…`, `mapy.cz/s/…`) cannot be read offline, and the app asks to paste the full link. Short Plus Codes, without the first four digits, are not read either.
 
 #### From other apps
 
