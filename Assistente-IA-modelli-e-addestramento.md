@@ -43,6 +43,8 @@ Da 8 GB l'assistente usa fino a 6 thread invece di 4 (core meno uno, entro quel 
 
 Con le impostazioni dell'app (contesto 4096, batch 512, cache KV f16) llama.cpp occupa circa 0,6 GiB con lo 0,8B addestrato, 1,4 GiB con il 2B e 3,1 GiB con il 4B. Il conto comprende pesi, cache KV, stato ricorrente e calcolo. Con l'app, è dal 24% al 43% della RAM della fascia (il 44% con il 4B su 8 GB).
 
+Il contesto riserva i logit per una sola riga per decode, 9 con le ipotesi ngram. Senza questo limite llama.cpp li riserverebbe per tutto il batch (512 righe, ognuna lunga quanto il vocabolario). Sull'emulatore, con lo 0,8B, il buffer di calcolo passa così da 501 a 39 MiB. La PSS massima resta circa la stessa (841 MB), perché quelle pagine riservate non si usavano quasi mai, ma su un telefono con poca RAM la riserva fallisce meno spesso.
+
 Al caricamento llama.cpp può copiare i pesi in un ordine più veloce per la CPU: su ARM i tipi Q4_K, Q5_K e Q6_K, su x86 solo Q4_K. Le pagine del file già copiate restano come cache, che Android può liberare, e la memoria occupata resta circa la stessa.
 
 ### Stima della RAM di ogni modello
@@ -254,6 +256,7 @@ Lo shift sposta indietro anche le posizioni di fine e di inizio della generazion
 - **Errori di decodifica**: arrivano a Kotlin come errore, non come fine della generazione, perché una risposta troncata non sembri finita.
 - **UTF-8**: un carattere spezzato tra due token resta in attesa (al più 3 byte) fino al token dopo. Le sequenze non valide diventano U+FFFD subito.
 - **Libreria nativa non caricabile** (ABI non supportata, file mancante): l'errore porta il motore in uno stato di errore definitivo, invece di far terminare il processo o lasciarlo bloccato in inizializzazione.
+- **Modello non caricabile**: l'eccezione riporta le ultime righe di errore del log di llama.cpp (al più 400 caratteri) e la causa: architettura sconosciuta (`UnsupportedArchitectureException`), file mancante, corrotto o troncato, memoria insufficiente, o nessuna causa riconosciuta (`ModelLoadException`). Un file che non è un GGUF dà "invalid magic characters" (provato sull'emulatore).
 
 ### Caricamento e rilascio del modello
 

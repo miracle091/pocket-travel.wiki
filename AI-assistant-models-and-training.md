@@ -43,6 +43,8 @@ From 8 GB the assistant uses up to 6 threads instead of 4 (cores minus one, with
 
 With the app's settings (context 4096, batch 512, f16 KV cache) llama.cpp takes about 0.6 GiB with the trained 0.8B, 1.4 GiB with the 2B and 3.1 GiB with the 4B. The figure includes weights, KV cache, recurrent state and compute. With the app, it is 24% to 43% of the tier's RAM (44% with the 4B on 8 GB).
 
+The context reserves logits for one row per decode, 9 with ngram drafts. Without this limit llama.cpp would reserve them for the whole batch (512 rows, each as long as the vocabulary). On the emulator, with the 0.8B, the compute buffer drops from 501 to 39 MiB. Peak PSS stays about the same (841 MB), because those reserved pages were hardly ever used, but on a phone with little RAM the reservation fails less often.
+
 At load time llama.cpp can copy the weights into an order that is faster for the CPU: on ARM the Q4_K, Q5_K and Q6_K types, on x86 only Q4_K. The file pages already copied stay as a cache, which Android can free, and the memory used stays about the same.
 
 ### RAM estimate for each model
@@ -254,6 +256,7 @@ The shift also moves back the end and start positions of generation, not only th
 - **Decoding errors**: they reach Kotlin as an error, not as the end of generation, so that a truncated answer does not look finished.
 - **UTF-8**: a character split between two tokens waits (at most 3 bytes) until the next token. Invalid sequences become U+FFFD at once.
 - **Native library that cannot be loaded** (unsupported ABI, missing file): the error puts the engine in a permanent error state, instead of terminating the process or leaving it stuck in initialization.
+- **Model that cannot be loaded**: the exception carries the last error lines of the llama.cpp log (at most 400 characters) and the cause: unknown architecture (`UnsupportedArchitectureException`), missing, corrupt or truncated file, not enough memory, or no recognised cause (`ModelLoadException`). A file that is not a GGUF gives "invalid magic characters" (checked on the emulator).
 
 ### Model loading and release
 
