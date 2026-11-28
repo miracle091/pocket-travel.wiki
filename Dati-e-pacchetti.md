@@ -151,6 +151,8 @@ Android può limitare la rete dell'app con Risparmio dati o con il firewall del 
 - in Aggiornamenti, per l'APK dell'app;
 - nell'elenco delle nazioni, al posto di «Catalogo non raggiungibile», quando il catalogo non si legge.
 
+Il Risparmio dati conta solo se la rete attiva è a consumo. Con l'app in primo piano non blocca mai: la lettura del catalogo (elenco delle nazioni, «Scarica la mappa», rete stradale del Navigatore) dà il suo messaggio solo per il sospetto di un blocco della rete dell'app. Dopo un blocco della rete i file già scaricati restano nella cartella di appoggio e servono al nuovo tentativo. Se la nazione installata non è più nel catalogo, «Scarica la mappa» dice «Il catalogo non offre più la mappa di questa nazione», invece di «Impossibile contattare il catalogo delle nazioni».
+
 ### Isole e città autonome
 
 Le **Isole Canarie** sono una regione a sé (la Spagna arriva fino allo stretto di Gibilterra), con gli orari dei traghetti Fred. Olsen fra le isole. **Ceuta** e **Melilla**, le città autonome spagnole in Africa, sono due regioni del gruppo "Ceuta e Melilla". Hanno la bandiera spagnola e i punti di interesse tagliati sul confine della Spagna.

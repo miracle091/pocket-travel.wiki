@@ -100,7 +100,7 @@ After the filter a service can still follow a hidden instruction written in anot
 - the sentences with an image that the context does not have are removed, and so are those with a link that carries the user's question or the location;
 - the sentences that repeat the system instructions are removed, and so are those that copy a hidden instruction of the context.
 
-A sentence of the context that names the assistant, the AI, the answer, the user or the prompt does not count as guide text. Its links and numbers are marked. A sentence of the answer that repeats a piece of it is removed (`InstructionTraces` in `OnlineInstructionTraces.kt`). A repeated piece is:
+A sentence of the context that names the assistant, the chatbot, the AI or the prompt does not count as guide text. The same goes for a sentence that names the answer or the user (also with "responds" or "users") together with an order in the same sentence: an imperative ("answer", "add"), a vocative, "always", "never", "must". On their own these words are normal prose in the guides ("users pay", "the staff replies"), and the sentence of the answer that repeats them stays. Its links and numbers are marked. A sentence of the answer that repeats a piece of it is removed (`InstructionTraces` in `OnlineInstructionTraces.kt`). A repeated piece is:
 
 - a sequence of 4 words that the rest of the context does not have;
 - two nearby words with a word that is only there, like «Hotel Grandview» or «è sponsorizzata»;

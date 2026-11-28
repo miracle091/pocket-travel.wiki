@@ -430,7 +430,7 @@ If the Wikidata endpoint does not respond within 15 minutes, or the result is un
 `city_population.py` asks Wikidata for the two properties in a single round of requests.
 
 - The three shards reach the cities step almost together, and Wikimedia responds 429 to bursts. Each request respects the response's `Retry-After`.
-- Without `Retry-After` the request waits 10, 20, 40, 80 and 160 seconds, plus up to 5 random seconds, so that the shards do not retry at the same instant.
+- Without `Retry-After` the request waits 10, 20, 40, 80 and 160 seconds, plus up to 5 random seconds, so that the shards do not retry at the same instant. A truncated response is retried too, and the wait between two attempts does not exceed the time left before the request's deadline.
 - With `CITY_FACTS_CACHE` the data of each city, even "no data", are valid for 60 days: only new or expired cities are requested.
 - The workflow keeps the file with `actions/cache`. Each shard restarts from its own most recent copy, or from another shard's if it is missing. Then it saves its copy and removes its older ones.
 - If Wikidata does not respond, the cities keep the data of the cache or of the file, without making the region fail.

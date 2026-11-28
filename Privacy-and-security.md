@@ -22,7 +22,7 @@ A button with a padlock locks the vault at once, with the same effect as the aut
 
 If a fingerprint is added or removed, Android invalidates the key. The saved documents can no longer be opened, and the screen offers to reset the vault, which deletes them. If the reset fails, "Reset failed. Try again" appears.
 
-The screen offers the reset in two other cases as well: if the Keystore key disappears, and if the wrapped key saved on the device is damaged. In the latter case the reset is offered instead of the app closing.
+The screen offers the reset in two other cases as well: if the Keystore key disappears, and if the wrapped key saved on the device is damaged or missing. In the latter case the reset is offered instead of the app closing. For any other error while unlocking, for example a momentary Keystore fault, the reset does not appear: "Unlock" stays, to try again.
 
 ### Biometrics not available
 
@@ -68,7 +68,7 @@ Each conversation has its own AES-256-GCM key, wrapped with the RSA public key o
 
 The history window has `FLAG_SECURE`. It closes when the app goes to the background, and the key is discarded from memory. The assistant screen also has `FLAG_SECURE`, as long as it shows a conversation resumed from the history. The same applies while the API key of the Online engine is shown in plain text ("Show key"): no screenshots, screen sharing or recent apps thumbnail with the key.
 
-The conversation search writes nothing on the device: no index on disk, no extra table. After unlocking, the turns are decrypted into an index in memory only (`ConversationSearchIndex`), discarded when the history closes, when the app goes to the background and when the history is deleted.
+The conversation search writes nothing on the device: no index on disk, no extra table. After unlocking, the turns are decrypted into an index in memory only (`ConversationSearchIndex`), discarded when the history closes, when the app goes to the background and when the history is deleted. A search still running at closing does not recreate it.
 
 Deleted rows do not stay in the database file. Android's SQLite is compiled with `SQLITE_SECURE_DELETE` (`PRAGMA secure_delete` = 1, full zeroing). `SecureDeleteDeviceTest` checks that the bytes of a deleted conversation disappear from the file after the WAL checkpoint.
 
@@ -170,7 +170,7 @@ llama.cpp is at v1.0.0, which contains the fix for CVE-2026-107183: a memory han
 
 ### Concurrency
 
-Two downloads on the same staging folder, for example two jobs on the same region, are queued instead of writing the same partial file. The second reuses the files that are already complete. A canceled download or decompression (region deleted, job replaced) stops immediately, without leaving half-written files.
+Two downloads on the same staging folder, for example two jobs on the same region, are queued instead of writing the same partial file. The second reuses the files that are already complete. A canceled download or decompression (region deleted, job replaced) stops immediately, without leaving half-written files. The installations of several countries in the database are queued as well, because with two at once the second timed out after 30 seconds and failed. Deleting a country while another is being installed and the database stays busy beyond that time shows the deletion's error message, without closing the app.
 
 ## Signed catalog
 

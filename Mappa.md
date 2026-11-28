@@ -274,11 +274,11 @@ Nel campo della destinazione e delle tappe si possono scrivere:
 
 - coordinate in gradi decimali («43.6, 1.44», «43,6 1,44»), con virgola, punto e virgola o spazio fra i due numeri, o in gradi, primi e secondi («41°53'24.8"N 12°29'32.3"E», «N 41° 53.413' E 12° 29.538'»);
 - Plus Code completi («8FHJVHXV+5Q», anche nei link di plus.codes e di Google Maps);
-- link di Google Maps (`@lat,lon`, `!3d…!4d…`, `q`, `query`, `ll`, `destination`, `daddr`, il nome da `/place/`); di un percorso (`/maps/dir/…`) si prende solo l'arrivo;
+- link di Google Maps (`@lat,lon`, `!3d…!4d…`, `q`, `query`, `ll`, `destination`, `daddr`, il nome da `/place/`; nei link vecchi `destination` e `daddr` valgono più di `ll`, che è il centro della mappa); di un percorso (`/maps/dir/…`) si prende solo l'arrivo;
 - link di OpenStreetMap (`mlat`/`mlon`, `#map=zoom/lat/lon`) e i loro link brevi (`osm.org/go/…`), che contengono già le coordinate;
-- link di Apple Maps (`ll`, `q`, `coordinate`, `sll`, e di un percorso l'arrivo da `daddr`), Waze (`ll` e i link `waze.com/ul/h…`), Organic Maps e CoMaps (`omaps.app/…`, `ge0://…`), OsmAnd, HERE WeGo, Mapy e Magic Earth.
+- link di Apple Maps (`ll`, `q`, `coordinate`, `sll`, e di un percorso l'arrivo da `daddr`), Waze (`ll`, `q` e i link `waze.com/ul/h…`), Organic Maps e CoMaps (`omaps.app/…`, `ge0://…`), OsmAnd, HERE WeGo, Mapy e Magic Earth.
 
-Questi testi danno subito la sola riga «Coordinate», senza la ricerca per nome (`readPlace` in `PlaceReader.kt`). Il punto va alla regione installata il cui riquadro lo contiene, altrimenti a quella aperta.
+Questi testi danno subito la sola riga «Coordinate», senza la ricerca per nome (`readPlace` in `PlaceReader.kt`). Fanno eccezione i link con un testo da cercare, come quelli di Apple Maps (`q`), Waze (`q`), HERE WeGo (`/search/…`, `/discover/…`) e Mapy (`q`): la destinazione è quel nome e parte la ricerca, non il centro della vista del link, tranne quando il testo è già una coppia di coordinate. Il punto va alla regione installata il cui riquadro lo contiene, altrimenti a quella aperta.
 
 I link abbreviati che contengono solo un codice (`goo.gl`, `maps.app.goo.gl`, `maps.apple/p/…`, `share.here.com/p/…`, `mapy.cz/s/…`) senza rete non si leggono, e l'app chiede di incollare il link completo. Nemmeno i Plus Code corti, senza le prime quattro cifre, si leggono.
 

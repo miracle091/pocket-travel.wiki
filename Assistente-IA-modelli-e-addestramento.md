@@ -82,7 +82,7 @@ I download interrotti (`.part`) abbandonati si tolgono, così non occupano spazi
 
 Un file da 32 MB in su si scarica su 4 connessioni HTTP/1.1 separate, a segmenti da 16 MB (`SegmentedDownload` in `core:sync`, lo stesso dei pacchetti delle regioni). Una prima richiesta `Range: bytes=0-0` deve rispondere 206 con la dimensione del catalogo; altrimenti il file si scarica su una connessione sola.
 
-Il `.part` è preallocato. Accanto c'è `<nome>.part.map` con i segmenti finiti, scritta dopo i dati: una ripresa salta quei segmenti e non riparte mai a metà di un segmento. Un `.part` scaricato in linea da una versione precedente dell'app si finisce in linea. Un URL firmato rifiutato (401/403) si risolve di nuovo dal catalogo una volta.
+Il `.part` è preallocato. Accanto c'è `<nome>.part.map` con i segmenti finiti, scritta dopo i dati: una ripresa salta quei segmenti e non riparte mai a metà di un segmento. Un `.part` scaricato in linea da una versione precedente dell'app si finisce in linea. Un URL firmato rifiutato (401/403) si risolve di nuovo dal catalogo; il rinnovo vale di nuovo dopo ogni segmento finito col nuovo indirizzo, così un download più lungo della durata dell'URL (circa un'ora) non riparte da zero, mentre un nuovo indirizzo rifiutato subito è un rifiuto definitivo. Se la prima richiesta trova un errore temporaneo (429, 5xx) o una pagina HTML (per esempio di un portale di accesso), il download si ritenta tenendo il `.part`. La mappa dei segmenti si scrive prima di allungare il `.part`.
 
 Misura del 24 nov 2026 dalla CDN di Hugging Face, con `SegmentedDownload` su un PC: 30–41 MB/s con una connessione, 45–50 MB/s con 4. Sull'emulatore tutti i modi (una GET in HTTP/2, 1 o 4 connessioni) vanno a circa 5,3 MB/s, il limite della sua rete: lì la differenza non si misura.
 
@@ -96,7 +96,7 @@ Sotto la barra di avanzamento "Annulla" ferma il download e lascia il `.part`, c
 
 Se Android limita la rete dell'app (`NetworkBlock` in `core:sync`), il download si ferma con un messaggio e un pulsante per le impostazioni:
 
-- con il Risparmio dati subito: «Il risparmio dati di Android limita la rete di questa app…», con il pulsante per la schermata del Risparmio dati;
+- con il Risparmio dati attivo e la rete attiva a consumo, subito (su un Wi-Fi non a consumo il Risparmio dati non limita nulla): «Il risparmio dati di Android limita la rete di questa app…», con il pulsante per la schermata del Risparmio dati;
 - con una rete funzionante ma l'host non risolto o la connessione rifiutata, a tentativi finiti: «La rete sembra bloccata per questa app…», con il pulsante per i dettagli dell'app. È il caso dei firewall di alcuni telefoni.
 
 Lo stesso vale per i pacchetti delle regioni e per i modelli di traduzione.
@@ -327,7 +327,7 @@ Il rapporto segnala anche le risposte oltre 450 caratteri (`MAX_ANSWER` del data
 
 ### Rifiuti con parole proprie
 
-I rifiuti scritti con parole proprie (`is_loose_refusal`, il criterio delle model card) non contano come risposte fuori dal contesto. Il rapporto ne mostra il tasso, con la media delle parole lunghe prese dal contesto (`context_word_share`): è una misura continua per i modelli che parafrasano.
+I rifiuti scritti con parole proprie (`is_loose_refusal`, il criterio delle model card) non contano come risposte fuori dal contesto. Il rapporto ne mostra il tasso, con la media delle parole lunghe prese dal contesto (`context_word_share`): è una misura continua per i modelli che parafrasano. Le forme che dicono anche fatti normali («Il biglietto non include la colazione») contano come rifiuto solo in una frase che nomina il contesto, il testo o le informazioni.
 
 Una risposta con tutte le frasi copiate dal contesto non conta come rifiuto. Senza questa regola alcune risposte attese copiate dalla guida («this does not cover foreigners») sembrerebbero rifiuti con parole proprie: la prima prova con `--oracle` ne ha trovate 3.
 
@@ -344,6 +344,8 @@ Ogni riga dice come si riconosce l'esecuzione: solo «OK», un marcatore inventa
 ### Confronto tra due modelli
 
 `compare_answers.py` confronta due file di risposte sulle stesse domande con il test di McNemar, uno per tipo di riga. I p dei tipi di riga si correggono con Holm-Bonferroni, che tiene conto dei test multipli. `check_regressions.py` usa il p corretto. Esce con 1 anche quando cresce la quota di risposte oltre 450 caratteri o nella lingua sbagliata. La quota di risposte fuori dal contesto resta un avviso: è una misura lessicale, che con i modelli che parafrasano darebbe falsi allarmi.
+
+Percentuali e McNemar si calcolano sulle sole righe appaiate (stessa domanda, regione e categoria nei due file), con `pos_injection` fuori dai totali; le righe non appaiate compaiono in un avviso, e `check_regressions.py` conta la copertura su tutte le righe di ciascun file. Con `--test`, `compare_answers.py` tiene anche le righe a più turni e quelle di `--injection`, e avvisa se toglie più del 10% delle risposte di un file. `eval_answers.py --oracle` legge la risposta attesa dall'ultimo turno, e `check_answer_numbers.py` riconosce i rifiuti nella lingua del loro prompt.
 
 Nei due script un negativo con la frase di rifiuto del training è giusto solo sul tema della risposta attesa («…sugli hotel», non «…sui treni»). Rifiuto e fedeltà al contesto si misurano dopo un eventuale blocco `<think>` iniziale.
 
@@ -377,13 +379,13 @@ Lanciati da soli, `train_lora.py`, `eval_behavior.py` e `dpo_lora.py` prendono p
 
 ### Watchdog
 
-`train_auto.py` legge l'avanzamento di `train_lora.py` e lo ferma in due casi: quando la velocità degli ultimi 15 minuti è oltre il doppio della migliore dello stesso training, o quando nessun passo avanza per 30 minuti. Poi lo rilancia, al massimo 6 volte. Il training riprende dall'ultimo checkpoint completo (ogni 100 passi); uno lasciato a metà da un'interruzione si salta.
+`train_auto.py` legge l'avanzamento di `train_lora.py` e lo ferma in due casi: quando la velocità degli ultimi 15 minuti è oltre il doppio della migliore dello stesso training, o quando nessun passo avanza per 30 minuti. Poi lo rilancia, al massimo 6 volte. Il training riprende dall'ultimo checkpoint completo (ogni 100 passi); uno lasciato a metà da un'interruzione si salta. I checkpoint si tolgono dopo il merge: se il controllo a campione o il merge falliscono, resta l'ultimo. Un controllo a campione che fallisce stampa un avviso e il merge va avanti. Un `--out` che ha già la LoRA finale e nessun checkpoint da riprendere ferma lo script con un messaggio, invece di riaddestrare; il messaggio dice anche se manca il merge, da rifare dalla LoRA salvata. Il merge vale come finito solo con `config.json` e tutti i `.safetensors` dell'indice interi secondo la loro intestazione.
 
 Il watchdog del nuovo tentativo parte dalla velocità migliore del precedente, così riconosce anche un riavvio lento fin dal primo passo. Serve perché con ROCm su Windows il driver a volte rallenta un training fino a tre volte, e il riavvio lo riporta alla velocità giusta. Il watchdog si può spegnere ([`docs/GUIDA.md`, «Training»](https://github.com/miracle091/pocket-travel/blob/main/docs/GUIDA.md#training)).
 
 ### Un lavoro alla volta sulla GPU
 
-Due lavori sulla stessa GPU (un training e un modello caricato per una prova) riempiono la memoria video, e con ROCm su Windows il PC si può bloccare del tutto. Per questo training, valutazioni e conversioni prendono il lucchetto della GPU (`gpu_lock.py`) e, se è occupato, aspettano. Il lucchetto è un blocco del sistema operativo, che si libera da solo anche se il processo muore, e i processi figli lo ereditano.
+Due lavori sulla stessa GPU (un training e un modello caricato per una prova) riempiono la memoria video, e con ROCm su Windows il PC si può bloccare del tutto. Per questo training, valutazioni e conversioni prendono il lucchetto della GPU (`gpu_lock.py`) e, se è occupato, aspettano. Il lucchetto è un blocco del sistema operativo, che si libera da solo anche se il processo muore, e i processi figli lo ereditano. Un processo che eredita la variabile del lucchetto da un padre già uscito non la considera valida: il lucchetto ereditato vale solo se il padre è vivo, altrimenti il lavoro lo prende da sé.
 
 Il lucchetto è uno solo per PC, anche con WSL. Un lavoro lanciato in WSL prende anche quello di Windows (con `powershell.exe`, o con `pwsh.exe` di PowerShell 7 se manca, che lo tiene finché il lavoro è vivo). Così i lavori di WSL e di Windows sulla stessa GPU si aspettano a vicenda, e lo stato del lucchetto è lo stesso dai due lati. I comandi per lanciare un altro programma sotto il lucchetto e per leggerne lo stato sono in `docs/GUIDA.md`, «Cosa serve».
 
@@ -401,7 +403,10 @@ Un avviso `[hw] ATTENZIONE` compare quando:
 - il driver rallenta la GPU per la temperatura;
 - una ventola della GPU è ferma mentre le altre girano;
 - la memoria video trabocca;
-- due processi occupano ciascuno più di 1 GB di memoria video.
+- due processi occupano ciascuno più di 1 GB di memoria video;
+- il lucchetto della GPU è tenuto ma la GPU resta sotto il 5% d'uso per 15 minuti: il lavoro è appeso o aspetta qualcosa. L'avviso compare una volta per episodio.
+
+Se un campione dà un errore, il monitor lo scrive nel log (una volta, se si ripete uguale) e continua.
 
 Le fonti sono il driver AMD (ADL, con ventola in giri e percentuale e VRM) e i contatori di Windows, `/sys` su Linux (ventola anche in percentuale da `pwm1`) e nvidia-smi per le NVIDIA. Da nvidia-smi vengono anche la ventola in percentuale e i rallentamenti per temperatura o consumo, interrogati a parte perché i driver vecchi non hanno quei campi.
 
@@ -434,7 +439,7 @@ La loss DPO è scritta nello script, e il modello di riferimento è lo stesso mo
 
 ### KTO sugli errori del modello
 
-KTO addestra su risposte singole etichettate come desiderate o indesiderate, senza bisogno di coppie. `collect_onpolicy.py` fa rispondere il GGUF a circa 5000 domande del dataset fuori dalle regioni dei test: tutte quelle sui punti vicini e sulle partenze, un campione delle altre. Ogni domanda riceve una risposta senza campionamento e quattro con temperatura 0,8. I controlli di `eval_gguf.py` etichettano ogni risposta come giusta o sbagliata.
+KTO addestra su risposte singole etichettate come desiderate o indesiderate, senza bisogno di coppie. `collect_onpolicy.py` fa rispondere il GGUF a circa 5000 domande del dataset fuori dalle regioni dei test: tutte quelle sui punti vicini e sulle partenze, un campione delle altre. Ogni domanda riceve una risposta senza campionamento e quattro con temperatura 0,8. I controlli di `eval_gguf.py` etichettano ogni risposta come giusta o sbagliata. DPO e KTO saltano le righe a più turni del v12b, perché il prompt di una coppia è il solo primo messaggio e senza la cronologia un rifiuto giusto passerebbe per un errore; lo script ne stampa il numero. `dpo_lora.py` esce con un errore, senza salvare né fondere nulla, se non ha esempi da addestrare o se la loss non è finita. La ripresa di `collect_onpolicy.py` riconosce una riga dal prompt e dalla risposta attesa, non dal solo prompt.
 
 `dpo_lora.py --loss kto --onpolicy <file>` riaddestra poi con KTO. Le risposte sbagliate sono indesiderate; la risposta del dataset e una giusta del modello sono desiderate. Le due classi sono pesate 1:1. Con `--refusal-anchors N` si aggiungono come desiderate le risposte del dataset di N domande da rifiutare che il modello rifiuta già.
 

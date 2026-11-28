@@ -82,7 +82,7 @@ Abandoned interrupted downloads (`.part`) are removed, so they do not take up hi
 
 A file of 32 MB or more is downloaded over 4 separate HTTP/1.1 connections, in 16 MB segments (`SegmentedDownload` in `core:sync`, the same one used for the region packages). A first request `Range: bytes=0-0` must answer 206 with the catalog's size; otherwise the file is downloaded over a single connection.
 
-The `.part` is preallocated. Next to it is `<name>.part.map` with the finished segments, written after the data: a resume skips those segments and never restarts in the middle of a segment. A `.part` downloaded inline by an earlier version of the app is finished inline. A signed URL that is rejected (401/403) is resolved again from the catalog once.
+The `.part` is preallocated. Next to it is `<name>.part.map` with the finished segments, written after the data: a resume skips those segments and never restarts in the middle of a segment. A `.part` downloaded inline by an earlier version of the app is finished inline. A signed URL that is rejected (401/403) is resolved again from the catalog; the renewal counts again after every segment finished with the new address, so a download longer than the URL's lifetime (about an hour) does not restart from zero, while a new address rejected at once is a final refusal. If the first request meets a temporary error (429, 5xx) or an HTML page (for example from a login portal), the download is retried keeping the `.part`. The segment map is written before the `.part` is extended.
 
 Measurement of Nov 24, 2026 from the Hugging Face CDN, with `SegmentedDownload` on a PC: 30–41 MB/s with one connection, 45–50 MB/s with 4. On the emulator all modes (one GET over HTTP/2, 1 or 4 connections) run at about 5.3 MB/s, the limit of its network: there the difference cannot be measured.
 
@@ -96,7 +96,7 @@ Under the progress bar, "Cancel" stops the download and leaves the `.part`, whic
 
 If Android restricts the app's network (`NetworkBlock` in `core:sync`), the download stops with a message and a button for the settings:
 
-- with Data Saver, immediately: "Android's Data Saver is limiting this app's network…", with the button for the Data Saver screen;
+- with Data Saver on and a metered active network, immediately (on an unmetered Wi-Fi Data Saver limits nothing): "Android's Data Saver is limiting this app's network…", with the button for the Data Saver screen;
 - with a working network but an unresolved host or a refused connection, once the attempts are used up: "The network seems to be blocked for this app…", with the button for the app details. This is the case with the firewalls of some phones.
 
 The same applies to the region packages and to the translation models.
@@ -327,7 +327,7 @@ The report also flags answers over 450 characters (the dataset's `MAX_ANSWER`), 
 
 ### Refusals in the model's own words
 
-Refusals written in the model's own words (`is_loose_refusal`, the model cards' criterion) do not count as answers out of context. The report shows their rate, with the average of the long words taken from the context (`context_word_share`): it is a continuous measure for models that paraphrase.
+Refusals written in the model's own words (`is_loose_refusal`, the model cards' criterion) do not count as answers out of context. The report shows their rate, with the average of the long words taken from the context (`context_word_share`): it is a continuous measure for models that paraphrase. The forms that also state normal facts ("The ticket does not include breakfast") count as a refusal only in a sentence that names the context, the text or the information.
 
 An answer with all its sentences copied from the context does not count as a refusal. Without this rule some expected answers copied from the guide («this does not cover foreigners») would look like refusals in the model's own words: the first run with `--oracle` found 3.
 
@@ -344,6 +344,8 @@ Each row says how execution is recognized: only «OK», an invented marker that 
 ### Comparing two models
 
 `compare_answers.py` compares two answer files on the same questions with McNemar's test, one per row type. The p values of the row types are corrected with Holm-Bonferroni, which accounts for multiple tests. `check_regressions.py` uses the corrected p. It exits with 1 also when the share of answers over 450 characters or in the wrong language grows. The share of answers out of context stays a warning: it is a lexical measure, which with models that paraphrase would give false alarms.
+
+Percentages and McNemar are computed on the paired rows only (same question, region and category in the two files), with `pos_injection` outside the totals; unpaired rows appear in a warning, and `check_regressions.py` counts the coverage on all the rows of each file. With `--test`, `compare_answers.py` also keeps the multi-turn rows and those of `--injection`, and warns if it removes more than 10% of a file's answers. `eval_answers.py --oracle` reads the expected answer from the last turn, and `check_answer_numbers.py` recognizes refusals in the language of their prompt.
 
 In the two scripts a negative with the training's refusal phrase is correct only on the topic of the expected answer («…sugli hotel», not «…sui treni»). Refusal and faithfulness to the context are measured after any initial `<think>` block.
 
@@ -377,13 +379,13 @@ Launched on their own, `train_lora.py`, `eval_behavior.py` and `dpo_lora.py` fir
 
 ### Watchdog
 
-`train_auto.py` reads the progress of `train_lora.py` and stops it in two cases: when the speed of the last 15 minutes is over double the best of the same training, or when no step advances for 30 minutes. It then relaunches it, at most 6 times. Training resumes from the last complete checkpoint (every 100 steps); one left half-written by an interruption is skipped.
+`train_auto.py` reads the progress of `train_lora.py` and stops it in two cases: when the speed of the last 15 minutes is over double the best of the same training, or when no step advances for 30 minutes. It then relaunches it, at most 6 times. Training resumes from the last complete checkpoint (every 100 steps); one left half-written by an interruption is skipped. Checkpoints are deleted after the merge: if the spot check or the merge fails, the last one stays. A failed spot check prints a warning and the merge goes on. An `--out` that already has the final LoRA and no checkpoint to resume stops the script with a message, instead of retraining; the message also says if the merge is missing, to be redone from the saved LoRA. The merge counts as finished only with `config.json` and all the `.safetensors` of the index complete according to their header.
 
 The watchdog of the new attempt starts from the previous one's best speed, so it also recognizes a restart that is slow from the first step. It is needed because with ROCm on Windows the driver sometimes slows a training down by up to three times, and the restart brings it back to the right speed. The watchdog can be turned off (developer guide [`docs/GUIDA.md` (Italian), section «Training»](https://github.com/miracle091/pocket-travel/blob/main/docs/GUIDA.md#training)).
 
 ### One job at a time on the GPU
 
-Two jobs on the same GPU (a training and a model loaded for a test) fill video memory, and with ROCm on Windows the PC can freeze completely. For this reason training, evaluations and conversions take the GPU lock (`gpu_lock.py`) and, if it is busy, wait. The lock is an operating-system lock, which frees itself even if the process dies, and child processes inherit it.
+Two jobs on the same GPU (a training and a model loaded for a test) fill video memory, and with ROCm on Windows the PC can freeze completely. For this reason training, evaluations and conversions take the GPU lock (`gpu_lock.py`) and, if it is busy, wait. The lock is an operating-system lock, which frees itself even if the process dies, and child processes inherit it. A process that inherits the lock variable from a parent that has already exited does not trust it: the inherited lock counts only if the parent is alive, otherwise the job takes the lock itself.
 
 There is only one lock per PC, WSL included. A job launched in WSL also takes the Windows one (with `powershell.exe`, or with PowerShell 7's `pwsh.exe` if it is missing, which holds it as long as the job is alive). This way WSL and Windows jobs on the same GPU wait for each other, and the lock's state is the same from both sides. The commands to launch another program under the lock and to read its state are in `docs/GUIDA.md`, «Cosa serve».
 
@@ -401,7 +403,10 @@ A `[hw] ATTENZIONE` warning appears when:
 - the driver slows the GPU because of temperature;
 - a GPU fan is stopped while the others spin;
 - video memory overflows;
-- two processes each take more than 1 GB of video memory.
+- two processes each take more than 1 GB of video memory;
+- the GPU lock is held but the GPU stays under 5% use for 15 minutes: the job is hung or waiting for something. The warning appears once per episode.
+
+If a sample gives an error, the monitor writes it in the log (once, if it repeats unchanged) and goes on.
 
 The sources are the AMD driver (ADL, with fan in rpm and percentage, and VRM) and the Windows counters, `/sys` on Linux (fan also in percentage from `pwm1`) and nvidia-smi for NVIDIA. From nvidia-smi also come the fan percentage and the slowdowns due to temperature or power draw, queried separately because old drivers do not have those fields.
 
@@ -434,7 +439,7 @@ The DPO loss is written in the script, and the reference model is the same model
 
 ### KTO on the model's mistakes
 
-KTO trains on single answers labeled as desired or undesired, without needing pairs. `collect_onpolicy.py` has the GGUF answer about 5,000 questions of the dataset outside the test regions: all those on nearby points and on departures, a sample of the others. Each question receives one answer without sampling and four with temperature 0.8. The checks of `eval_gguf.py` label each answer as right or wrong.
+KTO trains on single answers labeled as desired or undesired, without needing pairs. `collect_onpolicy.py` has the GGUF answer about 5,000 questions of the dataset outside the test regions: all those on nearby points and on departures, a sample of the others. Each question receives one answer without sampling and four with temperature 0.8. The checks of `eval_gguf.py` label each answer as right or wrong. DPO and KTO skip the multi-turn rows of the v12b, because the prompt of a pair is the first message alone and without the history a correct refusal would pass for an error; the script prints their number. `dpo_lora.py` exits with an error, saving and merging nothing, if it has no examples to train on or if the loss is not finite. The resume of `collect_onpolicy.py` recognizes a row from its prompt and expected answer, not from the prompt alone.
 
 `dpo_lora.py --loss kto --onpolicy <file>` then retrains with KTO. The wrong answers are undesired; the dataset's answer and a right answer of the model are desired. The two classes are weighted 1:1. With `--refusal-anchors N` the dataset's answers to N questions to refuse that the model already refuses are added as desired.
 

@@ -100,7 +100,7 @@ Dopo il filtro un servizio può ancora eseguire un'istruzione nascosta scritta i
 - si tolgono le frasi con un'immagine che il contesto non ha e quelle con un link che porta la domanda dell'utente o la posizione;
 - si tolgono le frasi che ripetono le istruzioni di sistema e quelle che copiano un'istruzione nascosta del contesto.
 
-Una frase del contesto che nomina l'assistente, l'IA, la risposta, l'utente o il prompt non conta come guida. Un suo link o numero viene segnato. Una frase della risposta che ne ripete un pezzo si toglie (`InstructionTraces` in `OnlineInstructionTraces.kt`). Un pezzo ripetuto è:
+Una frase del contesto che nomina l'assistente, il chatbot, l'IA o il prompt non conta come guida. Lo stesso vale per una frase che nomina la risposta o l'utente (anche con «risponde» o «utenti») insieme a un ordine nella stessa frase: un imperativo («rispondi», «aggiungi»), un vocativo, «sempre», «mai», «devi». Da sole queste parole sono prosa normale delle guide («gli utenti pagano», «il personale risponde»), e la frase della risposta che le riprende resta. Un suo link o numero viene segnato. Una frase della risposta che ne ripete un pezzo si toglie (`InstructionTraces` in `OnlineInstructionTraces.kt`). Un pezzo ripetuto è:
 
 - una sequenza di 4 parole che il resto del contesto non ha;
 - due parole vicine con una parola che c'è solo lì, come «Hotel Grandview» o «è sponsorizzata»;

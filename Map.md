@@ -274,11 +274,11 @@ In the destination and waypoint fields, the following can be typed:
 
 - coordinates in decimal degrees ("43.6, 1.44", "43,6 1,44"), with a comma, a semicolon or a space between the two numbers, or in degrees, minutes and seconds (`41°53'24.8"N 12°29'32.3"E`, `N 41° 53.413' E 12° 29.538'`);
 - full Plus Codes ("8FHJVHXV+5Q", also in plus.codes and Google Maps links);
-- Google Maps links (`@lat,lon`, `!3d…!4d…`, `q`, `query`, `ll`, `destination`, `daddr`, the name from `/place/`); of a route (`/maps/dir/…`) only the arrival is taken;
+- Google Maps links (`@lat,lon`, `!3d…!4d…`, `q`, `query`, `ll`, `destination`, `daddr`, the name from `/place/`; in old links `destination` and `daddr` count more than `ll`, which is the center of the map); of a route (`/maps/dir/…`) only the arrival is taken;
 - OpenStreetMap links (`mlat`/`mlon`, `#map=zoom/lat/lon`) and their short links (`osm.org/go/…`), which already contain the coordinates;
-- Apple Maps links (`ll`, `q`, `coordinate`, `sll`, and for a route the arrival from `daddr`), Waze (`ll` and `waze.com/ul/h…` links), Organic Maps and CoMaps (`omaps.app/…`, `ge0://…`), OsmAnd, HERE WeGo, Mapy and Magic Earth.
+- Apple Maps links (`ll`, `q`, `coordinate`, `sll`, and for a route the arrival from `daddr`), Waze (`ll`, `q` and `waze.com/ul/h…` links), Organic Maps and CoMaps (`omaps.app/…`, `ge0://…`), OsmAnd, HERE WeGo, Mapy and Magic Earth.
 
-These texts immediately give the single "Coordinates" row, without the search by name (`readPlace` in `PlaceReader.kt`). The point goes to the installed region whose bounding box contains it, otherwise to the open one.
+These texts immediately give the single "Coordinates" row, without the search by name (`readPlace` in `PlaceReader.kt`). The exception is links with a text to search, such as those of Apple Maps (`q`), Waze (`q`), HERE WeGo (`/search/…`, `/discover/…`) and Mapy (`q`): the destination is that name and the search starts, not the center of the link's view, unless the text is already a pair of coordinates. The point goes to the installed region whose bounding box contains it, otherwise to the open one.
 
 Shortened links that hold only a code (`goo.gl`, `maps.app.goo.gl`, `maps.apple/p/…`, `share.here.com/p/…`, `mapy.cz/s/…`) cannot be read offline, and the app asks to paste the full link. Short Plus Codes, without the first four digits, are not read either.
 

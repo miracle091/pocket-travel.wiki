@@ -22,7 +22,7 @@ Un pulsante con il lucchetto blocca subito la cassaforte, con lo stesso effetto 
 
 Se si aggiunge o si toglie un'impronta, Android invalida la chiave. I documenti salvati non si possono più aprire, e la schermata propone di reimpostare la cassaforte, che li cancella. Se la reimpostazione non riesce compare «Reimpostazione non riuscita. Riprova».
 
-La schermata offre il reset anche in altri due casi: se la chiave del Keystore sparisce, e se la chiave avvolta salvata sul dispositivo è rovinata. In quest'ultimo caso il reset prende il posto di una chiusura dell'app.
+La schermata offre il reset anche in altri due casi: se la chiave del Keystore sparisce, e se la chiave avvolta salvata sul dispositivo è rovinata o manca. In quest'ultimo caso il reset prende il posto di una chiusura dell'app. Per ogni altro errore allo sblocco, per esempio un guasto momentaneo del Keystore, il reset non compare: resta «Sblocca», da riprovare.
 
 ### Biometria non disponibile
 
@@ -68,7 +68,7 @@ Ogni conversazione ha una chiave AES-256-GCM sua, avvolta con la chiave pubblica
 
 La finestra della cronologia ha `FLAG_SECURE`. Si chiude quando l'app va in background, e la chiave si scarta dalla memoria. Anche la schermata dell'assistente ha `FLAG_SECURE`, finché mostra una conversazione ripresa dalla cronologia. Lo stesso vale mentre la chiave API del motore Online è visibile in chiaro ("Mostra la chiave"): niente screenshot, condivisione dello schermo né miniatura delle app recenti con la chiave.
 
-La ricerca nelle conversazioni non scrive niente sul dispositivo: nessun indice su disco, nessuna tabella in più. Dopo lo sblocco i turni si decifrano in un indice solo in memoria (`ConversationSearchIndex`), che si butta quando la cronologia si chiude, quando l'app va in background e quando si elimina la cronologia.
+La ricerca nelle conversazioni non scrive niente sul dispositivo: nessun indice su disco, nessuna tabella in più. Dopo lo sblocco i turni si decifrano in un indice solo in memoria (`ConversationSearchIndex`), che si butta quando la cronologia si chiude, quando l'app va in background e quando si elimina la cronologia. Una ricerca ancora in corso alla chiusura non lo ricrea.
 
 Le righe cancellate non restano nel file del database. L'SQLite di Android è compilato con `SQLITE_SECURE_DELETE` (`PRAGMA secure_delete` = 1, azzeramento completo). `SecureDeleteDeviceTest` controlla che i byte di una conversazione cancellata spariscano dal file dopo il checkpoint del WAL.
 
@@ -170,7 +170,7 @@ llama.cpp è alla v1.0.0, che contiene la correzione della CVE-2026-107183: un e
 
 ### Concorrenza
 
-Due download sulla stessa cartella di appoggio, per esempio due lavori sulla stessa regione, si mettono in fila invece di scrivere lo stesso file parziale. Il secondo riusa i file già completi. Un download o una decompressione annullati (regione eliminata, lavoro sostituito) si fermano subito, senza lasciare file a metà.
+Due download sulla stessa cartella di appoggio, per esempio due lavori sulla stessa regione, si mettono in fila invece di scrivere lo stesso file parziale. Il secondo riusa i file già completi. Un download o una decompressione annullati (regione eliminata, lavoro sostituito) si fermano subito, senza lasciare file a metà. Anche le installazioni di più nazioni nel database si mettono in fila, perché con due insieme la seconda scadeva dopo 30 secondi e falliva. Eliminare una nazione mentre se ne installa un'altra e il database resta occupato oltre quel tempo mostra il messaggio d'errore dell'eliminazione, senza chiudere l'app.
 
 ## Catalogo firmato
 

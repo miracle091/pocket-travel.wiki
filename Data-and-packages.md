@@ -151,6 +151,8 @@ Android can restrict the app's network with Data Saver or with the phone's firew
 - in Updates, for the APK of the app;
 - in the country list, in place of "Catalog unreachable", when the catalog cannot be read.
 
+Data Saver counts only if the active network is metered. With the app in the foreground it never blocks: reading the catalog (country list, "Download the map", the Navigator's road network) gives its message only for the suspicion of a block on the app's network. After a network block the files already downloaded stay in the staging folder and serve the next attempt. If the installed country is no longer in the catalog, "Download the map" says "The catalog no longer offers this country's map", instead of "Couldn't reach the country catalog".
+
 ### Islands and autonomous cities
 
 The **Canary Islands** are a region of their own (Spain reaches as far as the Strait of Gibraltar), with the Fred. Olsen ferry timetables between the islands. **Ceuta** and **Melilla**, the Spanish autonomous cities in Africa, are two regions of the "Ceuta and Melilla" group. They have the Spanish flag and the points of interest clipped at the border of Spain.
