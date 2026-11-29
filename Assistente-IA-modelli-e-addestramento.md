@@ -503,7 +503,7 @@ Rispetto ai v10, sulle 120 domande sui punti vicini i rifiuti sbagliati scendono
 
 ## Modelli v12
 
-Nel catalogo dell'app i sei modelli addestrati sono la versione v12: sei GGUF Q5_K_M addestrati sul dataset v12 (sotto), negli stessi repository dei v11 con il nome `qwen3.5-<taglia>-travel-<lingua>-v12-Q5_K_M.gguf`. I file v11 restano nei repository per le versioni precedenti dell'app. Chi ha un v11 riceve il v12 come aggiornamento del modello.
+Nel catalogo dell'app i sei modelli addestrati sono la versione v12: sei GGUF Q5_K_M addestrati sul dataset v12 (sotto), negli stessi repository dei v11 con il nome `qwen3.5-<taglia>-travel-<lingua>-v12-Q5_K_M.gguf`. I file v11 restano nei repository per le versioni precedenti dell'app. Chi ha un v11 riceve il v12 come aggiornamento del modello: ogni voce del catalogo ricorda il nome del file v11 (`previousFileName`), così il v11 resta il modello installato e l'app lo cancella solo dopo aver scaricato e verificato il file v12.
 
 I v12 hanno nel prompt la riga sulle istruzioni del contesto (`userInstructionsOnly`) e in una conversazione ricevono i turni di prima (`historyInContext`). Sulle 20 conversazioni di prova del test a più turni, quando la guida non risponde all'ultima domanda, i rifiuti giusti passano dal 40–65% dei v11 al 95–100% dei v12. Le risposte dei v11 sono misurate con il loro prompt, senza la riga nuova. Le domande a cui la guida risponde restano tra il 95% e il 100% con tutti e due.
 

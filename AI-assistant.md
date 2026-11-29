@@ -6,7 +6,7 @@ The assistant answers travel questions with the downloaded guides, using an on-d
 
 - [[Context search|AI-assistant-context-search]] – how the guide sections are chosen, cities and countries, general guide, climate, distances, emergencies, alerts, forecasts, sources and search measurements.
 - [[Online engine|AI-assistant-online-engine]] – services, privacy of the data sent, filter for hidden instructions, errors and quotas, Automatic, streaming, list of online models, online photos.
-- [[Models and training|AI-assistant-models-and-training]] – on-device models, download, on-device photos, native code, training, GPU, datasets and v11 models.
+- [[Models and training|AI-assistant-models-and-training]] – on-device models, download, on-device photos, native code, training, GPU, datasets, v11 and v12 models.
 
 ## How it answers
 
@@ -170,7 +170,7 @@ The on-device model was also tried with a GBNF grammar to clean up the destinati
 
 ## App in English
 
-With the app in English, instructions to the model, fallback text and citations are in English, and the context comes from the English guides. The catalog knows in which language each model answers (`language`). **In English the list shows only the models with English support**: the **Official** ones and the three English **Trained on the guides** models (0.8B, 2B and 4B, v11 dataset, on the English guides and on the travel advice of the Government of Canada and the FCDO).
+With the app in English, instructions to the model, fallback text and citations are in English, and the context comes from the English guides. The catalog knows in which language each model answers (`language`). **In English the list shows only the models with English support**: the **Official** ones and the three English **Trained on the guides** models (0.8B, 2B and 4B, v12 dataset, on the English guides and on the travel advice of the Government of Canada and the FCDO).
 
 With the app in English the default of each tier is the English trained model, which refuses questions the guide does not answer much more often than the Official model. Users who already downloaded an Official model keep it until they choose the other. The SHA-256 hashes of the English trained models are in the catalog bundled in the APK and in `app-status.json` (see [[Publishing|Publishing]]).
 
