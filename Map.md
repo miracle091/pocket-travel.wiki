@@ -8,7 +8,7 @@ This page explains the choices behind the offline map, the overview map, the wor
 
 The map is a **PMTiles** file: a single file that holds all the vector tiles (the squares of the map, with streets and buildings as shapes and not as images). MapLibre, the library that draws the map, reads it directly (`pmtiles://`). This avoids the need for a tile server or thousands of small files.
 
-<img src="https://raw.githubusercontent.com/miracle091/pocket-travel/main/docs/images/map.png" width="270" alt="Offline map of San Marino with points of interest and the filters button" />
+<img src="https://raw.githubusercontent.com/miracle091/pocket-travel/main/docs/images/map.png" width="270" alt="Offline map of San Marino with points of interest and the filters button with the number of hidden categories" />
 
 ### Extraction on the device
 

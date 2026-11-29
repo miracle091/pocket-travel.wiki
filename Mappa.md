@@ -8,7 +8,7 @@ Questa pagina spiega le scelte della mappa offline, della mappa d'insieme, della
 
 La mappa è un file **PMTiles**: un solo file che contiene tutte le tile vettoriali (i quadrati della mappa, con strade ed edifici come forme e non come immagini). MapLibre, la libreria che disegna la mappa, lo legge direttamente (`pmtiles://`). Così non servono un server di tile né migliaia di file piccoli.
 
-<img src="https://raw.githubusercontent.com/miracle091/pocket-travel/main/docs/images/map.png" width="270" alt="Mappa offline di San Marino con i punti di interesse e il pulsante dei filtri" />
+<img src="https://raw.githubusercontent.com/miracle091/pocket-travel/main/docs/images/map.png" width="270" alt="Mappa offline di San Marino con i punti di interesse e il pulsante dei filtri con il numero delle categorie nascoste" />
 
 ### Estrazione sul dispositivo
 
