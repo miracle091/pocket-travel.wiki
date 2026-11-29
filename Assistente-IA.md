@@ -6,7 +6,7 @@ L'assistente risponde alle domande di viaggio con le guide scaricate, con un mod
 
 - [[Ricerca del contesto|Assistente-IA-ricerca-del-contesto]] – come si scelgono le sezioni delle guide, città e nazioni, guida generale, clima, distanze, emergenze, allerte, previsioni, fonti e misure della ricerca.
 - [[Motore Online|Assistente-IA-motore-online]] – servizi, privacy dei dati inviati, filtro delle istruzioni nascoste, errori e quote, Automatico, streaming, elenco dei modelli online, foto online.
-- [[Modelli e addestramento|Assistente-IA-modelli-e-addestramento]] – modelli sul dispositivo, download, foto sul dispositivo, codice nativo, addestramento, GPU, dataset e modelli v11.
+- [[Modelli e addestramento|Assistente-IA-modelli-e-addestramento]] – modelli sul dispositivo, download, foto sul dispositivo, codice nativo, addestramento, GPU, dataset e modelli v11 e v12.
 
 ## Come risponde
 
@@ -170,7 +170,7 @@ Dopo "per", "for" o "to" non sono una destinazione un verbo di un elenco chiuso 
 
 ## In inglese
 
-Con l'app in inglese, istruzioni al modello, testo di ripiego e citazioni sono in inglese, e il contesto viene dalle guide inglesi. Il catalogo sa in che lingua risponde ogni modello (`language`). **In inglese la lista mostra solo i modelli con supporto all'inglese**: gli **Ufficiali** e i tre Addestrati sulle guide in inglese (0,8B, 2B e 4B, dataset v11, sulle guide inglesi e sui consigli di viaggio del Governo del Canada e del FCDO).
+Con l'app in inglese, istruzioni al modello, testo di ripiego e citazioni sono in inglese, e il contesto viene dalle guide inglesi. Il catalogo sa in che lingua risponde ogni modello (`language`). **In inglese la lista mostra solo i modelli con supporto all'inglese**: gli **Ufficiali** e i tre Addestrati sulle guide in inglese (0,8B, 2B e 4B, dataset v12, sulle guide inglesi e sui consigli di viaggio del Governo del Canada e del FCDO).
 
 Con l'app in inglese il predefinito di ogni fascia è l'addestrato inglese, che rifiuta molto più spesso dell'Ufficiale le domande a cui la guida non risponde. Chi ha già scaricato un Ufficiale lo mantiene finché non sceglie l'altro. Le impronte degli addestrati inglesi sono nel catalogo dell'APK e in `app-status.json` (vedi [[Pubblicazione|Pubblicazione]]).
 
