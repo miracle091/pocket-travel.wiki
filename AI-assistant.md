@@ -160,6 +160,8 @@ The movement verbs ("arrivare", "raggiungere", "reach", "get to") are removed li
 
 A condition after the destination also makes the phrase a question: "se", "quando", "perché", "mentre", "if", "when", "because" or "while" in lowercase. This way "Come arrivo in centro se parcheggio al P1" goes to the assistant, instead of making the Navigator search for the place "centro se parcheggio al P1".
 
+The same goes for a starting point in the phrase: "da", "dal", "dalla", "dall'" and the other forms, or "from", in lowercase. "Come arrivo da Barcellona?" and "Come vado dall'aeroporto al centro?" go to the assistant, which answers from the guide's "Getting there" section. With a capital letter "Da" stays in the name ("portami Da Mario").
+
 "Percorso", "naviga", "indicazioni", "route", "directions" and "navigate" are also common words. They count as a command only if, once the travel mode is removed, a destination preposition follows ("percorso a piedi per il Colosseo", "route to Termini"). This way "Percorso consigliato di 3 giorni a Roma?" or "Indicazioni sui vaccini?" stay questions.
 
 After "per", "for" or "to", a verb from a closed list ("ottenere", "prenotare", "get a visa") and a duration ("per 3 giorni", "for 3 days") are not a destination. The list is closed because the infinitive ending is also in place names ("Torre del Greco", "Sestriere").

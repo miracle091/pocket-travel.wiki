@@ -160,6 +160,8 @@ I verbi di movimento ("arrivare", "raggiungere", "reach", "get to") si tolgono c
 
 Anche una condizione dopo la destinazione fa della frase una domanda: «se», «quando», «perché», «mentre», «if», «when», «because» o «while» in minuscolo. Così "Come arrivo in centro se parcheggio al P1" va all'assistente, invece di far cercare al Navigatore il luogo «centro se parcheggio al P1».
 
+Lo stesso vale per una partenza nella frase: «da», «dal», «dalla», «dall'» e le altre forme, o «from», in minuscolo. "Come arrivo da Barcellona?" e "Come vado dall'aeroporto al centro?" vanno all'assistente, che risponde con la sezione "Come arrivare" della guida. Con la maiuscola «Da» resta nel nome ("portami Da Mario").
+
 "Percorso", "naviga", "indicazioni", "route", "directions" e "navigate" sono anche parole comuni. Valgono come comando solo se, tolto il modo, segue una preposizione di destinazione ("percorso a piedi per il Colosseo", "route to Termini"). Così "Percorso consigliato di 3 giorni a Roma?" o "Indicazioni sui vaccini?" restano domande.
 
 Dopo "per", "for" o "to" non sono una destinazione un verbo di un elenco chiuso ("ottenere", "prenotare", "get a visa") e una durata ("per 3 giorni", "for 3 days"). L'elenco è chiuso perché la desinenza dell'infinito c'è anche nei nomi di luogo ("Torre del Greco", "Sestriere").
