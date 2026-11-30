@@ -10,7 +10,7 @@ La Guida è la prima scheda della pagina della regione, accanto a Mappa, Navigat
 
 Dall'alto in basso la Guida della nazione mostra:
 
-<img src="https://raw.githubusercontent.com/miracle091/pocket-travel/main/docs/images/guide.png" width="270" alt="Guida di San Marino con i filtri per argomento, il meteo vicino a te, i numeri di emergenza e l'ambasciata del proprio paese più vicina" />
+<img src="https://raw.githubusercontent.com/miracle091/pocket-travel/main/docs/images/guide.png" width="270" alt="Guida di San Marino con i filtri per argomento, il meteo nelle vicinanze, i numeri di emergenza e l'ambasciata del proprio paese più vicina" />
 <img src="https://raw.githubusercontent.com/wiki/miracle091/pocket-travel/images/guida-monaco.png" width="270" alt="Guida di Monaco: numeri di emergenza, l'Ambasciata d'Italia con telefono, sito ed email, il link a Viaggiare Sicuri, il riquadro Vaccinazioni per un viaggio dall'Italia a Monaco e l'inizio dei Fatti rapidi" />
 
 1. i filtri per categoria («Tutte» e una voce per ogni categoria presente);

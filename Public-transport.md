@@ -120,7 +120,7 @@ With the timetables of the country installed, the **Nearby stops** button at the
 
 <img src="https://raw.githubusercontent.com/wiki/miracle091/pocket-travel/images/en-fermate-vicine.png" width="270" alt="Map of Monaco with the Nearby stops list, near the center of the map: for each stop the distance, the bus lines with their direction and in how many minutes they leave" />
 
-- The list starts from the location of the phone, if it has one from the last 5 minutes inside the map of the country, otherwise from the center of the map. Under the title appears "Near you" or "Near the center of the map".
+- The list starts from the location of the phone, if it has one from the last 5 minutes inside the map of the country, otherwise from the center of the map. Under the title appears "Nearby" or "Near the center of the map".
 - The platforms of a GTFS station (`parent`) are a single entry, with the name and location of the station. Different networks with the same name within 100 meters are also a single entry.
 - Each entry has the distance, the vehicle types of the lines that pass there (even without departures in the three hours) and the next two departures, from the timetable only. Real time is in the card of the stop.
 - With several vehicle types among the entries, one chip per vehicle type appears, plus "All".

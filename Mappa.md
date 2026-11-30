@@ -231,7 +231,7 @@ Il riquadro di una fermata mostra le partenze delle tre ore successive, con i ri
 
 Il **Navigatore** compare in due posti:
 
-<img src="https://raw.githubusercontent.com/miracle091/pocket-travel/main/docs/images/navigator.png" width="270" alt="Navigatore senza destinazione: la propria posizione e i punti di interesse vicini, con la ricerca Dove vuoi andare?" />
+<img src="https://raw.githubusercontent.com/miracle091/pocket-travel/main/docs/images/navigator.png" width="270" alt="Navigatore senza destinazione: la propria posizione e i punti di interesse vicini, con la ricerca «Cerca una destinazione»" />
 <img src="https://raw.githubusercontent.com/miracle091/pocket-travel/main/docs/images/route.png" width="270" alt="Navigatore con il percorso a piedi fino al Palazzo Pubblico di San Marino: la stella dei preferiti, Aggiungi tappa, i modi fino ai mezzi pubblici, tempo, distanza, Altri percorsi e il pulsante per partire" />
 
 - nella barra principale (Nazioni, Navigatore, Documenti, Altro), per cercare e navigare fra tutte le nazioni scaricate;

@@ -282,7 +282,7 @@ The sections come from the Wikipedia article of the region (IT or EN, like the g
 - in Italian Gastronomia or Cucina, Tradizioni e Festività, Media or Mezzi di comunicazione, Telecomunicazioni or Comunicazioni;
 - in English Cuisine, Traditions, Holidays and Festivals, Media, Telecommunications or Communications.
 
-They are rows of `guides.db` in the categories the app already has (Food & drink, Culture & etiquette, Daily life, Connectivity). They are at the bottom of the guide, with the article as source, even where Wikivoyage has the category. App versions that show Wikipedia sources show them without an app update.
+They are rows of `guides.db` in the categories the app already has (Food and drink, Culture and etiquette, Daily life, Connectivity). They are at the bottom of the guide, with the article as source, even where Wikivoyage has the category. App versions that show Wikipedia sources show them without an app update.
 
 Sections shorter than 200 characters (usually only the pointer to the separate article) are discarded. Long ones stop at the last paragraph within 4,000 characters. An article that is not read leaves the sections already published. With the October 2026 articles there are about 250 sections from 160 regions in Italian, and 390 from 250 regions in English.
 

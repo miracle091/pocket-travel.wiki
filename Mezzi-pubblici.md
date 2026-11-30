@@ -120,7 +120,7 @@ Con gli orari della nazione installati, il pulsante **Fermate vicine** in basso 
 
 <img src="https://raw.githubusercontent.com/wiki/miracle091/pocket-travel/images/fermate-vicine.png" width="270" alt="Mappa di Monaco con l'elenco Fermate vicine, vicino al centro della mappa: per ogni fermata la distanza, le linee di autobus con la direzione e tra quanti minuti partono" />
 
-- L'elenco parte dalla posizione del telefono, se ne ha una degli ultimi 5 minuti dentro la mappa della nazione, altrimenti dal centro della mappa. Sotto il titolo compare "Vicino a te" o "Vicino al centro della mappa".
+- L'elenco parte dalla posizione del telefono, se ne ha una degli ultimi 5 minuti dentro la mappa della nazione, altrimenti dal centro della mappa. Sotto il titolo compare "Nelle vicinanze" o "Vicino al centro della mappa".
 - Le banchine di una stazione GTFS (`parent`) sono una voce sola, con il nome e la posizione della stazione. Anche reti diverse con lo stesso nome entro 100 metri sono una voce sola.
 - Ogni voce ha la distanza, i mezzi delle linee che ci passano (anche senza partenze nelle tre ore) e le prossime due partenze, solo dall'orario. Il tempo reale è nel riquadro della fermata.
 - Con più mezzi tra le voci compare una chip per mezzo, più "Tutti".

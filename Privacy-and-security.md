@@ -134,7 +134,7 @@ Text selected or shared from another app stays on the device with the On device 
 
 ### Key and questions
 
-The personal API key is encrypted with Android Keystore and stays on the device. Questions go directly to the service chosen by the user.
+The personal API key is saved on the device, encrypted with Android Keystore. The key and the questions go directly to the service chosen by the user.
 
 The relevant texts of the downloaded guides are sent with the question. If the switch is off, the sections written for the chosen nationality, such as visas, stay out. The personal note, data near the location, the departure country and the nationality are sent only with **Send personal data to the service** on, off at first.
 

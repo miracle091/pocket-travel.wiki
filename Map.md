@@ -152,7 +152,7 @@ Chinese, Japanese and Korean are missing, as they would require hundreds of file
 <img src="https://raw.githubusercontent.com/miracle091/pocket-travel/main/docs/images/filters.png" width="270" alt="Map filters divided into groups, each with its own switches" />
 ### Filters
 
-The filters are in the button at the bottom right, in a sheet divided into groups (Hotels & restaurants, Sights & leisure, Health & emergencies…). A number on the button counts the hidden categories. The sheet replaces a row of chips above the map: with more than 20 categories the row would cover the map and show three or four at a time.
+The filters are in the button at the bottom right, in a sheet divided into groups (Hotels and restaurants, Sights and leisure, Health and emergencies…). A number on the button counts the hidden categories. The sheet replaces a row of chips above the map: with more than 20 categories the row would cover the map and show three or four at a time.
 
 The sheet lists only the categories present in the region. A crossed-out eye hides all the categories: at the top for the whole sheet, next to each group for the group. An eye shows them all. At the top only the useful icon appears, or both when some categories are hidden and others are not. The text "Show all" or "Hide all" stays as the description for TalkBack.
 
@@ -231,7 +231,7 @@ The card of a stop shows the departures of the next three hours, with delays whe
 
 The **Navigator** appears in two places:
 
-<img src="https://raw.githubusercontent.com/miracle091/pocket-travel/main/docs/images/navigator.png" width="270" alt="Navigator without a destination: the current location and nearby points of interest, with the Where to? search" />
+<img src="https://raw.githubusercontent.com/miracle091/pocket-travel/main/docs/images/navigator.png" width="270" alt="Navigator without a destination: the current location and nearby points of interest, with the “Search for a destination” search" />
 <img src="https://raw.githubusercontent.com/miracle091/pocket-travel/main/docs/images/route.png" width="270" alt="Navigator with the walking route to the Palazzo Pubblico in San Marino: the favorites star, Add waypoint, the travel modes up to public transport, time, distance, Other routes and the start button" />
 
 - in the main bar (Countries, Navigator, Documents, More), to search and navigate across all the downloaded countries;

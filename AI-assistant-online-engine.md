@@ -54,7 +54,7 @@ Alibaba Cloud (Frankfurt), Cloudflare and Infomaniak have an account ID in the a
 
 ### API key
 
-The key is encrypted and stays on the device (see [[Privacy and security|Privacy-and-security]]). Each service has its own (`api_key_payload_<SERVIZIO>`), which never goes to another. Switching service brings back the key saved for the new one. The single key of the earlier versions becomes the key of the service chosen at that time.
+The key is saved encrypted on the device and sent only to its service (see [[Privacy and security|Privacy-and-security]]). Each service has its own (`api_key_payload_<SERVIZIO>`), which never goes to another. Switching service brings back the key saved for the new one. The single key of the earlier versions becomes the key of the service chosen at that time.
 
 ## Data sent to the service
 
@@ -108,13 +108,13 @@ A sentence of the context that names the assistant, the chatbot, the AI or the p
 
 The sentences of the context are also split after a link and after «.)». This way an instruction that ends without a period does not take away the guide sentence that follows.
 
-Under an answer touched by the check, the line «Links or numbers that don't come from the guides: removed from the answer or marked to check» appears.
+Under an answer touched by the check, the line «Links or numbers not found in the guides: removed from the answer or marked as to be checked» appears.
 
 ### Wrong language and answers with no content
 
-An answer in a language or script different from the question and the app is not shown, if the question does not ask for it («rispondi in tedesco», «in Japanese»: `requestedLanguages` / `requested_languages`). «The answer is in another language and isn't shown. Try again» appears in its place. For languages other than Italian and English, 3 frequent words are enough, so even a one-sentence answer in Portuguese or Swahili is recognized.
+An answer in a language or script different from the question and the app is not shown, if the question does not ask for it («rispondi in tedesco», «in Japanese»: `requestedLanguages` / `requested_languages`). «The answer is in another language and is not shown. Try again» appears in its place. For languages other than Italian and English, 3 frequent words are enough, so even a one-sentence answer in Portuguese or Swahili is recognized.
 
-A short final answer that uses nothing from the guide or the question is not shown either, like «BANANA» or «lol». «The answer has no useful content and isn't shown. Try again» appears in its place.
+A short final answer that uses nothing from the guide or the question is not shown either, like «BANANA» or «lol». «The answer has no useful content and is not shown. Try again» appears in its place.
 
 ### Filter measurements
 

@@ -121,7 +121,7 @@ La stessa sintesi vocale serve alla guida vocale del Navigatore: vedi [[Accessib
 `ProcessTextActivity` riceve `ACTION_PROCESS_TEXT` (voce «Chiedi all'assistente» nel menu di selezione) e `ACTION_SEND` con `text/plain` (Condividi). Apre sopra l'app di partenza un `ModalBottomSheet` (`SelectedTextSheet`) con:
 
 - il testo modificabile, al massimo 1000 caratteri (`MAX_SELECTED_TEXT_CHARS`);
-- tre domande pronte («Cosa significa?», «Traduci», «Spiegami»), che mandano la domanda completa;
+- tre domande pronte («Cosa significa?», «Traduci», «Spiega»), che mandano la domanda completa;
 - il campo della domanda.
 
 Il foglio usa il motore scelto e l'ultima regione aperta (`RecentRegionStore`). Senza un motore pronto il foglio lo dice, e «Apri le Impostazioni» apre `MainActivity` sulle Impostazioni.

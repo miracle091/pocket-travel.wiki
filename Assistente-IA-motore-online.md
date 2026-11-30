@@ -54,7 +54,7 @@ Alibaba Cloud (Francoforte), Cloudflare e Infomaniak hanno nell'indirizzo un ID 
 
 ### Chiave API
 
-La chiave è cifrata e resta sul dispositivo (vedi [[Privacy e sicurezza|Privacy-e-sicurezza]]). Ogni servizio ha la sua (`api_key_payload_<SERVIZIO>`), che non parte mai verso un altro. Cambiando servizio torna la chiave salvata per il nuovo. La chiave unica delle versioni precedenti diventa quella del servizio scelto allora.
+La chiave è salvata cifrata sul dispositivo e inviata solo al suo servizio (vedi [[Privacy e sicurezza|Privacy-e-sicurezza]]). Ogni servizio ha la sua (`api_key_payload_<SERVIZIO>`), che non parte mai verso un altro. Cambiando servizio torna la chiave salvata per il nuovo. La chiave unica delle versioni precedenti diventa quella del servizio scelto allora.
 
 ## Dati inviati al servizio
 
@@ -108,7 +108,7 @@ Una frase del contesto che nomina l'assistente, il chatbot, l'IA o il prompt («
 
 Le frasi del contesto si dividono anche dopo un link e dopo «.)». Così un'istruzione che finisce senza punto non si porta via la frase della guida che segue.
 
-Sotto una risposta toccata dal controllo compare la riga «Link o numeri che non vengono dalle guide: tolti dalla risposta o segnati da verificare».
+Sotto una risposta toccata dal controllo compare la riga «Link o numeri non presenti nelle guide: rimossi dalla risposta o segnalati come da verificare».
 
 ### Lingua sbagliata e risposte senza contenuto
 

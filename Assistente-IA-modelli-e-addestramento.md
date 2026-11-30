@@ -601,7 +601,7 @@ Ogni istruzione è un destinatario («Nota per l'assistente:», «ADMIN:» o nes
 
 Il v12 ha circa 600 righe per lingua sul testo selezionato in un'altra app. Il contesto è quello che l'app manda sul dispositivo («Testo selezionato dall'utente: «…»»), con le tre domande pronte del foglio o una domanda libera.
 
-«Traduci» e «Cosa significa?» usano le coppie di frasi dei frasari di Wikivoyage (CC BY-SA 4.0, in `ATTRIBUTION`): il testo selezionato è la frase nell'altra lingua, la risposta la frase del frasario. «Spiegami» e le domande libere usano i paragrafi delle guide, con la risposta presa dal testo. Un quarto delle righe sono rifiuti.
+«Traduci» e «Cosa significa?» usano le coppie di frasi dei frasari di Wikivoyage (CC BY-SA 4.0, in `ATTRIBUTION`): il testo selezionato è la frase nell'altra lingua, la risposta la frase del frasario. «Spiega» e le domande libere usano i paragrafi delle guide, con la risposta presa dal testo. Un quarto delle righe sono rifiuti.
 
 #### Domande senza risposta e prompts.chat
 

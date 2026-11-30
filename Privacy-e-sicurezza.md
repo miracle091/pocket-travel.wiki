@@ -134,7 +134,7 @@ Il testo selezionato o condiviso da un'altra app resta sul dispositivo con il mo
 
 ### Chiave e domande
 
-La chiave API personale è cifrata con Android Keystore e resta sul dispositivo. Le domande vanno direttamente al servizio scelto dall'utente.
+La chiave API personale è salvata sul dispositivo, cifrata con Android Keystore. La chiave e le domande vanno direttamente al servizio scelto dall'utente.
 
 Con la domanda partono i testi pertinenti delle guide scaricate. Se l'interruttore è spento, restano fuori le sezioni scritte per la nazionalità scelta, come i visti. Nota personale, dati vicini alla posizione, partenza e nazionalità partono solo con **Invia dati personali al servizio** acceso, spento all'inizio.
 
