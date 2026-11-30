@@ -21,7 +21,7 @@ This page collects the known limitations of the app, the data and publishing. Ea
 - The time remaining does not take traffic into account. It comes from BRouter's times, which consider road speed, slope and turns. See [[Time remaining and delay|Map#time-remaining-and-delay]].
 - Speed cameras, speed limits and limited traffic zones or low-emission zones are not reported. The road network does not contain this data, and a fixed notice points this out when cycling and driving. See [[Fixed notices|Map#persistent-notices]].
 - On the night of the daylight saving time change, the recommended departure time may be wrong by an hour. The calculations go through the device's time zone. See [[Arrival time and departure reminder|Map#arrival-time-and-departure-reminder]].
-- "Remind me when to leave" may arrive a few minutes late when the device is in Doze. The app does not declare the exact alarms permission, reserved for alarm clocks and calendars. See [[Arrival time and departure reminder|Map#arrival-time-and-departure-reminder]].
+- "Set a departure reminder" may arrive a few minutes late when the device is in Doze. The app does not declare the exact alarms permission, reserved for alarm clocks and calendars. See [[Arrival time and departure reminder|Map#arrival-time-and-departure-reminder]].
 
 ## Public transport
 

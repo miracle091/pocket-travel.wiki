@@ -242,7 +242,7 @@ Destination and navigation in progress are the same in both places. How the code
 The screen follows the model of navigation apps:
 
 - the map at full screen;
-- without a destination, the "Where to?" bar at the top;
+- without a destination, the "Search for a destination" bar at the top;
 - with a destination, a panel attached to the edge with start, arrival, the button to swap them and the travel mode;
 - at the bottom, a draggable panel with time and distance, **Start** and the turns of the route.
 
@@ -336,7 +336,7 @@ The check for a missing road network and the choice of the regions to join also 
 
 The road network is the content with roads and paths on which BRouter calculates the routes. It is made of segments in `.rd5` files, the BRouter format: 5×5-degree tiles with the network already ready for calculation.
 
-It is not in the normal download of a region, because it is heavy: Italy 840 MB. If it is missing, the screen downloads it with one tap and then calculates by itself. Users who turn on "Navigation routes" (first launch or Settings → How you travel) receives it with every region.
+It is not in the normal download of a region, because it is heavy: Italy 840 MB. If it is missing, the screen downloads it with one tap and then calculates by itself. Users who turn on "Navigation routes" (first launch or Settings → Travel modes) receive it with every region.
 
 In Content, the user chooses which travel modes the road network covers (see [[Data and packages|Data-and-packages]]): the full road network or the car-only road network. With the car-only network, on foot, by bike or in a wheelchair the Navigator says so and offers to download the full one. From the Navigator, "Download" for walking or biking always takes the full one.
 
@@ -394,7 +394,7 @@ Once the arrival time is chosen (today, or tomorrow if that time passed more tha
 
 The calculations go through the device's time zone. On the night of the daylight saving time change, a clock hour is therefore not necessarily a real hour.
 
-"Remind me when to leave" schedules a notification with `AlarmManager`. WorkManager is not suitable, because in Doze it can delay by minutes. The exact alarms permission is not declared: on Play it is reserved for alarm clocks and calendars. The reminder therefore uses `setAndAllowWhileIdle`, which in Doze can be late by a few minutes but is never skipped.
+"Set a departure reminder" schedules a notification with `AlarmManager`. WorkManager is not suitable, because in Doze it can delay by minutes. The exact alarms permission is not declared: on Play it is reserved for alarm clocks and calendars. The reminder therefore uses `setAndAllowWhileIdle`, which in Doze can be late by a few minutes but is never skipped.
 
 There is only one reminder at a time, saved in the preferences. After a device restart, a receiver schedules it again. If the time passed less than 30 minutes ago (device off at that moment), the notification appears immediately. The reminder is canceled with Start, on arrival and at every change of the route (start, destination, arrival time).
 

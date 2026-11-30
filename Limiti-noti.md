@@ -21,7 +21,7 @@ Questa pagina raccoglie i limiti noti dell'app, dei dati e della pubblicazione. 
 - Il tempo che manca non tiene conto del traffico. Viene dai tempi di BRouter, che considerano velocità della strada, pendenza e svolte. Vedi [[Tempo che manca e ritardo|Mappa#tempo-che-manca-e-ritardo]].
 - Autovelox, limiti di velocità e zone a traffico limitato o a basse emissioni non sono segnalati. La rete stradale non contiene questi dati, e un avviso fisso lo ricorda in bici e in auto. Vedi [[Avvisi fissi|Mappa#avvisi-fissi]].
 - La notte del cambio dell'ora legale l'orario di partenza consigliato può sbagliare di un'ora. I conti passano dal fuso orario del dispositivo. Vedi [[Orario di arrivo e avviso di partenza|Mappa#orario-di-arrivo-e-avviso-di-partenza]].
-- "Avvisami quando partire" può arrivare con qualche minuto di ritardo quando il dispositivo è in Doze. L'app non dichiara il permesso degli allarmi esatti, riservato a sveglie e calendari. Vedi [[Orario di arrivo e avviso di partenza|Mappa#orario-di-arrivo-e-avviso-di-partenza]].
+- "Imposta un promemoria di partenza" può arrivare con qualche minuto di ritardo quando il dispositivo è in Doze. L'app non dichiara il permesso degli allarmi esatti, riservato a sveglie e calendari. Vedi [[Orario di arrivo e avviso di partenza|Mappa#orario-di-arrivo-e-avviso-di-partenza]].
 
 ## Mezzi pubblici
 

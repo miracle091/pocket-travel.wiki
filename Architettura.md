@@ -373,7 +373,7 @@ Al tocco sulla notifica, `MainActivity` (`onNewIntent`) passa la richiesta alla 
 
 ### Preferenze e avviso di partenza
 
-Le preferenze del Navigatore stanno in `NavigationPreferences`, scritte dalle Impostazioni: "Spegni il GPS all'arrivo" e "Vibrazione a piedi". Lì sta anche la navigazione in corso (`ActiveNavigation`), salvata per riprenderla dopo una chiusura forzata. L'avviso di partenza ("Avvisami quando partire") è un `AlarmManager` con due receiver: uno per la notifica e uno che lo riprogramma dopo il riavvio. Il comportamento del Navigatore è descritto in [[Navigatore, nella pagina Mappa|Mappa#navigatore]].
+Le preferenze del Navigatore stanno in `NavigationPreferences`, scritte dalle Impostazioni: "Spegni il GPS all'arrivo" e "Vibrazione a piedi". Lì sta anche la navigazione in corso (`ActiveNavigation`), salvata per riprenderla dopo una chiusura forzata. L'avviso di partenza ("Imposta un promemoria di partenza") è un `AlarmManager` con due receiver: uno per la notifica e uno che lo riprogramma dopo il riavvio. Il comportamento del Navigatore è descritto in [[Navigatore, nella pagina Mappa|Mappa#navigatore]].
 
 ## Assistente IA: quando compare
 
@@ -427,7 +427,7 @@ Il primo avvio ha tre passi (`OnboardingStep`):
 
 Nel primo passo si va avanti solo con almeno un modo di spostarsi e una nazionalità. La nazionalità proposta viene dal paese delle impostazioni di sistema, perché `Locale.getDefault()` segue la lingua dell'app, che non ha paese. Le guide di tutte le nazioni si scaricano da sole all'ultimo passo.
 
-Le spiegazioni su assistente IA, Documenti e Fonti ufficiali sono un `ContextualHint` (`core:ui`). È un riquadro in cima alla schermata, solo la prima volta che si apre, con un flag "visto" nelle preferenze locali. "Rivedi tutorial" azzera i flag.
+Le spiegazioni su assistente IA, Documenti e Fonti ufficiali sono un `ContextualHint` (`core:ui`). È un riquadro in cima alla schermata, solo la prima volta che si apre, con un flag "visto" nelle preferenze locali. "Introduzione" in Altro azzera i flag.
 
 ## Alternative scartate
 

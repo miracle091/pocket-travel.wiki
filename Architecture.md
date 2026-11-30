@@ -373,7 +373,7 @@ On a tap on the notification, `MainActivity` (`onNewIntent`) passes the request 
 
 ### Preferences and departure reminder
 
-The Navigator's preferences live in `NavigationPreferences`, written by Settings: "Turn off GPS on arrival" and "Vibration when walking". The navigation in progress (`ActiveNavigation`) also lives there, saved to resume it after a forced close. The departure reminder ("Remind me when to leave") is an `AlarmManager` with two receivers: one for the notification and one that reschedules it after the restart. The Navigator's behavior is described in [[Navigator, in the Map page|Map#navigator]].
+The Navigator's preferences live in `NavigationPreferences`, written by Settings: "Turn off GPS on arrival" and "Vibration when walking". The navigation in progress (`ActiveNavigation`) also lives there, saved to resume it after a forced close. The departure reminder ("Set a departure reminder") is an `AlarmManager` with two receivers: one for the notification and one that reschedules it after the restart. The Navigator's behavior is described in [[Navigator, in the Map page|Map#navigator]].
 
 ## AI assistant: when it appears
 
@@ -427,7 +427,7 @@ The first launch has three steps (`OnboardingStep`):
 
 In the first step you can continue only with at least one travel mode and one nationality. The proposed nationality comes from the country of the system settings, because `Locale.getDefault()` follows the app's language, which has no country. The guides of all countries are downloaded automatically at the last step.
 
-The explanations about the AI assistant, Documents and Official sources are a `ContextualHint` (`core:ui`). It is a card at the top of the screen, only the first time it is opened, with a "seen" flag in the local preferences. "Replay the tutorial" resets the flags.
+The explanations about the AI assistant, Documents and Official sources are a `ContextualHint` (`core:ui`). It is a card at the top of the screen, only the first time it is opened, with a "seen" flag in the local preferences. "Introduction" in More resets the flags.
 
 ## Rejected alternatives
 

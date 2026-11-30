@@ -65,9 +65,9 @@ The card at the top of the country guide and of each city guide shows the curren
 
 ### Which place
 
-In the country guide the weather is that of the location ("Near you") if the device is in the region. The location counts if it is less than 3 hours old and if there are points of interest of the region within about 5 km. Only the location rounded to 0.1 degrees, about 10 km, goes to Open-Meteo. Otherwise the weather is that of the capital, even when it is not the most populous city (Valletta in Malta). Without a capital, the most populous city applies.
+In the country guide the weather is that of the location ("Nearby") if the device is in the region. The location counts if it is less than 3 hours old and if there are points of interest of the region within about 5 km. Only the location rounded to 0.1 degrees, about 10 km, goes to Open-Meteo. Otherwise the weather is that of the capital, even when it is not the most populous city (Valletta in Malta). Without a capital, the most populous city applies.
 
-"Near you" has one cache entry per rounded location, not per region. This way, offline, it does not show the forecast of the place where the user was the day before in the same region.
+"Nearby" has one cache entry per rounded location, not per region. This way, offline, it does not show the forecast of the place where the user was the day before in the same region.
 
 ### City coordinates
 
@@ -141,7 +141,7 @@ A country without a single emergency number has, in place of the numbers, the se
 
 ### Embassies and consulates
 
-Below the numbers, the "Your country's embassies & consulates" part lists the missions of the nationality chosen in the app. It appears only with a nationality different from the region's country. Each row has type, name and address, and the buttons to call, open the website and write an email, when available. Without missions in the data, the part says so and points to the foreign ministry website.
+Below the numbers, the "Embassies and consulates" part lists the missions of the nationality chosen in the app. It appears only with a nationality different from the region's country. Each row has type, name and address, and the buttons to call, open the website and write an email, when available. Without missions in the data, the part says so and points to the foreign ministry website.
 
 The missions come from the OSM points of interest of the region and from the `diplomatic_missions` table of the guides, taken from Wikidata (see [[Embassies and consulates from Wikidata|Data-and-packages#embassies--consulates-from-wikidata]]). The table enters the app's database with the guides import (Room schema 18, migration from 17 to 18, which creates the empty table). An older app ignores it.
 
@@ -149,7 +149,7 @@ The missions come from the OSM points of interest of the region and from the `di
 
 A mission already present on OSM (same phone, or a similar name of the same type) is not repeated, and completes the point with missing type and contacts. A consulate "of Italy" is not merged with the embassy "of Italy". The list is sorted by type (embassies, consulates-general, consulates), then puts the missions in a city of the region first, then sorts by name.
 
-With the last known location, up to 3 missions within 100 km are at the top, with the distance ("Near you"). Then come the others ("Elsewhere in the country"). Beyond 100 km a mission is not "near", and the card shows only the list.
+With the last known location, up to 3 missions within 100 km are at the top, with the distance ("Nearby"). Then come the others ("Elsewhere in the country"). Beyond 100 km a mission is not "near", and the card shows only the list.
 
 The website can be edited by anyone on Wikidata, so it is opened only if it is an `http` or `https` address; without a scheme, `https` is assumed. The missions also appear in the preview of a country that is not downloaded, which takes the country from the catalog.
 

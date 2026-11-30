@@ -65,9 +65,9 @@ Il riquadro in cima alla guida della nazione e di ogni città mostra il tempo di
 
 ### Quale luogo
 
-Nella guida della nazione il meteo è quello della posizione ("Vicino a te") se il dispositivo è nella regione. La posizione conta se ha meno di 3 ore e se ci sono punti di interesse della regione entro circa 5 km. A Open-Meteo va solo la posizione arrotondata a 0,1 gradi, circa 10 km. Altrimenti il meteo è quello della capitale, anche quando non è la città più popolosa (La Valletta a Malta). Senza capitale vale la città più popolosa.
+Nella guida della nazione il meteo è quello della posizione ("Nelle vicinanze") se il dispositivo è nella regione. La posizione conta se ha meno di 3 ore e se ci sono punti di interesse della regione entro circa 5 km. A Open-Meteo va solo la posizione arrotondata a 0,1 gradi, circa 10 km. Altrimenti il meteo è quello della capitale, anche quando non è la città più popolosa (La Valletta a Malta). Senza capitale vale la città più popolosa.
 
-"Vicino a te" ha una voce della cache per posizione arrotondata, non per regione. Così, senza rete, non mostra le previsioni del posto in cui si era il giorno prima nella stessa regione.
+"Nelle vicinanze" ha una voce della cache per posizione arrotondata, non per regione. Così, senza rete, non mostra le previsioni del posto in cui si era il giorno prima nella stessa regione.
 
 ### Coordinate delle città
 
@@ -141,7 +141,7 @@ Una nazione senza un numero di emergenza unico ha al posto dei numeri la frase "
 
 ### Ambasciate e consolati
 
-Sotto i numeri, la parte «Ambasciate e consolati del tuo paese» elenca le rappresentanze della nazionalità scelta nell'app. Compare solo con una nazionalità diversa dalla nazione della regione. Ogni riga ha tipo, nome e indirizzo, e i pulsanti per chiamare, aprire il sito e scrivere una email, quando ci sono. Senza rappresentanze nei dati la parte lo dice e rimanda al sito del ministero degli esteri.
+Sotto i numeri, la parte «Ambasciate e consolati» elenca le rappresentanze della nazionalità scelta nell'app. Compare solo con una nazionalità diversa dalla nazione della regione. Ogni riga ha tipo, nome e indirizzo, e i pulsanti per chiamare, aprire il sito e scrivere una email, quando ci sono. Senza rappresentanze nei dati la parte lo dice e rimanda al sito del ministero degli esteri.
 
 Le rappresentanze vengono dai punti di interesse OSM della regione e dalla tabella `diplomatic_missions` delle guide, presa da Wikidata (vedi [[Ambasciate e consolati da Wikidata|Dati-e-pacchetti#ambasciate-e-consolati-da-wikidata]]). La tabella entra nel database dell'app con l'importazione delle guide (schema Room 18, migrazione da 17 a 18 che crea la tabella vuota). Un'app più vecchia la ignora.
 
@@ -149,7 +149,7 @@ Le rappresentanze vengono dai punti di interesse OSM della regione e dalla tabel
 
 Una missione già presente su OSM (stesso telefono, o nome simile dello stesso tipo) non si ripete, e completa il punto con tipo e recapiti mancanti. Un consolato "d'Italia" non si fonde con l'ambasciata "d'Italia". L'elenco va per tipo (ambasciate, consolati generali, consolati), poi mette prima le rappresentanze in una città della regione, poi segue il nome.
 
-Con l'ultima posizione nota, in cima ci sono fino a 3 rappresentanze entro 100 km, con la distanza ("Vicino a te"). Poi vengono le altre ("Nel resto della nazione"). Oltre 100 km una rappresentanza non è "vicina", e il riquadro mostra solo l'elenco.
+Con l'ultima posizione nota, in cima ci sono fino a 3 rappresentanze entro 100 km, con la distanza ("Nelle vicinanze"). Poi vengono le altre ("Nel resto della nazione"). Oltre 100 km una rappresentanza non è "vicina", e il riquadro mostra solo l'elenco.
 
 Il sito è modificabile da chiunque su Wikidata, quindi si apre solo se è un indirizzo `http` o `https`; senza schema si assume `https`. Le rappresentanze compaiono anche nell'anteprima di una nazione non scaricata, che prende la nazione dal catalogo.
 

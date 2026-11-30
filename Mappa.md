@@ -242,7 +242,7 @@ Destinazione e navigazione in corso sono le stesse nei due posti. Come lo ottien
 La schermata segue il modello delle app di navigazione:
 
 - la mappa a tutto schermo;
-- senza destinazione, in alto la barra "Dove vuoi andare?";
+- senza destinazione, in alto la barra "Cerca una destinazione";
 - con la destinazione, un pannello agganciato al bordo con partenza, arrivo, il pulsante per scambiarli e il modo;
 - in basso, un pannello trascinabile con tempo e distanza, **Avvia** e le svolte del percorso.
 
@@ -336,7 +336,7 @@ Il controllo della rete stradale mancante e la scelta delle regioni da unire gua
 
 La rete stradale è il contenuto con strade e sentieri su cui BRouter calcola i percorsi. È fatta di segmenti in file `.rd5`, il formato di BRouter: tile di 5×5 gradi con la rete già pronta per il calcolo.
 
-Non è nel download normale di una regione, perché pesa molto: l'Italia 840 MB. Se manca, la schermata la scarica con un tocco e poi calcola da sola. Chi attiva "Percorsi di navigazione" (primo avvio o Impostazioni → Come ti sposti) la riceve con ogni regione.
+Non è nel download normale di una regione, perché pesa molto: l'Italia 840 MB. Se manca, la schermata la scarica con un tocco e poi calcola da sola. Chi attiva "Percorsi di navigazione" (primo avvio o Impostazioni → Modi di spostarsi) la riceve con ogni regione.
 
 Nei Contenuti si sceglie per quali modi è la rete stradale (vedi [[Dati e pacchetti|Dati-e-pacchetti]]): la rete stradale completa o la rete stradale solo auto. Con la rete solo auto, a piedi, in bici o in sedia a rotelle il Navigatore lo dice e propone di scaricare quella completa. Dal Navigatore, "Scarica" a piedi o in bici prende sempre quella completa.
 
@@ -394,7 +394,7 @@ Scelta l'ora di arrivo (oggi, o domani se quell'ora è passata da più di un'ora
 
 I conti passano dal fuso orario del dispositivo. La notte del cambio dell'ora legale un'ora d'orologio non vale quindi per forza un'ora vera.
 
-"Avvisami quando partire" programma una notifica con `AlarmManager`. WorkManager non va bene, perché in Doze può ritardare di minuti. Il permesso degli allarmi esatti non è dichiarato: su Play è riservato a sveglie e calendari. L'avviso usa quindi `setAndAllowWhileIdle`, che in Doze può tardare di qualche minuto ma non salta.
+"Imposta un promemoria di partenza" programma una notifica con `AlarmManager`. WorkManager non va bene, perché in Doze può ritardare di minuti. Il permesso degli allarmi esatti non è dichiarato: su Play è riservato a sveglie e calendari. L'avviso usa quindi `setAndAllowWhileIdle`, che in Doze può tardare di qualche minuto ma non salta.
 
 C'è un solo avviso alla volta, salvato nelle preferenze. Dopo un riavvio del dispositivo un receiver lo riprogramma. Se l'ora è passata da meno di 30 minuti (dispositivo spento in quel momento), la notifica compare subito. L'avviso si annulla con Avvia, all'arrivo e a ogni cambio del percorso (partenza, destinazione, ora di arrivo).
 

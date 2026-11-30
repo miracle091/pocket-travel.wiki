@@ -122,7 +122,7 @@ Shortened Google, Apple and Mapy links in the Navigator are read online only aft
 
 With the permission already granted, the last location known to the device is also used to suggest the nearby public transport networks. It is also used to put embassies and consulates within 100 km at the top. It does not turn on the GPS. The country is derived from the borders already in the app, without external services.
 
-The location does not leave the device, with a single deliberate exception. For the "Near you" weather, Open-Meteo receives only the location rounded to about 10 km, never the exact location. Open-Meteo requires no key or account.
+The location does not leave the device, with a single deliberate exception. For the "Nearby" weather, Open-Meteo receives only the location rounded to about 10 km, never the exact location. Open-Meteo requires no key or account.
 
 ## Widgets and text from other apps
 

@@ -62,7 +62,7 @@ Check of Oct 2, 2026: with text at 200% the Navigator (search, planner, route sh
 
 ## In a wheelchair
 
-The "In a wheelchair" checkbox is chosen at first launch or in Settings → How you travel. It applies to every travel mode, not only walking.
+The "In a wheelchair" checkbox is chosen at first launch or in Settings → Travel modes. It applies to every travel mode, not only walking.
 
 ### Map and filters
 

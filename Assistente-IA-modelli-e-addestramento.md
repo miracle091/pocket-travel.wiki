@@ -179,9 +179,9 @@ Un segno non chiuso, "2 * 3" e `snake_case` restano come sono. Restano come sono
 
 ## Strumenti delle build di debug
 
-### Task manager
+### Diagnostica dei modelli
 
-Nelle build di debug il menu ⋯ (Altre azioni) della scheda IA apre un task manager dei modelli. Mostra:
+Nelle build di debug il menu ⋯ (Altre azioni) della scheda IA apre la diagnostica dei modelli. Mostra:
 
 - spazio dei modelli e spazio libero;
 - memoria del processo (PSS totale e nativa, heap nativo; "Non disponibile" quando Android restituisce 0, come per la memoria nativa su Android 17);
@@ -210,7 +210,7 @@ llama.cpp è compilato in più varianti, una per famiglia di CPU (`libggml-cpu-*
 
 Per questo, sulle CPU con vettori SVE a 128 bit e senza SME, l'init nativo prova prima `android_armv8.6_1`, poi `android_armv8.2_2` e `android_armv8.2_1`. Se la CPU le rifiuta tutte, la scelta resta a ggml. Con SME o vettori più lunghi l'app non interviene. Sul Pixel 8, con prompt di 300–500 token, la lettura del prompt passa da circa 80 a 122 token/s e la generazione da circa 15 a 21 token/s.
 
-Nelle build di debug il task manager ha la sezione **Variante CPU di llama.cpp**, per confrontare le varianti su un dispositivo senza adb. Mostra le estensioni della CPU (SVE2, SME, lunghezza dei vettori SVE) e la variante caricata, letta dalle librerie mappate nel processo ("automatica" quando non è forzata). Permette di scegliere fra le varianti dell'APK per il prossimo avvio, con "Riavvia ora". La scelta (`CpuBackendOverride`) arriva all'init nativo, che carica la variante con `ggml_backend_load`. Una variante che la CPU non supporta viene rifiutata, e si torna a quella automatica. Le build di release ignorano la scelta. Nel file esportato la variante è nella riga `cpu_backend` (procedura di confronto in `docs/GUIDA.md`, «Misurare l'assistente su un dispositivo fisico, senza adb»).
+Nelle build di debug la diagnostica dei modelli ha la sezione **Variante CPU di llama.cpp**, per confrontare le varianti su un dispositivo senza adb. Mostra le estensioni della CPU (SVE2, SME, lunghezza dei vettori SVE) e la variante caricata, letta dalle librerie mappate nel processo ("automatica" quando non è forzata). Permette di scegliere fra le varianti dell'APK per il prossimo avvio, con "Riavvia ora". La scelta (`CpuBackendOverride`) arriva all'init nativo, che carica la variante con `ggml_backend_load`. Una variante che la CPU non supporta viene rifiutata, e si torna a quella automatica. Le build di release ignorano la scelta. Nel file esportato la variante è nella riga `cpu_backend` (procedura di confronto in `docs/GUIDA.md`, «Misurare l'assistente su un dispositivo fisico, senza adb»).
 
 ## Decodifica speculativa ngram
 

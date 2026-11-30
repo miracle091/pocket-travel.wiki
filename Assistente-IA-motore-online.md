@@ -206,7 +206,7 @@ Con un modello scelto, o finiti tutti, il messaggio "La quota giornaliera di …
 
 Alle richieste al modello di Automatico l'app aggiunge `chat_template_kwargs: {"enable_thinking": false}` (`OnlineTerms.withoutThinking`, `OnlineModelCatalog.withoutThinking`). Senza, Qwen 3.8 e Gemma 4 ragionano prima di rispondere, con 100–460 token per una frase di circa 30. `reasoning_effort` non serve: Qwen rifiuta "none" e Gemma lo ignora.
 
-Nella prova del 19 nov 2026, senza ragionamento, la prima parola arriva in 0,3–0,5 s invece di 2–4 s con Qwen, e in 0,7–4 s invece di 6–17 s con Gemma. Su 10 domande difficili (orari, fusi orari, misure, regole dei bagagli), senza ragionamento Qwen ne sbaglia 4 e Gemma 2; con il ragionamento nessuno. Con il ragionamento Gemma però risponde in 13–33 s. Per questo Più capace e Altro modello ragionano.
+Nella prova del 19 nov 2026, senza ragionamento, la prima parola arriva in 0,3–0,5 s invece di 2–4 s con Qwen, e in 0,7–4 s invece di 6–17 s con Gemma. Su 10 domande difficili (orari, fusi orari, misure, regole dei bagagli), senza ragionamento Qwen ne sbaglia 4 e Gemma 2; con il ragionamento nessuno. Con il ragionamento Gemma però risponde in 13–33 s. Per questo Più accurato e Altro modello ragionano.
 
 ### Modelli proposti
 

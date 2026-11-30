@@ -122,7 +122,7 @@ I link abbreviati di Google, Apple e Mapy nel Navigatore si leggono con la rete 
 
 Con il permesso già dato, l'ultima posizione nota al dispositivo serve anche a proporre le reti dei mezzi pubblici vicine. Serve anche a mettere in cima ambasciate e consolati entro 100 km. Non accende il GPS. Il paese si ricava dai confini già nell'app, senza servizi esterni.
 
-La posizione non esce dal dispositivo, con una sola eccezione voluta. Per il meteo "Vicino a te" a Open-Meteo arriva solo la posizione arrotondata a circa 10 km, mai la posizione esatta. Open-Meteo non richiede chiave né account.
+La posizione non esce dal dispositivo, con una sola eccezione voluta. Per il meteo "Nelle vicinanze" a Open-Meteo arriva solo la posizione arrotondata a circa 10 km, mai la posizione esatta. Open-Meteo non richiede chiave né account.
 
 ## Widget e testo da altre app
 

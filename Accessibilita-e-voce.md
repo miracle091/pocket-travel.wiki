@@ -62,7 +62,7 @@ Verifica del 2 ott 2026: con il testo al 200% il Navigatore (ricerca, pianificat
 
 ## In sedia a rotelle
 
-La casella "In sedia a rotelle" si sceglie al primo avvio o in Impostazioni → Come ti sposti. Vale in ogni modo di spostarsi, non solo a piedi.
+La casella "In sedia a rotelle" si sceglie al primo avvio o in Impostazioni → Modi di spostarsi. Vale in ogni modo di spostarsi, non solo a piedi.
 
 ### Mappa e filtri
 

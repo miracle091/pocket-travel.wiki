@@ -179,9 +179,9 @@ An unclosed mark, "2 * 3" and `snake_case` stay as they are. Images `![...](...)
 
 ## Debug build tools
 
-### Task manager
+### Model diagnostics
 
-In debug builds the ⋯ menu (More actions) of the AI tab opens a model task manager. It shows:
+In debug builds the ⋯ menu (More actions) of the AI tab opens the model diagnostics. It shows:
 
 - model space and free space;
 - process memory (total and native PSS, native heap; "Not available" when Android returns 0, as for native memory on Android 17);
@@ -210,7 +210,7 @@ llama.cpp is compiled in several variants, one per CPU family (`libggml-cpu-*.so
 
 For this reason, on CPUs with 128-bit SVE vectors and without SME, the native init tries `android_armv8.6_1` first, then `android_armv8.2_2` and `android_armv8.2_1`. If the CPU rejects them all, the choice is left to ggml. With SME or longer vectors the app does not intervene. On the Pixel 8, with prompts of 300–500 tokens, prompt reading goes from about 80 to 122 tokens/s and generation from about 15 to 21 tokens/s.
 
-In debug builds the task manager has the **llama.cpp CPU variant** section, to compare variants on a device without adb. It shows the CPU extensions (SVE2, SME, SVE vector length) and the loaded variant, read from the libraries mapped into the process ("Automatic" when it is not forced). It allows choosing among the APK's variants for the next start, with "Restart now". The choice (`CpuBackendOverride`) reaches the native init, which loads the variant with `ggml_backend_load`. A variant the CPU does not support is rejected, and the automatic one is used again. Release builds ignore the choice. In the exported file the variant is on the `cpu_backend` line (comparison procedure in the developer guide `docs/GUIDA.md` (Italian), section «Misurare l'assistente su un dispositivo fisico, senza adb»).
+In debug builds the model diagnostics has the **llama.cpp CPU variant** section, to compare variants on a device without adb. It shows the CPU extensions (SVE2, SME, SVE vector length) and the loaded variant, read from the libraries mapped into the process ("Automatic" when it is not forced). It allows choosing among the APK's variants for the next start, with "Restart now". The choice (`CpuBackendOverride`) reaches the native init, which loads the variant with `ggml_backend_load`. A variant the CPU does not support is rejected, and the automatic one is used again. Release builds ignore the choice. In the exported file the variant is on the `cpu_backend` line (comparison procedure in the developer guide `docs/GUIDA.md` (Italian), section «Misurare l'assistente su un dispositivo fisico, senza adb»).
 
 ## Ngram speculative decoding
 

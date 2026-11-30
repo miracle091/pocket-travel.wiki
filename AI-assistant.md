@@ -49,7 +49,7 @@ Users who have configured nothing do not see an empty tab. The summary at first 
 
 ### Engine selector and menu
 
-The AI tab keeps the engine selector and the ⋯ menu (More actions). The menu has the deletion of the model or of the key and "New conversation". In debug builds it also has speed measurement, model comparison and the task manager (see [[Models and training|AI-assistant-models-and-training]], "Debug build tools").
+The AI tab keeps the engine selector and the ⋯ menu (More actions). The menu has the deletion of the model or of the key and "New conversation". In debug builds it also has speed measurement, model comparison and the model diagnostics (see [[Models and training|AI-assistant-models-and-training]], "Debug build tools").
 
 Two intermediate cases have a dedicated card:
 

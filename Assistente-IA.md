@@ -49,7 +49,7 @@ Chi non ha configurato nulla non vede una scheda vuota. Il riepilogo del primo a
 
 ### Selettore del motore e menu
 
-Nella scheda IA restano il selettore del motore e il menu ⋯ (Altre azioni). Il menu ha l'eliminazione del modello o della chiave e «Nuova conversazione». Nelle build di debug ha anche misura della velocità, confronto dei modelli e task manager (vedi [[Modelli e addestramento|Assistente-IA-modelli-e-addestramento]], «Strumenti delle build di debug»).
+Nella scheda IA restano il selettore del motore e il menu ⋯ (Altre azioni). Il menu ha l'eliminazione del modello o della chiave e «Nuova conversazione». Nelle build di debug ha anche misura della velocità, confronto e diagnostica dei modelli (vedi [[Modelli e addestramento|Assistente-IA-modelli-e-addestramento]], «Strumenti delle build di debug»).
 
 Due casi intermedi hanno un riquadro apposito:
 

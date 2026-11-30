@@ -206,7 +206,7 @@ With a chosen model, or when all are exhausted, the message "The daily quota for
 
 The app adds `chat_template_kwargs: {"enable_thinking": false}` to requests to the Automatic model (`OnlineTerms.withoutThinking`, `OnlineModelCatalog.withoutThinking`). Without it, Qwen 3.8 and Gemma 4 reason before answering, with 100–460 tokens for a sentence of about 30. `reasoning_effort` is not needed: Qwen rejects "none" and Gemma ignores it.
 
-In the test of Nov 19, 2026, without reasoning, the first word arrives in 0.3–0.5 s instead of 2–4 s with Qwen, and in 0.7–4 s instead of 6–17 s with Gemma. On 10 hard questions (timetables, time zones, units of measurement, luggage rules), without reasoning Qwen gets 4 wrong and Gemma 2; with reasoning none. With reasoning, however, Gemma answers in 13–33 s. For this reason More capable and Other model reason.
+In the test of Nov 19, 2026, without reasoning, the first word arrives in 0.3–0.5 s instead of 2–4 s with Qwen, and in 0.7–4 s instead of 6–17 s with Gemma. On 10 hard questions (timetables, time zones, units of measurement, luggage rules), without reasoning Qwen gets 4 wrong and Gemma 2; with reasoning none. With reasoning, however, Gemma answers in 13–33 s. For this reason More accurate and Other model reason.
 
 ### Proposed models
 
