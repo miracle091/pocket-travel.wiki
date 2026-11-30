@@ -278,9 +278,16 @@ Nel campo della destinazione e delle tappe si possono scrivere:
 - link di OpenStreetMap (`mlat`/`mlon`, `#map=zoom/lat/lon`) e i loro link brevi (`osm.org/go/…`), che contengono già le coordinate;
 - link di Apple Maps (`ll`, `q`, `coordinate`, `sll`, e di un percorso l'arrivo da `daddr`), Waze (`ll`, `q` e i link `waze.com/ul/h…`), Organic Maps e CoMaps (`omaps.app/…`, `ge0://…`), OsmAnd, HERE WeGo, Mapy e Magic Earth.
 
-Questi testi danno subito la sola riga «Coordinate», senza la ricerca per nome (`readPlace` in `PlaceReader.kt`). Fanno eccezione i link con un testo da cercare, come quelli di Apple Maps (`q`), Waze (`q`), HERE WeGo (`/search/…`, `/discover/…`) e Mapy (`q`): la destinazione è quel nome e parte la ricerca, non il centro della vista del link, tranne quando il testo è già una coppia di coordinate. Il punto va alla regione installata il cui riquadro lo contiene, altrimenti a quella aperta.
+Questi testi danno subito la sola riga «Coordinate», senza la ricerca per nome (`readPlace` in `PlaceReader.kt`). Fanno eccezione i link con un testo da cercare, come quelli di Google Maps senza coordinate (`q`, `query`, il nome da `/place/` o `/search/`), Waze (`q`), HERE WeGo (`/search/…`, `/discover/…`) e Mapy (`q`): la destinazione è quel nome e parte la ricerca, non il centro della vista del link, tranne quando il testo è già una coppia di coordinate. Il punto va alla regione installata il cui riquadro lo contiene, altrimenti a quella aperta.
 
-I link abbreviati che contengono solo un codice (`goo.gl`, `maps.app.goo.gl`, `maps.apple/p/…`, `share.here.com/p/…`, `mapy.cz/s/…`) senza rete non si leggono, e l'app chiede di incollare il link completo. Nemmeno i Plus Code corti, senza le prime quattro cifre, si leggono.
+I link abbreviati di Google (`goo.gl`, `maps.app.goo.gl`), Apple (`maps.apple/p/…`) e Mapy (`mapy.com/s/…`, `mapy.cz/s/…`) contengono solo un codice e si leggono con la rete, dopo il consenso (`ShortLinkExpander.kt`):
+
+- al primo link una finestra dice quale servizio si contatta; «Consenti» vale per i tre servizi e si cambia con «Link abbreviati» in Altro → Impostazioni, «Non ora» vale finché la ricerca resta aperta;
+- la richiesta parte solo con la ricerca a schermo, e si annulla se il testo cambia. Contiene solo il codice del link e lo User-Agent dell'app, senza cookie. Le richieste sono al più 5, in 10 secondi al massimo, solo in HTTPS e verso i domini del servizio;
+- il posto si prende dall'indirizzo del redirect; solo di Apple si legge la pagina, che ha il punto nei meta tag. Le pagine di Google non si aprono, perché il loro centro può essere la posizione di chi chiede;
+- un link incollato dà la riga «Coordinate», uno condiviso apre l'anteprima; uno scritto a mano si legge solo con il tasto Cerca della tastiera, così non parte un codice a metà. Se porta solo un nome, parte la ricerca di quel nome.
+
+Senza consenso o senza rete l'app chiede di incollare il link completo. I link `share.here.com/p/…` di HERE WeGo si leggono senza rete quando contengono le coordinate; quelli con il solo id del posto non si leggono. Nemmeno i Plus Code corti, senza le prime quattro cifre, si leggono.
 
 #### Da altre app
 

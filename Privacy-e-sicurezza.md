@@ -114,6 +114,10 @@ Le allerte in corso vengono da GDACS, USGS, Meteoalarm, dai centri tsunami del N
 
 La guida inglese chiede alla GOV.UK Content API solo la data dei consigli di viaggio della nazione della regione.
 
+### Link di mappe abbreviati
+
+I link abbreviati di Google, Apple e Mapy nel Navigatore si leggono con la rete solo dopo il consenso, spento all'inizio (Altro → Impostazioni → Link abbreviati). Il servizio riceve il link senza parametri, il nome dell'app con l'indirizzo del progetto (User-Agent) e l'indirizzo IP, mai la posizione del dispositivo o cookie. Nessuna richiesta parte in background. Vedi [[Coordinate e link|Mappa#coordinate-e-link]].
+
 ### Ultima posizione nota
 
 Con il permesso già dato, l'ultima posizione nota al dispositivo serve anche a proporre le reti dei mezzi pubblici vicine. Serve anche a mettere in cima ambasciate e consolati entro 100 km. Non accende il GPS. Il paese si ricava dai confini già nell'app, senza servizi esterni.

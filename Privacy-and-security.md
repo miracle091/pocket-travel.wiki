@@ -114,6 +114,10 @@ Active alerts come from GDACS, USGS, Meteoalarm, the NOAA tsunami centers and na
 
 The English guide asks the GOV.UK Content API only for the date of the travel advice of the region's country.
 
+### Shortened map links
+
+Shortened Google, Apple and Mapy links in the Navigator are read online only after consent, off at first (More → Settings → Shortened links). The service receives the link without its parameters, the app name with the project address (User-Agent) and the IP address, never the device's location or cookies. No request starts in the background. See [[Coordinates and links|Map#coordinates-and-links]].
+
 ### Last known location
 
 With the permission already granted, the last location known to the device is also used to suggest the nearby public transport networks. It is also used to put embassies and consulates within 100 km at the top. It does not turn on the GPS. The country is derived from the borders already in the app, without external services.

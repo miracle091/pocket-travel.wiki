@@ -278,9 +278,16 @@ In the destination and waypoint fields, the following can be typed:
 - OpenStreetMap links (`mlat`/`mlon`, `#map=zoom/lat/lon`) and their short links (`osm.org/go/…`), which already contain the coordinates;
 - Apple Maps links (`ll`, `q`, `coordinate`, `sll`, and for a route the arrival from `daddr`), Waze (`ll`, `q` and `waze.com/ul/h…` links), Organic Maps and CoMaps (`omaps.app/…`, `ge0://…`), OsmAnd, HERE WeGo, Mapy and Magic Earth.
 
-These texts immediately give the single "Coordinates" row, without the search by name (`readPlace` in `PlaceReader.kt`). The exception is links with a text to search, such as those of Apple Maps (`q`), Waze (`q`), HERE WeGo (`/search/…`, `/discover/…`) and Mapy (`q`): the destination is that name and the search starts, not the center of the link's view, unless the text is already a pair of coordinates. The point goes to the installed region whose bounding box contains it, otherwise to the open one.
+These texts immediately give the single "Coordinates" row, without the search by name (`readPlace` in `PlaceReader.kt`). The exception is links with a text to search, such as those of Google Maps without coordinates (`q`, `query`, the name from `/place/` or `/search/`), Waze (`q`), HERE WeGo (`/search/…`, `/discover/…`) and Mapy (`q`): the destination is that name and the search starts, not the center of the link's view, unless the text is already a pair of coordinates. The point goes to the installed region whose bounding box contains it, otherwise to the open one.
 
-Shortened links that hold only a code (`goo.gl`, `maps.app.goo.gl`, `maps.apple/p/…`, `share.here.com/p/…`, `mapy.cz/s/…`) cannot be read offline, and the app asks to paste the full link. Short Plus Codes, without the first four digits, are not read either.
+Shortened links of Google (`goo.gl`, `maps.app.goo.gl`), Apple (`maps.apple/p/…`) and Mapy (`mapy.com/s/…`, `mapy.cz/s/…`) hold only a code and are read online, after consent (`ShortLinkExpander.kt`):
+
+- at the first link a dialog says which service is contacted; "Allow" applies to the three services and can be changed with "Shortened links" in More → Settings, "Not now" lasts while the search stays open;
+- the request starts only with the search on screen, and is canceled if the text changes. It holds only the code of the link and the app's User-Agent, without cookies. There are at most 5 requests, within 10 seconds, only over HTTPS and to the service's domains;
+- the place comes from the redirect address; only Apple's page is read, because it has the point in its meta tags. Google's pages are not opened, because their center can be the position of whoever asks;
+- a pasted link gives the "Coordinates" row, a shared one opens the preview; one typed by hand is read only with the Search key of the keyboard, so no partial code is sent. If it leads only to a name, the search for that name starts.
+
+Without consent or a network the app asks to paste the full link. HERE WeGo links (`share.here.com/p/…`) are read offline when they hold the coordinates; those with only the place id are not read. Short Plus Codes, without the first four digits, are not read either.
 
 #### From other apps
 
