@@ -105,13 +105,13 @@ The sources write only in English, but with fixed patterns: "Yellow Wind Warning
 
 It then rewrites them in its own language, with the country names from Android: "Yellow wind warning", "Magnitude 5.1 earthquake", "52 km west-northwest of Malfa, Italy". Names of places, cyclones and volcanoes stay as they are. A text that follows no known pattern stays original.
 
-National services have English names of the form "<hazard> <type>" ("Winter Storm Warning", "Heavy rain emergency warning"). The app turns them into titles in its language (`NationalEventWording.kt`). For ECCC, the English text of the source stays under the title.
+National services have English names of the form "<hazard> <type>" ("Winter Storm Warning", "Heavy rain emergency warning"). The app turns them into titles in its language (`NationalEventWording.kt`). For ECCC, the English text of the source stays under the title. The same applies to the original Meteoalarm title, as its terms require.
 
 ### Alert notifications
 
 "Alert notifications" is in More → Settings and is off by default. When on, it runs the same check as the card about every hour, even with the app closed, only with a connection. It notifies only orange and red alerts and tsunamis.
 
-Each installed region gets at most one notification per check: the region name as the title, the first new alert and the number of the others ("+2"). An alert is notified only once; if it affects several regions, the notification goes to the first. The ids of alerts already notified are kept for 7 days. The title is in the app's language, as in the card.
+Each installed region gets at most one notification per check: the region name as the title, the first new alert and the number of the others ("+2"). An alert is notified only once; if it affects several regions, the notification goes to the first. The ids of alerts already notified are kept for 7 days. The title is in the app's language, as in the card. Expanding the notification also shows the original Meteoalarm title.
 
 Tapping the notification opens the region's guide, where the "Active alerts" card is. The notifications use the "Alerts" channel, with high importance. Without the notification permission, nothing appears. What the sources of these requests see is in [[Alerts without location|Privacy-and-security#alerts-without-location]].
 

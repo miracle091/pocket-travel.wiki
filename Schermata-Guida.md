@@ -105,13 +105,13 @@ Le fonti scrivono solo in inglese, ma con schemi fissi: "Yellow Wind Warning iss
 
 Poi li riscrive nella sua lingua, con i nomi delle nazioni di Android: "Allerta gialla per vento", "Terremoto di magnitudo 5,1", "52 km a ovest-nordovest di Malfa, Italia". Nomi di luoghi, cicloni e vulcani restano come sono. Un testo che non segue nessuno schema noto resta originale.
 
-I servizi nazionali hanno nomi inglesi della forma "<pericolo> <tipo>" ("Winter Storm Warning", "Heavy rain emergency warning"). L'app li trasforma in titoli nella sua lingua (`NationalEventWording.kt`). Per ECCC il testo inglese della fonte resta sotto il titolo.
+I servizi nazionali hanno nomi inglesi della forma "<pericolo> <tipo>" ("Winter Storm Warning", "Heavy rain emergency warning"). L'app li trasforma in titoli nella sua lingua (`NationalEventWording.kt`). Per ECCC il testo inglese della fonte resta sotto il titolo. Lo stesso vale per il titolo originale di Meteoalarm, come chiedono i suoi termini.
 
 ### Notifiche delle allerte
 
 «Notifiche delle allerte» sta in Altro → Impostazioni ed è spento di fabbrica. Acceso, fa girare lo stesso controllo del riquadro circa ogni ora, anche ad app chiusa, solo con la rete. Notifica solo le allerte arancioni e rosse e gli tsunami.
 
-Ogni regione installata riceve al più una notifica per controllo: il nome della regione come titolo, la prima allerta nuova e il numero delle altre ("+2"). Un'allerta si notifica una volta sola; se tocca più regioni, la notifica va alla prima. Gli id delle allerte già notificate restano 7 giorni. Il titolo è nella lingua dell'app, come nel riquadro.
+Ogni regione installata riceve al più una notifica per controllo: il nome della regione come titolo, la prima allerta nuova e il numero delle altre ("+2"). Un'allerta si notifica una volta sola; se tocca più regioni, la notifica va alla prima. Gli id delle allerte già notificate restano 7 giorni. Il titolo è nella lingua dell'app, come nel riquadro. Espandendo la notifica si legge anche il titolo originale di Meteoalarm.
 
 Il tocco sulla notifica apre la guida della regione, dove c'è il riquadro «Allerte in corso». Le notifiche usano il canale «Allerte», con importanza alta. Senza il permesso delle notifiche non compare nulla. Che cosa vedono le fonti di queste richieste è in [[Allerte senza posizione|Privacy-e-sicurezza#allerte-senza-posizione]].
 
