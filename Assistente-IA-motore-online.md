@@ -56,6 +56,12 @@ Alibaba Cloud (Francoforte), Cloudflare e Infomaniak hanno nell'indirizzo un ID 
 
 La chiave è salvata cifrata sul dispositivo e inviata solo al suo servizio (vedi [[Privacy e sicurezza|Privacy-e-sicurezza]]). Ogni servizio ha la sua (`api_key_payload_<SERVIZIO>`), che non parte mai verso un altro. Cambiando servizio torna la chiave salvata per il nuovo. La chiave unica delle versioni precedenti diventa quella del servizio scelto allora.
 
+Prima di salvarla, **Salva la chiave** prova la chiave nuova leggendo l'elenco dei modelli del servizio (`OnlineModelOptions.checkKey`):
+
+- il servizio la rifiuta (HTTP 401 o 403, o il 400 con cui Gemini segnala una chiave sbagliata): la chiave non si salva, resta quella di prima e sotto il campo compare «… ha rifiutato la chiave: controlla di averla copiata per intero»;
+- manca la rete o il servizio risponde con un altro errore: la chiave si salva e compare «Chiave non ancora verificata», nelle impostazioni e nella scheda IA, finché l'elenco dei modelli non si legge con quella chiave;
+- servizi senza elenco dei modelli (Cloudflare): la chiave si salva senza prova.
+
 ## Dati inviati al servizio
 
 Alcuni dati partono solo con l'interruttore **Invia dati personali al servizio** acceso (`AiSettingsStore.sharesPersonalData`, spento all'inizio):

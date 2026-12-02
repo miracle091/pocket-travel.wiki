@@ -56,6 +56,12 @@ Alibaba Cloud (Frankfurt), Cloudflare and Infomaniak have an account ID in the a
 
 The key is saved encrypted on the device and sent only to its service (see [[Privacy and security|Privacy-and-security]]). Each service has its own (`api_key_payload_<SERVIZIO>`), which never goes to another. Switching service brings back the key saved for the new one. The single key of the earlier versions becomes the key of the service chosen at that time.
 
+Before saving it, **Save key** tries the new key by reading the service's model list (`OnlineModelOptions.checkKey`):
+
+- the service rejects it (HTTP 401 or 403, or the 400 Gemini sends for a wrong key): the key is not saved, the previous one stays, and under the field appears "… rejected the key: check that you copied all of it";
+- there is no network or the service answers with another error: the key is saved and "Key not verified yet" appears, in the settings and in the AI tab, until the model list can be read with that key;
+- services without a model list (Cloudflare): the key is saved without a check.
+
 ## Data sent to the service
 
 Some data leave only with the **Send personal data to the service** switch on (`AiSettingsStore.sharesPersonalData`, off at the start):
