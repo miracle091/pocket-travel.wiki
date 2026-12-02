@@ -336,7 +336,7 @@ I punti di interesse arrivano dagli estratti giornalieri di Geofabrik: gli stess
 Alcune nazioni non hanno un estratto proprio, e la loro terra non sta in nessuna foglia che tocca il rettangolo. Per loro l'estratto è indicato in `geofabrik_pois.py` (`ESTRATTI_DELLE_NAZIONI`):
 
 - Isole Vergini Britanniche e Trinidad e Tobago prendono `central-america`. Gli estratti delle Isole Vergini Americane e del Venezuela non le contengono, e dopo il taglio sul confine resterebbe un solo punto di interesse.
-- San Marino prende `italy`, perché sta tra i poligoni di `centro` e `nord-est` senza esserne coperto.
+- San Marino sta tra i poligoni di `centro` e `nord-est` senza esserne coperto, e solo `italy` (2,1 GB) lo contiene: a 0,4 MB/s il download supera i 45 minuti concessi a ogni regione. Prende l'estratto giornaliero di openstreetmap.fr (`extracts/europe/san_marino`, 1,6 MB).
 - Saint-Pierre e Miquelon sta solo in `canada` (6,5 GB), e la foglia `newfoundland-and-labrador` ne ha un solo oggetto. Prende l'estratto giornaliero di openstreetmap.fr (`extracts/north-america/saint_pierre_et_miquelon`, 1,5 MB, gli stessi dati OpenStreetMap), indicato in tabella con l'URL completo. Se quel download non riesce, la regione ripiega su Overpass come per gli estratti Geofabrik.
 
 ### File mancanti e poligoni vuoti

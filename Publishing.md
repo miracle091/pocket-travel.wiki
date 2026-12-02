@@ -336,7 +336,7 @@ Points of interest come from Geofabrik's daily extracts: the same OpenStreetMap 
 Some countries do not have an extract of their own, and their land is in no leaf that touches the bounding box. For them the extract is specified in `geofabrik_pois.py` (`ESTRATTI_DELLE_NAZIONI`):
 
 - The British Virgin Islands and Trinidad and Tobago take `central-america`. The extracts of the US Virgin Islands and Venezuela do not contain them, and after clipping at the border only one point of interest would remain.
-- San Marino takes `italy`, because it lies between the polygons of `centro` and `nord-est` without being covered by them.
+- San Marino lies between the polygons of `centro` and `nord-est` without being covered by them, and only `italy` (2.1 GB) contains it: at 0.4 MB/s the download takes longer than the 45 minutes given to each region. It takes the daily extract from openstreetmap.fr (`extracts/europe/san_marino`, 1.6 MB).
 - Saint-Pierre and Miquelon is only in `canada` (6.5 GB), and the `newfoundland-and-labrador` leaf has just one object of it. It takes the daily extract from openstreetmap.fr (`extracts/north-america/saint_pierre_et_miquelon`, 1.5 MB, the same OpenStreetMap data), given in the table with the full URL. If that download fails, the region falls back to Overpass as for the Geofabrik extracts.
 
 ### Missing files and empty polygons
