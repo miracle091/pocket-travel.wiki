@@ -32,7 +32,7 @@ The list in Settings divides the services by use of questions, not by country (`
 - "Questions kept for abuse checks": up to 55 days for Gemini, 30 for the others (`OnlineTerms.retentionDays`);
 - "Training on the free plan".
 
-Under the chosen service, the group's sentence appears (in red for Mistral) with "Privacy commitments", which opens the service's page on retention and use of questions (`OnlineTerms.privacyUrl`). For Gemini "In the European Union a paid plan key is required" also appears.
+Under the chosen service, the group's sentence appears (in red for Mistral) with "Privacy commitments", which opens the service's page on retention and use of questions (`OnlineTerms.privacyUrl`). For Gemini "In the European Union a paid plan key is required" also appears; for Scaleway, which stays among the services that don't keep questions, "Scaleway keeps only requests that cause a service error or look like abuse, for up to 2 weeks".
 
 ### OpenRouter and ZDR
 
@@ -202,7 +202,7 @@ With Automatic the question goes by itself to the other models of the list, from
 
 For Gemini Automatic uses `gemini-3.5-flash-lite`. With the free plan, on Nov 19, 2026, the first word of `gemini-3.6-flash` arrived after 27–67 s, even with `reasoning_effort` `none`. That of flash-lite arrived after 4–6 s.
 
-OpenRouter stops a key with no credit at $0 of spending. Of its free models almost none passes the `zdr` filter: the others answer 404 "No endpoints found matching your data policy". `ling-3.2-flash:free` is the only one tested that answers. Above the answer a line says which model is answering and why.
+OpenRouter stops a key with no credit at $0 of spending. None of its free models passes the `zdr` filter any more: they answer 404 "No endpoints found matching your data policy". `ling-3.2-flash:free`, the only one that answered, is no longer offered and left the list on 2 December 2026. Above the answer a line says which model is answering and why.
 
 ### Buttons after the quota runs out
 

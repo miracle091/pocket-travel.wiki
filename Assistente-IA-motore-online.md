@@ -32,7 +32,7 @@ L'elenco nelle Impostazioni divide i servizi per uso delle domande, non per paes
 - «Domande conservate contro gli abusi»: fino a 55 giorni per Gemini, 30 per gli altri (`OnlineTerms.retentionDays`);
 - «Addestramento nel piano gratuito».
 
-Sotto il servizio scelto compaiono la frase del gruppo, in rosso per Mistral, e «Impegni sulla privacy», che apre la pagina del servizio su conservazione e uso delle domande (`OnlineTerms.privacyUrl`). Per Gemini compare anche "Nell'Unione europea serve una chiave del piano a pagamento".
+Sotto il servizio scelto compaiono la frase del gruppo, in rosso per Mistral, e «Impegni sulla privacy», che apre la pagina del servizio su conservazione e uso delle domande (`OnlineTerms.privacyUrl`). Per Gemini compare anche "Nell'Unione europea serve una chiave del piano a pagamento"; per Scaleway, che resta tra i servizi che non conservano le domande, "Scaleway conserva fino a 2 settimane solo le richieste che causano un errore del servizio o che sembrano abusi".
 
 ### OpenRouter e ZDR
 
@@ -202,7 +202,7 @@ Con Automatico la domanda passa da sola agli altri modelli dell'elenco, dal più
 
 Per Gemini Automatico usa `gemini-3.5-flash-lite`. Con il piano gratuito, il 19 nov 2026, la prima parola di `gemini-3.6-flash` arrivava dopo 27–67 s, anche con `reasoning_effort` `none`. Quella di flash-lite arrivava dopo 4–6 s.
 
-OpenRouter ferma a 0 $ di spesa una chiave senza credito. Dei suoi modelli gratuiti quasi nessuno passa il filtro `zdr`: gli altri rispondono 404 "No endpoints found matching your data policy". `ling-3.2-flash:free` è l'unico provato che risponde. Sopra la risposta una riga dice quale modello risponde e perché.
+OpenRouter ferma a 0 $ di spesa una chiave senza credito. Dei suoi modelli gratuiti nessuno passa più il filtro `zdr`: rispondono 404 "No endpoints found matching your data policy". `ling-3.2-flash:free`, l'unico che rispondeva, non è più offerto ed è uscito dall'elenco il 2 dicembre 2026. Sopra la risposta una riga dice quale modello risponde e perché.
 
 ### Pulsanti dopo la quota finita
 
