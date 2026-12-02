@@ -324,6 +324,7 @@ Points of interest come from Geofabrik's daily extracts: the same OpenStreetMap 
 
 - Of the Geofabrik extracts, only the "leaves" that touch the region's border are taken, not just its bounding box. For Nunavut that is 9 out of 14, without Alberta and British Columbia.
 - Extracts that contain others are discarded. Without this rule Yukon would download all of the United States and exceed the region's time.
+- An extract that the others cover for less than 15% counts as a leaf, except the top-level ones (the continents). This is the case of Russia's Northwestern district, which contains only the Kaliningrad extract. Its separate areas that this extract covers by at least 95% do not count, so the Kaliningrad region uses only its own extract.
 - A composite extract can share its border with the leaf (`us` and `us-pacific` with `us/alaska`), so a point on the edge counts as inside.
 - 3 extracts are downloaded at a time.
 - Each region takes only the extracts of its own country: the ISO code from the Geofabrik index, also from `iso3166-2` or from the parent. The bounding box applies only if no code matches. Norway's bounding box includes Sweden and Finland, Saudi Arabia's includes Egypt, Iran and Iraq.
@@ -410,6 +411,7 @@ Each extraction has a limit of 3 minutes and two attempts. If build.protomaps.co
 - Overpass is used only when the Geofabrik extracts are not available. If some of its requests fail and the region already has published points of interest, the region fails and the published ones stay, instead of a partial list.
 - The same applies to guides, when the published ones cannot be read.
 - An empty `poi.db`, or one with fewer than half of the published points, makes the region fail, and the published package stays. The published number is the `poi.count` field of the catalog; for older entries the points are counted on the published file.
+- The `poi.extracts` field of the catalog lists the extracts used. If one of the published ones is no longer chosen, the run reports it with a warning and in the summary, and publishing continues. Check whether other extracts cover the same area. Entries without the field give no warnings; with Overpass the published list stays.
 
 ### House numbers
 

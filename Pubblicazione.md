@@ -324,6 +324,7 @@ I punti di interesse arrivano dagli estratti giornalieri di Geofabrik: gli stess
 
 - Degli estratti Geofabrik si prendono solo le "foglie" che toccano il confine della regione, non solo il suo rettangolo. Per il Nunavut sono 9 su 14, senza Alberta e British Columbia.
 - Si scartano gli estratti che ne contengono altri. Senza questa regola il Yukon scaricherebbe tutti gli Stati Uniti e supererebbe il tempo della regione.
+- Un estratto che gli altri coprono per meno del 15% conta come una foglia, tranne quelli di primo livello (i continenti). È il caso del distretto Nord-Ovest della Russia, che contiene solo l'estratto di Kaliningrad. Non contano le sue parti separate che questo estratto copre per almeno il 95%, quindi la regione di Kaliningrad usa solo il proprio estratto.
 - Un estratto composto può avere il confine in comune con la foglia (`us` e `us-pacific` con `us/alaska`), quindi un punto sul bordo conta come dentro.
 - Si scaricano 3 estratti alla volta.
 - Ogni regione prende solo gli estratti della propria nazione: il codice ISO dell'indice Geofabrik, anche da `iso3166-2` o dal genitore. Il rettangolo vale solo se nessun codice corrisponde. Il rettangolo della Norvegia comprende Svezia e Finlandia, quello dell'Arabia Saudita Egitto, Iran e Iraq.
@@ -410,6 +411,7 @@ Ogni estrazione ha un limite di 3 minuti e due tentativi. Se build.protomaps.com
 - Overpass si usa solo quando gli estratti Geofabrik non ci sono. Se alcune sue richieste falliscono e la regione ha già punti di interesse pubblicati, la regione fallisce e restano quelli pubblicati, invece di un elenco parziale.
 - Lo stesso vale per le guide, quando quelle pubblicate non si riescono a leggere.
 - Un `poi.db` vuoto o con meno della metà dei punti pubblicati fa fallire la regione, e resta il pacchetto pubblicato. Il numero pubblicato è il campo `poi.count` del catalogo; per le voci più vecchie si contano i punti sul file pubblicato.
+- Il campo `poi.extracts` del catalogo elenca gli estratti usati. Se uno di quelli pubblicati non viene più scelto, la run lo segnala con un avviso e nel riepilogo, e la pubblicazione continua. Va controllato se altri estratti coprono la stessa zona. Le voci senza il campo non danno avvisi; con Overpass resta l'elenco pubblicato.
 
 ### Numeri civici
 

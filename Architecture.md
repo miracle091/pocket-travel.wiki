@@ -208,6 +208,8 @@ The passport form does not come back, because it would end up in clear text in t
 
 The app has a single NavHost, `PocketTravelNavHost`, with type-safe routes in `PocketTravelDestinations.kt`. Screens are registered with `NavGraphBuilder.xxxScreen(navController)` functions in `navigation/graph/`, one file per area: regions, Navigator, Documents, More, onboarding, in-app browser.
 
+The in-app browser (`InAppBrowserScreen`) opens the source websites. If a page does not open, stops loading or has an invalid certificate, instead of Android's error page it shows a screen that says whether the device is offline or the page is not available, with a "Retry" button. HTTP errors such as 404 show the site's own page; if the site sends an empty reply, the app's screen appears. After an error the app closes the WebView: "Retry" opens the page in a new one, and Back loads the previous page again. If Android closes the page's process, the app stays open and shows the same screen.
+
 The automatic openings at startup are a queue of commands of `StartDestinationViewModel.startCommands`, run in order. Examples are the map of the last region and the Navigator from the notification. There is a single planner and a single navigation for the app: the NavHost takes them from the activity and passes them to the screens with `LocalNavigatorViewModels`.
 
 ### Back handled only once

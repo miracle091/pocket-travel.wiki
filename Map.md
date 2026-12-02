@@ -285,7 +285,7 @@ Shortened links of Google (`goo.gl`, `maps.app.goo.gl`), Apple (`maps.apple/p/�
 - at the first link a dialog says which service is contacted; "Allow" applies to the three services and can be changed with "Shortened links" in More → Settings, "Not now" lasts while the search stays open;
 - the request starts only with the search on screen, and is canceled if the text changes. It holds only the code of the link and the app's User-Agent, without cookies. There are at most 5 requests, within 10 seconds, only over HTTPS and to the service's domains;
 - the place comes from the redirect address; only Apple's page is read, because it has the point in its meta tags. Google's pages are not opened, because their center can be the position of whoever asks;
-- a pasted link gives the "Coordinates" row, a shared one opens the preview; one typed by hand is read only with the Search key of the keyboard, so no partial code is sent. If it leads only to a name, the search for that name starts.
+- a pasted link gives the "Coordinates" row, a shared one opens the preview; one typed by hand is read only with the Search key of the keyboard, so no partial code is sent. If it leads only to a name, the search for that name starts. If there is no network, the Search key tries to read it again.
 
 Without consent or a network the app asks to paste the full link. HERE WeGo links (`share.here.com/p/…`) are read offline when they hold the coordinates; those with only the place id are not read. Short Plus Codes, without the first four digits, are not read either.
 

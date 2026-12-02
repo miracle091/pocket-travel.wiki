@@ -285,7 +285,7 @@ I link abbreviati di Google (`goo.gl`, `maps.app.goo.gl`), Apple (`maps.apple/p/
 - al primo link una finestra dice quale servizio si contatta; «Consenti» vale per i tre servizi e si cambia con «Link abbreviati» in Altro → Impostazioni, «Non ora» vale finché la ricerca resta aperta;
 - la richiesta parte solo con la ricerca a schermo, e si annulla se il testo cambia. Contiene solo il codice del link e lo User-Agent dell'app, senza cookie. Le richieste sono al più 5, in 10 secondi al massimo, solo in HTTPS e verso i domini del servizio;
 - il posto si prende dall'indirizzo del redirect; solo di Apple si legge la pagina, che ha il punto nei meta tag. Le pagine di Google non si aprono, perché il loro centro può essere la posizione di chi chiede;
-- un link incollato dà la riga «Coordinate», uno condiviso apre l'anteprima; uno scritto a mano si legge solo con il tasto Cerca della tastiera, così non parte un codice a metà. Se porta solo un nome, parte la ricerca di quel nome.
+- un link incollato dà la riga «Coordinate», uno condiviso apre l'anteprima; uno scritto a mano si legge solo con il tasto Cerca della tastiera, così non parte un codice a metà. Se porta solo un nome, parte la ricerca di quel nome. Se la rete manca, il tasto Cerca riprova la lettura.
 
 Senza consenso o senza rete l'app chiede di incollare il link completo. I link `share.here.com/p/…` di HERE WeGo si leggono senza rete quando contengono le coordinate; quelli con il solo id del posto non si leggono. Nemmeno i Plus Code corti, senza le prime quattro cifre, si leggono.
 
